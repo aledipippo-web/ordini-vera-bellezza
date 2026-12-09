@@ -1,4 +1,12 @@
-
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Vera Bellezza — Tavoli & Asporto | Caserta</title>
+  <style>
+    :root {
+      --azzurro: #0088d1;
       --azzurro-chiaro: #29a8eb;
       --blu-scuro: #005587;
       --blu-notte: #00395c;
@@ -11,13 +19,14 @@
       --bordo: #cde6f7;
       --whatsapp: #1b6e3b;
       --call: #b8292f;
+      --avviso: #d97706;
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      padding: 0 0 98px;
+      padding: 0 0 100px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: linear-gradient(180deg, var(--azzurro-chiaro) 0%, var(--azzurro) 38%, var(--blu-scuro) 100%);
       color: var(--testo);
@@ -84,17 +93,51 @@
       text-shadow: 0 2px 8px rgba(0, 35, 65, 0.25);
     }
 
-    /* Barra Tavolo + Chiama Cameriere */
+    /* Selettore modalità principale: Tavolo vs Asporto/Domicilio */
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: rgba(0, 46, 77, 0.42);
+      padding: 6px;
+      border-radius: 16px;
+      margin-bottom: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .mode-btn {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 8px;
+      background: transparent;
+      color: var(--bianco);
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .mode-btn.active {
+      background: var(--giallo);
+      color: var(--blu-notte);
+      box-shadow: 0 4px 12px rgba(0, 25, 45, 0.25);
+    }
+
+    /* Barra Tavolo Obbligatorio + Chiama Cameriere + Recensione */
     .table-bar {
       background: var(--bianco);
       border-radius: 20px;
       padding: 12px 14px;
       margin-bottom: 12px;
       box-shadow: 0 10px 24px rgba(0, 35, 65, 0.22);
+    }
+
+    .table-top-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
@@ -125,6 +168,11 @@
       outline: none;
     }
 
+    .table-select-group select.missing {
+      border-color: var(--call);
+      background: #fff5f5;
+    }
+
     .waiter-btn {
       border: none;
       border-radius: 12px;
@@ -137,14 +185,69 @@
       text-transform: uppercase;
       letter-spacing: 0.3px;
       box-shadow: 0 4px 12px rgba(230, 190, 0, 0.35);
-      transition: transform 0.12s ease;
     }
 
-    .waiter-btn:active {
-      transform: scale(0.97);
+    .table-sub-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--bordo);
+      font-size: 12px;
     }
 
-    /* Selettore Rapido Sezioni */
+    .required-hint {
+      color: var(--call);
+      font-weight: 800;
+    }
+
+    .required-hint.ok {
+      color: var(--whatsapp);
+    }
+
+    .review-link-btn {
+      border: 1.5px solid var(--azzurro);
+      background: var(--ghiaccio);
+      color: var(--blu-notte);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Banner Asporto / Consegna */
+    .delivery-banner {
+      background: var(--bianco);
+      border-radius: 20px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 10px 24px rgba(0, 35, 65, 0.22);
+      display: none;
+    }
+
+    .delivery-banner.active {
+      display: block;
+    }
+
+    .delivery-banner h3 {
+      margin: 0 0 4px;
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--blu-notte);
+    }
+
+    .delivery-banner p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muto);
+      line-height: 1.4;
+    }
+
+    /* Selettore categorie / sezioni */
     .section-tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -177,7 +280,6 @@
     .panel { display: none; }
     .panel.active { display: block; }
 
-    /* Card Principale */
     .card-box {
       background: var(--bianco);
       border-radius: 22px;
@@ -272,7 +374,6 @@
       text-transform: uppercase;
     }
 
-    /* Menù del Giorno */
     .daily-top {
       background: linear-gradient(135deg, var(--azzurro-chiaro), var(--blu-scuro));
       color: var(--bianco);
@@ -343,7 +444,6 @@
       color: var(--blu-notte);
     }
 
-    /* Catalogo Completo */
     .search-wrap { padding: 12px 12px 6px; }
 
     .search-box {
@@ -475,7 +575,6 @@
       font-weight: 900;
     }
 
-    /* Carrello Fisso in Basso */
     .bottom-bar {
       position: fixed;
       left: 0;
@@ -513,7 +612,6 @@
       text-transform: uppercase;
     }
 
-    /* Modale Invio Ordine */
     .modal-bg {
       position: fixed;
       inset: 0;
@@ -563,6 +661,30 @@
       font-size: 17px;
       font-weight: 900;
       cursor: pointer;
+    }
+
+    .reason-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .reason-chip {
+      border: 1.5px solid var(--bordo);
+      background: var(--ghiaccio);
+      color: var(--blu-notte);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .reason-chip.selected {
+      background: var(--azzurro);
+      color: var(--bianco);
+      border-color: var(--azzurro);
     }
 
     .summary-list { margin-bottom: 14px; }
@@ -659,7 +781,7 @@
 </head>
 <body>
   <div class="scacchiera"></div>
-  <div class="toast" id="toastBox">Aggiunto!</div>
+  <div class="toast" id="toastBox">Notifica inviata!</div>
 
   <div class="container">
     <header class="top-header">
@@ -670,29 +792,47 @@
           onerror="this.parentElement.style.display='none'"
         />
       </div>
-      <span class="badge-citta">Caserta • Ordine al Tavolo</span>
+      <span class="badge-citta">Caserta • Trattoria & Pizzeria</span>
       <h1 class="brand-title">La Vera Bellezza</h1>
     </header>
 
-    <!-- SELEZIONE TAVOLO + CHIAMA CAMERIERE -->
-    <div class="table-bar">
-      <div class="table-select-group">
-        <label for="tableSelect">Tavolo:</label>
-        <select id="tableSelect"></select>
-      </div>
-      <button type="button" class="waiter-btn" id="callWaiterBtn">
-        🔔 Chiama Cameriere
-      </button>
+    <!-- MODALITÀ: ORDINE AL TAVOLO vs ASPORTO / DOMICILIO -->
+    <div class="mode-switch" role="tablist">
+      <button type="button" class="mode-btn active" id="modeTableBtn">Ordine al Tavolo</button>
+      <button type="button" class="mode-btn" id="modeDeliveryBtn">Asporto / Domicilio</button>
     </div>
 
-    <!-- SEZIONI MENÙ -->
+    <!-- BLOCCO TAVOLO OBBLIGATORIO + CHIAMA CAMERIERE + RECENSIONE -->
+    <div class="table-bar" id="tableBar">
+      <div class="table-top-row">
+        <div class="table-select-group">
+          <label for="tableSelect">Tavolo *:</label>
+          <select id="tableSelect" class="missing">
+            <option value="" selected disabled>-- Seleziona tavolo --</option>
+          </select>
+        </div>
+        <button type="button" class="waiter-btn" id="openWaiterModalBtn">
+          🔔 Chiama Cameriere
+        </button>
+      </div>
+      <div class="table-sub-actions">
+        <span class="required-hint" id="tableStatusHint">Seleziona il tuo tavolo per ordinare</span>
+        <button type="button" class="review-link-btn" id="openReviewBtn">★ Lascia una recensione</button>
+      </div>
+    </div>
+
+    <!-- BLOCCO ASPORTO / CONSEGNA A DOMICILIO -->
+    <div class="delivery-banner" id="deliveryBanner">
+      <h3>Ordine da Asporto o Consegna a Domicilio</h3>
+      <p>Scegli i piatti dal menù qui sotto: al momento dell'invio ti chiederemo <strong>Nome e Cognome</strong> e <strong>Via di casa</strong> per la consegna o il ritiro.</p>
+    </div>
+
     <div class="section-tabs" role="tablist">
       <button type="button" class="sec-tab active" data-panel="p-mese">Pizza del Mese</button>
       <button type="button" class="sec-tab" data-panel="p-giorno">Menù del Giorno</button>
       <button type="button" class="sec-tab" data-panel="p-tutti">Menù Completo</button>
     </div>
 
-    <!-- 1. PIZZA DEL MESE -->
     <section class="panel active" id="p-mese">
       <div class="card-box">
         <div class="promo-banner">
@@ -719,7 +859,6 @@
       </div>
     </section>
 
-    <!-- 2. MENÙ DEL GIORNO -->
     <section class="panel" id="p-giorno">
       <div class="card-box">
         <div class="daily-top">
@@ -748,11 +887,10 @@
       </div>
     </section>
 
-    <!-- 3. MENÙ COMPLETO -->
     <section class="panel" id="p-tutti">
       <div class="card-box">
         <div class="search-wrap">
-          <input type="text" class="search-box" id="searchInput" placeholder="Cerca piatto, pizza, ingrediente, bibita o vino..." />
+          <input type="text" class="search-box" id="searchInput" placeholder="Cerca piatto, pizza, ingrediente, panino o dolce..." />
         </div>
         <div class="cat-bar" id="catBar"></div>
         <div class="items-wrap" id="menuListWrap"></div>
@@ -760,7 +898,6 @@
     </section>
   </div>
 
-  <!-- BARRA IN BASSO -->
   <div class="bottom-bar">
     <div class="bottom-inner">
       <div class="bar-meta">
@@ -771,7 +908,56 @@
     </div>
   </div>
 
-  <!-- MODALE RIEPILOGO -->
+  <!-- MODALE NOTIFICA CHIAMA CAMERIERE -->
+  <div class="modal-bg" id="waiterModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="waiterModalTitle">Chiama Cameriere</h3>
+        <button type="button" class="close-x" id="closeWaiterModal">✕</button>
+      </div>
+
+      <form id="waiterCallForm">
+        <p class="group-label">Seleziona una richiesta rapida</p>
+        <div class="reason-chips" id="waiterChips">
+          <button type="button" class="reason-chip selected" data-reason="Richiesta assistenza al tavolo">Assistenza al tavolo</button>
+          <button type="button" class="reason-chip" data-reason="Acqua / Bevande">Acqua / Bevande</button>
+          <button type="button" class="reason-chip" data-reason="Posate / Tovaglioli">Posate / Tovaglioli</button>
+          <button type="button" class="reason-chip" data-reason="Richiesta conto">Conto</button>
+        </div>
+
+        <div class="field">
+          <label for="waiterExtraNote">Messaggio aggiuntivo (facoltativo)</label>
+          <input type="text" id="waiterExtraNote" placeholder="Es. un bicchiere in più, seggiolone..." />
+        </div>
+
+        <div class="send-stack">
+          <button type="submit" class="btn-send btn-wa" id="sendWaiterAlertBtn">
+            🔔 INVIA NOTIFICA CAMERIERE
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODALE RECENSIONE -->
+  <div class="modal-bg" id="reviewModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Lascia una Recensione</h3>
+        <button type="button" class="close-x" id="closeReviewModal">✕</button>
+      </div>
+      <p style="font-size:13.5px;color:#4e6476;line-height:1.45;margin-top:0;">
+        Ti è piaciuta l'esperienza da <strong>La Vera Bellezza</strong>? Raccontacelo o lascia la tua recensione su Google.
+      </p>
+      <div class="send-stack">
+        <a id="googleReviewLink" href="https://www.google.com/maps/search/?api=1&query=La+Vera+Bellezza+Caserta" target="_blank" rel="noopener" class="btn-send btn-wa">
+          ★ APRI RECENSIONE GOOGLE
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE RIEPILOGO ORDINE (TAVOLO O ASPORTO/DOMICILIO) -->
   <div class="modal-bg" id="orderModal">
     <div class="modal-card">
       <div class="modal-head">
@@ -782,7 +968,20 @@
       <div class="summary-list" id="summaryList"></div>
 
       <form id="clientOrderForm">
-        <div class="field">
+        <!-- Campi solo per Asporto / Domicilio -->
+        <div id="deliveryFields" style="display:none;">
+          <div class="field">
+            <label for="custFullName">Nome e Cognome *</label>
+            <input type="text" id="custFullName" placeholder="Es. Mario Rossi" />
+          </div>
+          <div class="field">
+            <label for="custStreet">Via di casa / Indirizzo *</label>
+            <input type="text" id="custStreet" placeholder="Es. Via Roma 12, Caserta" />
+          </div>
+        </div>
+
+        <!-- Tempistica solo per Ordine al Tavolo -->
+        <div class="field" id="tableTimingField">
           <label for="timingSelect">Tempistica di uscita dei piatti</label>
           <select id="timingSelect">
             <option value="Tutto insieme" selected>Tutto insieme</option>
@@ -806,7 +1005,7 @@
         </div>
 
         <div class="notice-box">
-          <strong>Info utile:</strong> l'ordinazione parte riferita al tavolo selezionato e con la tempistica indicata. Per richieste particolari o tavolate numerose puoi scriverlo nelle note.
+          <strong>Ordine cronologico:</strong> ogni invio viene registrato in ordine di arrivo (Ordine #1, #2, #3...) con indicazione del tavolo o dei dati di consegna.
         </div>
       </form>
     </div>
@@ -814,20 +1013,16 @@
 
   <script>
     /* =====================================================================
-       CONFIGURAZIONE RAPIDA (NUMERO, SERVER, PIZZA DEL MESE, MENÙ DEL GIORNO)
+       CONFIGURAZIONE RAPIDA
        ===================================================================== */
-
-    // Numero unico per WhatsApp e Chiamata Diretta
     const PHONE_NUMBER = "3389743948";
     const WHATSAPP_NUMBER = `39${PHONE_NUMBER}`;
-
-    // URL del tuo server/cassa (quando collegheremo il server, inserisci qui l'endpoint)
     const SERVER_ENDPOINT = "";
+    const GOOGLE_REVIEW_URL = "https://www.google.com/maps/search/?api=1&query=La+Vera+Bellezza+Caserta";
 
-    // Numero di tavoli disponibili (da 1 a 20)
-    const TOTAL_TABLES = 20;
+    // Numeri tavoli dalla mappa della sala (aggiornabile in qualsiasi momento)
+    const TABLE_NUMBERS = [10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30];
 
-    // Pizza del Mese
     const PIZZA_MESE = {
       id: "pizza-del-mese",
       name: "Pizza del Mese",
@@ -837,7 +1032,6 @@
       image: "pizza-del-mese.jpg"
     };
 
-    // Menù del Giorno (modificabile ogni giorno)
     const MENU_GIORNO = {
       date: "9 Dicembre",
       price: 8.0,
@@ -852,181 +1046,181 @@
       ]
     };
 
-    /* =====================================================================
-       MENÙ COMPLETO (SFIZI, ANTIPASTI, INSALATE, PIZZE, PANUOZZI, PANINI,
-       DOLCI, BIBITE, BIRRE, VINI, AMARI)
-       ===================================================================== */
     const MENU_ITEMS = [
-      // SFIZI
-      { id: "sf1", cat: "Sfizi", name: "Cuoppo di Terra", desc: "Zeppoline, crocchè, arancini, mozzarella in carrozza e verdure pastellate", price: 7.0 },
-      { id: "sf2", cat: "Sfizi", name: "Crocchè di Patate", desc: "", price: 2.0 },
-      { id: "sf3", cat: "Sfizi", name: "Frittatina di Pasta", desc: "", price: 2.5 },
-      { id: "sf4", cat: "Sfizi", name: "Arancino", desc: "", price: 2.0 },
-      { id: "sf5", cat: "Sfizi", name: "Montanare (2 pz)", desc: "", price: 5.0 },
-      { id: "sf6", cat: "Sfizi", name: "Mozzarella in Carrozza", desc: "", price: 2.5 },
-      { id: "sf7", cat: "Sfizi", name: "Patatine Fritte*", desc: "", price: 5.0 },
-      { id: "sf8", cat: "Sfizi", name: "Patatine Dippers", desc: "", price: 6.0 },
-      { id: "sf9", cat: "Sfizi", name: "Patate Monty, Provola di Agerola e Würstel", desc: "", price: 6.5 },
-      { id: "sf10", cat: "Sfizi", name: "Patate Dippers con Polpettine di Scottona", desc: "Con fonduta di formaggio", price: 8.5 },
-
-      // ANTIPASTI
-      { id: "an1", cat: "Antipasti", name: "Tegamino di Parmigiana di Melanzane", desc: "", price: 7.0 },
-      { id: "an2", cat: "Antipasti", name: "Contadino", desc: "Misto di verdure di stagione, mozzarella di bufala DOP", price: 8.0 },
-      { id: "an3", cat: "Antipasti", name: "Bruschette Miste (4 pz)", desc: "", price: 5.0 },
-      { id: "an4", cat: "Antipasti", name: "Bruschette al Pomodoro (6 pz)", desc: "", price: 4.0 },
-      { id: "an5", cat: "Antipasti", name: "Tagliere di Salumi e Formaggi Nostrani e Mozzarella di Bufala DOP", desc: "", price: 12.5 },
-
-      // INSALATE
-      { id: "in1", cat: "Insalate", name: "Ciliegina", desc: "Misto di insalatine, radicchio, melanzane grigliate, carote, pomodorini, olive bianche e mozzarella di bufala DOP", price: 8.5 },
-      { id: "in2", cat: "Insalate", name: "Verdummara", desc: "Misto di insalatine, radicchio, olive bianche, carote, verdure grigliate, uova sode, provola di Agerola, pesto di basilico", price: 8.5 },
-      { id: "in3", cat: "Insalate", name: "Carpaccio", desc: "Bresaola, rucola, pomodorini, scaglie di parmigiano e ananas", price: 9.0 },
-      { id: "in4", cat: "Insalate", name: "La Vegana", desc: "Misto di insalatine, radicchio, pomodorini, patate, mais, rucola, carote, mandorle tostate, chips di frutta e verdure", price: 9.0 },
-      { id: "in5", cat: "Insalate", name: "Mangiami", desc: "Misto di insalatine, rucola, radicchio, finocchio, noci, chips di frutta e verdure", price: 9.0 },
-      { id: "in6", cat: "Insalate", name: "Pimpante", desc: "Misto di insalatine, radicchio, tocchetti di pollo, tonno, uova sode, pomodorini, carote, scaglie di parmigiano", price: 9.5 },
-      { id: "in7", cat: "Insalate", name: "Fresella", desc: "Misto insalatine, pomodori, rucola, mozzarella di bufala DOP, olive, carote, mais, tonno", price: 9.0 },
-      { id: "in8", cat: "Insalate", name: "Caprese", desc: "Mozzarella di bufala, pomodori all'insalata, origano e basilico", price: 8.5 },
+      // GLI SFIZI
+      { id: "sf1", cat: "Gli sfizi", name: "Cuoppo di Terra (12 pz)", desc: "Zeppoline, crocchè, arancini, mozzarella in carrozza e verdure pastellate", price: 4.5 },
+      { id: "sf2", cat: "Gli sfizi", name: "Crocchè di Patate", desc: "", price: 1.5 },
+      { id: "sf3", cat: "Gli sfizi", name: "Mozzarella in Carrozza", desc: "", price: 2.0 },
+      { id: "sf4", cat: "Gli sfizi", name: "Frittatina di Pasta", desc: "", price: 2.0 },
+      { id: "sf5", cat: "Gli sfizi", name: "Patatine Fritte", desc: "", price: 3.5 },
+      { id: "sf6", cat: "Gli sfizi", name: "Patatine Fritte (1/2 porzione)", desc: "", price: 2.0 },
+      { id: "sf7", cat: "Gli sfizi", name: "Patate Monty", desc: "Con provola di Agerola e würstel", price: 5.0 },
+      { id: "sf8", cat: "Gli sfizi", name: "Patate Dippers", desc: "", price: 5.0 },
+      { id: "sf9", cat: "Gli sfizi", name: "Patate Dippers con Polpettine di Scottona", desc: "Polpettine di scottona e fonduta di formaggio", price: 8.0 },
 
       // LE CLASSICHE
-      { id: "cl1", cat: "Le Classiche", name: "Marinara", desc: "Pomodoro San Marzano, aglio, origano", price: 5.0 },
-      { id: "cl2", cat: "Le Classiche", name: "Margherita", desc: "Pomodoro San Marzano, fior di latte di Agerola, basilico", price: 6.0 },
-      { id: "cl3", cat: "Le Classiche", name: "Capricciosa", desc: "Pomodoro San Marzano, fior di latte di Agerola, carciofini, funghi champignon, prosciutto cotto, olive nere", price: 8.5 },
-      { id: "cl4", cat: "Le Classiche", name: "Parmigiana", desc: "Pomodoro San Marzano, parmigiana di melanzane, provola di Agerola e parmigiano", price: 8.0 },
-      { id: "cl5", cat: "Le Classiche", name: "Diavola", desc: "Pomodoro San Marzano, fior di latte di Agerola, salame piccante nostrano", price: 7.5 },
-      { id: "cl6", cat: "Le Classiche", name: "Siciliana", desc: "Pomodoro San Marzano, fior di latte di Agerola, melanzane a funghetto", price: 7.5 },
-      { id: "cl7", cat: "Le Classiche", name: "Pizza Chef", desc: "Fior di latte di Agerola, panna, prosciutto cotto e funghi champignon", price: 8.0 },
-      { id: "cl8", cat: "Le Classiche", name: "Mimosa", desc: "Fior di latte di Agerola, panna, prosciutto cotto e mais", price: 7.5 },
-      { id: "cl9", cat: "Le Classiche", name: "Napoli", desc: "Pomodoro San Marzano, olive di Gaeta, capperi, acciughe di Cetara, aglio e origano", price: 6.0 },
-      { id: "cl10", cat: "Le Classiche", name: "Tedesca", desc: "Fior di latte di Agerola, würstel e patatine", price: 7.5 },
-      { id: "cl11", cat: "Le Classiche", name: "La Vera Bellezza", desc: "Ripieno di fior di latte di Agerola e ricotta, all'uscita prosciutto crudo di Parma, rucola, scaglie di parmigiano e olio evo", price: 9.0 },
-      { id: "cl12", cat: "Le Classiche", name: "Ripieno", desc: "Pomodoro San Marzano, fior di latte di Agerola, ricotta, salame Napoli e pepe", price: 8.5 },
-      { id: "cl13", cat: "Le Classiche", name: "Zingara", desc: "Pomodorini, fior di latte di Agerola, in uscita prosciutto crudo di Parma, scaglie di parmigiano e rucola", price: 9.0 },
-      { id: "cl14", cat: "Le Classiche", name: "La Saporita", desc: "Fior di latte di Agerola, gorgonzola, emmenthal, scamorza", price: 8.0 },
-      { id: "cl15", cat: "Le Classiche", name: "Popolana", desc: "Provola di Agerola, ragù napoletano, polpettine di carne scottona e ricotta di bufala", price: 9.0 },
-      { id: "cl16", cat: "Le Classiche", name: "Gustosa", desc: "Fior di latte di Agerola, crema di noci, prosciutto crudo di Parma", price: 8.5 },
-      { id: "cl17", cat: "Le Classiche", name: "La Verace", desc: "Pomodoro San Marzano, mozzarella di bufala DOP, basilico e olio evo", price: 8.0 },
-      { id: "cl18", cat: "Le Classiche", name: "Contadina", desc: "Ripieno di scarola stufata con olive nere e capperi, provola di Agerola", price: 8.0 },
-      { id: "cl19", cat: "Le Classiche", name: "Campagnola", desc: "Pomodorini, provola di Agerola e verdure di stagione", price: 8.5 },
-      { id: "cl20", cat: "Le Classiche", name: "Vulio", desc: "Metà ripieno ricotta, salame e fior di latte, metà margherita", price: 8.5 },
-      { id: "cl21", cat: "Le Classiche", name: "Valtellina", desc: "Fior di latte di Agerola, bresaola, rucola e scaglie di parmigiano", price: 9.0 },
-      { id: "cl22", cat: "Le Classiche", name: "Tirolese", desc: "Provola di Agerola, crema di pecorino DOP, speck di montagna", price: 8.5 },
-      { id: "cl23", cat: "Le Classiche", name: "Cafona", desc: "Crema di pistacchio di Bronte, mortadella e provola di Agerola", price: 9.0 },
-      { id: "cl24", cat: "Le Classiche", name: "Sfiziosa", desc: "Crema di noci, fior di latte di Agerola, gorgonzola e speck", price: 8.5 },
-      { id: "cl25", cat: "Le Classiche", name: "Cocozza", desc: "Crema di zucca, fior di latte di Agerola, salsiccia paesana e funghi porcini", price: 9.0 },
-      { id: "cl26", cat: "Le Classiche", name: "Panzarotto", desc: "Fior di latte di Agerola, crocchè di patate, panna e prosciutto cotto", price: 8.0 },
-      { id: "cl27", cat: "Le Classiche", name: "Pizza Fritta Ripiena", desc: "Provola di Agerola, ricotta, cicoli napoletani e pepe", price: 8.0 },
-      { id: "cl28", cat: "Le Classiche", name: "Carrettiera", desc: "Provola di Agerola, salsiccia paesana e friarielli a km0", price: 9.0 },
-      { id: "cl29", cat: "Le Classiche", name: "A' Nonn", desc: "Provola di Agerola, sugo e carne alla genovese, formaggio grattugiato", price: 9.0 },
+      { id: "cl1", cat: "Le classiche", name: "Marinara", desc: "Pomodoro San Marzano, aglio e origano", price: 4.0 },
+      { id: "cl2", cat: "Le classiche", name: "Margherita", desc: "Pomodoro San Marzano e fior di latte di Agerola", price: 5.0 },
+      { id: "cl3", cat: "Le classiche", name: "Napoli", desc: "Pomodoro San Marzano, olive di Gaeta, capperi, acciughe di Cetara, aglio e origano", price: 5.5 },
+      { id: "cl4", cat: "Le classiche", name: "Diavola", desc: "Pomodoro San Marzano, fior di latte di Agerola e salame piccante", price: 6.5 },
+      { id: "cl5", cat: "Le classiche", name: "Parmigiana", desc: "Pomodoro San Marzano, parmigiana di melanzane, provola di Agerola e scaglie di Parmigiano Reggiano", price: 6.5 },
+      { id: "cl6", cat: "Le classiche", name: "Siciliana", desc: "Pomodoro San Marzano, fior di latte di Agerola e melanzane a funghetto", price: 6.5 },
+      { id: "cl7", cat: "Le classiche", name: "Tedesca", desc: "Fior di latte di Agerola, würstel e patatine", price: 6.5 },
+      { id: "cl8", cat: "Le classiche", name: "Verace", desc: "Pomodoro San Marzano, mozzarella di bufala DOP e olio evo", price: 7.0 },
+      { id: "cl9", cat: "Le classiche", name: "La Saporita", desc: "Fior di latte di Agerola, gorgonzola, scamorza ed Emmenthal", price: 7.0 },
+      { id: "cl10", cat: "Le classiche", name: "Mimosa", desc: "Fior di latte di Agerola, panna, prosciutto cotto e mais", price: 7.0 },
+      { id: "cl11", cat: "Le classiche", name: "Panzarotto", desc: "Fior di latte di Agerola, crocchè di patate, panna e prosciutto cotto", price: 7.0 },
+      { id: "cl12", cat: "Le classiche", name: "Pizza Chef", desc: "Fior di latte di Agerola, panna, prosciutto cotto e funghi champignon", price: 7.0 },
+      { id: "cl13", cat: "Le classiche", name: "Campagnola", desc: "Pomodorini, provola di Agerola e verdure di stagione", price: 7.5 },
+      { id: "cl14", cat: "Le classiche", name: "O' Vulio", desc: "Metà ripieno di ricotta, fior di latte di Agerola, salame e pepe, metà Margherita", price: 7.5 },
+      { id: "cl15", cat: "Le classiche", name: "Capricciosa", desc: "Pomodoro San Marzano, fior di latte di Agerola, carciofini, funghi champignon, cotto e olive nere", price: 7.5 },
+      { id: "cl16", cat: "Le classiche", name: "Cafona", desc: "Crema di pistacchio, mortadella e provola di Agerola", price: 8.5 },
+      { id: "cl17", cat: "Le classiche", name: "Sfiziosa", desc: "Fior di latte di Agerola, gorgonzola, crema di noci e speck", price: 8.0 },
+      { id: "cl18", cat: "Le classiche", name: "Carrettiera", desc: "Provola di Agerola, friarielli a km0 e salsiccia", price: 8.0 },
+      { id: "cl19", cat: "Le classiche", name: "Gustosa", desc: "Fior di latte di Agerola, crema di noci e prosciutto crudo di Parma", price: 8.0 },
+      { id: "cl20", cat: "Le classiche", name: "Zingara", desc: "Pomodorini, fior di latte di Agerola, prosciutto crudo di Parma, rucola e scaglie", price: 8.0 },
+      { id: "cl21", cat: "Le classiche", name: "Valtellina", desc: "Fior di latte di Agerola, bresaola, rucola e scaglie di Parmigiano Reggiano", price: 8.5 },
+      { id: "cl22", cat: "Le classiche", name: "Popolana", desc: "Provola di Agerola, ragù napoletano, polpettine di carne scottona e ricotta di bufala", price: 8.5 },
+      { id: "cl23", cat: "Le classiche", name: "A' Nonn", desc: "Fior di latte di Agerola, sugo e carne alla genovese e formaggio grattugiato", price: 9.0 },
 
-      // LE GOURMET
-      { id: "go1", cat: "Le Gourmet", name: "Partenope DOP", desc: "Pomodorini rossi del piennolo, pomodorini gialli a pacchetelle, mozzarella di bufala DOP, basilico e olio evo in uscita", price: 9.0 },
-      { id: "go2", cat: "Le Gourmet", name: "Don Mimì", desc: "Pomodorini gialli a pacchetelle, provola di Agerola, spianata calabra, basilico e olio evo", price: 9.0 },
-      { id: "go3", cat: "Le Gourmet", name: "Casertana", desc: "Crema di pecorino DOP, fior di latte di Agerola, funghi porcini e salsiccia di maialino nero casertano", price: 10.0 },
-      { id: "go4", cat: "Le Gourmet", name: "Lucariello", desc: "Pesto di basilico, pomodorini rossi del piennolo, pomodorini gialli a pacchetelle, fior di latte di Agerola, olio evo", price: 9.0 },
-      { id: "go5", cat: "Le Gourmet", name: "La Cetarese", desc: "Mozzarella di bufala DOP, acciughe di Cetara, pomodorini gialli a pacchetelle, olive nere e olio evo", price: 8.5 },
-      { id: "go6", cat: "Le Gourmet", name: "Zuccotto", desc: "Vellutata di zucca, provola di Agerola, pancetta paesana, scaglie di parmigiano", price: 9.0 },
-      { id: "go7", cat: "Le Gourmet", name: "Leopoldo", desc: "Fior di latte e provola di Agerola, pomodorini gialli a pacchetelle, pancetta cafona, tarallo sbriciolato di 'Leopoldo' (a Foria Napoli)", price: 10.0 },
-      { id: "go8", cat: "Le Gourmet", name: "Ripieno Bronte", desc: "Crema di pistacchio di Bronte, fior di latte di Agerola, ricotta di bufala campana, mortadella IGP, basilico e olio evo", price: 9.5 },
-      { id: "go9", cat: "Le Gourmet", name: "La Cilentana", desc: "Fior di latte di Agerola, salamino piccante di maialino nero, olive nere, pomodori secchi del Cilento e scaglie di provolone", price: 9.5 },
+      // PIZZE D'AUTORE
+      { id: "au1", cat: "Pizze d'autore", name: "Partenope DOP", desc: "Pomodorini gialli a pacchetelle, pomodorini rossi del Piennolo, mozzarella di bufala DOP e olio evo", price: 8.5 },
+      { id: "au2", cat: "Pizze d'autore", name: "Don Mimì", desc: "Pomodorini gialli a pacchetelle, provola di Agerola, spianata piccante e olio evo", price: 8.5 },
+      { id: "au3", cat: "Pizze d'autore", name: "Lucariello", desc: "Pesto di basilico, pomodorini rossi del Piennolo, pomodorini gialli a pacchetelle, fior di latte di Agerola e olio evo", price: 8.5 },
+      { id: "au4", cat: "Pizze d'autore", name: "Cilentana", desc: "Fior di latte di Agerola, salamino piccante di maialino nero casertano, pomodori secchi del Cilento e scaglie di caciotta", price: 9.0 },
+      { id: "au5", cat: "Pizze d'autore", name: "Zuccotto", desc: "Vellutata di zucca, provola di Agerola, pancetta e scaglie di Parmigiano Reggiano", price: 8.5 },
+      { id: "au6", cat: "Pizze d'autore", name: "Casertana", desc: "Crema di pecorino, fior di latte di Agerola, funghi porcini e salsiccia di maialino nero", price: 9.0 },
+      { id: "au7", cat: "Pizze d'autore", name: "Leopoldo", desc: "Fior di latte di Agerola, datterini gialli, pancetta cafona e tarallo di 'Leopoldo' sbriciolato", price: 9.0 },
+      { id: "au8", cat: "Pizze d'autore", name: "Cocozza", desc: "Fior di latte di Agerola, vellutata di zucca, funghi porcini e salsiccia di maialino casertano", price: 9.0 },
 
-      // PANUOZZI
-      { id: "pz1", cat: "Panuozzi", name: "Profumato", desc: "Fior di latte di Agerola, pomodorini, prosciutto crudo di Parma e rucola", price: 9.0 },
-      { id: "pz2", cat: "Panuozzi", name: "Leggero", desc: "Bresaola, fior di latte di Agerola, rucola e scaglie di parmigiano", price: 9.0 },
-      { id: "pz3", cat: "Panuozzi", name: "Panuozzo Paesano", desc: "Provola di Agerola, salsiccia paesana e friarielli a km0", price: 9.0 },
+      // I RIPIENI
+      { id: "ri1", cat: "I ripieni", name: "Ripieno", desc: "Pomodoro San Marzano, fior di latte di Agerola, ricotta, salame e pepe", price: 7.5 },
+      { id: "ri2", cat: "I ripieni", name: "Pizza Fritta", desc: "Calzone fritto con provola di Agerola, ricotta, cicoli e pepe", price: 7.5 },
+      { id: "ri3", cat: "I ripieni", name: "Contadina", desc: "Ripieno di scarola, provola di Agerola e olive nere", price: 7.5 },
+      { id: "ri4", cat: "I ripieni", name: "Ripieno Bronte", desc: "Crema di pistacchio di Bronte, fior di latte di Agerola, ricotta di bufala, mortadella di Modena IGP e basilico", price: 9.0 },
+      { id: "ri5", cat: "I ripieni", name: "La Vera Bellezza", desc: "Ripieno con fior di latte di Agerola e ricotta, all'uscita prosciutto crudo, rucola e scaglie di Parmigiano Reggiano", price: 8.0 },
 
-      // PANINI
-      { id: "pn1", cat: "Panini", name: "Completo", desc: "Doppio hamburger, insalata mista, provola di Agerola, patate fritte*", price: 9.0 },
-      { id: "pn2", cat: "Panini", name: "Mamma", desc: "Provola di Agerola, melanzane a funghetto, polpettine di carne scottona", price: 8.5 },
-      { id: "pn3", cat: "Panini", name: "Pao", desc: "Cotoletta di carne, fior di latte di Agerola e patate fritte*", price: 8.5 },
+      // I PANINI
+      { id: "pa1", cat: "I panini", name: "Pub", desc: "Cotoletta, patate e fior di latte di Agerola", price: 7.5 },
+      { id: "pa2", cat: "I panini", name: "Mamma", desc: "Provola di Agerola, melanzane a funghetto e polpette di carne di scottona", price: 8.0 },
+      { id: "pa3", cat: "I panini", name: "Completo", desc: "Doppio hamburger, insalata mista, provola di Agerola e patatine fritte", price: 9.0 },
 
-      // ... PER FINIRE
-      { id: "do1", cat: "...Per Finire", name: "Ananas", desc: "", price: 4.0 },
-      { id: "do2", cat: "...Per Finire", name: "Tagliata di Frutta", desc: "", price: 4.0 },
-      { id: "do3", cat: "...Per Finire", name: "Tiramisù", desc: "", price: 4.5 },
-      { id: "do4", cat: "...Per Finire", name: "Cocco e Nutella", desc: "", price: 5.0 },
-      { id: "do5", cat: "...Per Finire", name: "Tortino al Cioccolato con Cuore Caldo e Gelato a Vaniglia", desc: "", price: 6.0 },
-      { id: "do6", cat: "...Per Finire", name: "Cheesecake Vari Gusti", desc: "", price: 4.5 },
-      { id: "do7", cat: "...Per Finire", name: "Semifreddi Bindi", desc: "", price: 6.0 },
-      { id: "do8", cat: "...Per Finire", name: "Ricotta e Pera", desc: "", price: 5.0 },
-      { id: "do9", cat: "...Per Finire", name: "Pizza alla Nutella", desc: "", price: 7.5 },
-      { id: "do10", cat: "...Per Finire", name: "Tartufo Bindi", desc: "", price: 5.5 },
-      { id: "do11", cat: "...Per Finire", name: "Sorbetto al Limone", desc: "", price: 4.0 },
-      { id: "do12", cat: "...Per Finire", name: "Croccante Bindi", desc: "", price: 6.5 },
+      // I PANUOZZI
+      { id: "pz1", cat: "I panuozzi", name: "Paesano", desc: "Salsiccia, friarielli a km0 e provola di Agerola", price: 8.0 },
+      { id: "pz2", cat: "I panuozzi", name: "Profumato", desc: "Pomodorini, prosciutto crudo di Parma, rucola e fior di latte di Agerola", price: 8.0 },
+      { id: "pz3", cat: "I panuozzi", name: "Leggero", desc: "Bresaola, fior di latte di Agerola, rucola e scaglie di Parmigiano Reggiano", price: 8.5 },
 
-      // BIBITE
-      { id: "bi1", cat: "Bibite", name: "Coca Cola in vetro cl 0,33", desc: "", price: 2.5 },
-      { id: "bi2", cat: "Bibite", name: "Coca Cola Zero in vetro cl 0,33", desc: "", price: 2.5 },
-      { id: "bi3", cat: "Bibite", name: "Coca Cola 00 in vetro cl 0,33", desc: "", price: 2.5 },
-      { id: "bi4", cat: "Bibite", name: "Fanta in vetro cl 0,33", desc: "", price: 2.5 },
-      { id: "bi5", cat: "Bibite", name: "Sprite in vetro cl 0,33", desc: "", price: 2.5 },
-      { id: "bi6", cat: "Bibite", name: "Acqua Sorgesana in vetro cl 0,75", desc: "", price: 2.0 },
-      { id: "bi7", cat: "Bibite", name: "Acqua Lete in vetro cl 0,75", desc: "", price: 2.0 },
-
-      // BIRRE
-      { id: "br1", cat: "Birre", name: "Weiss Krombacher cl 0,50 (bottiglia)", desc: "", price: 5.0 },
-      { id: "br2", cat: "Birre", name: "Kozel Chiara cl 0,33 (bottiglia)", desc: "", price: 3.0 },
-      { id: "br3", cat: "Birre", name: "Ceres Strong cl 0,33 (bottiglia)", desc: "", price: 4.0 },
-      { id: "br4", cat: "Birre", name: "Birra Forst Rossa Doppio Malto cl 0,33 (bottiglia)", desc: "", price: 4.0 },
-      { id: "br5", cat: "Birre", name: "Menabrea Chiara alla spina cl 0,20", desc: "", price: 3.0 },
-      { id: "br6", cat: "Birre", name: "Menabrea Chiara alla spina cl 0,40", desc: "", price: 4.5 },
-      { id: "br7", cat: "Birre", name: "Menabrea Rossa alla spina cl 0,20", desc: "", price: 3.5 },
-      { id: "br8", cat: "Birre", name: "Menabrea Rossa alla spina cl 0,40", desc: "", price: 6.0 },
-      { id: "br9", cat: "Birre", name: "Menabrea Rossa alla spina cl 0,50", desc: "", price: 7.0 },
-
-      // VINI
-      { id: "vn1", cat: "Vini", name: "Falanghina della Casa cl 0,75 (Bottiglia)", desc: "Vino Bianco", price: 7.0 },
-      { id: "vn2", cat: "Vini", name: "Falanghina della Casa (Calice)", desc: "Vino Bianco", price: 2.5 },
-      { id: "vn3", cat: "Vini", name: "Greco IGP Cantine Santacosta cl 0,75 (Bottiglia)", desc: "Vino Bianco", price: 15.0 },
-      { id: "vn4", cat: "Vini", name: "Greco IGP Cantine Santacosta (Calice)", desc: "Vino Bianco", price: 4.5 },
-      { id: "vn5", cat: "Vini", name: "Pallagrello Quercete Terre del Volturno cl 0,75 (Bottiglia)", desc: "Vino Bianco", price: 18.0 },
-      { id: "vn6", cat: "Vini", name: "Pallagrello Quercete Terre del Volturno (Calice)", desc: "Vino Bianco", price: 4.5 },
-      { id: "vn7", cat: "Vini", name: "Pompeiano Falanghina Frizzante Cantine Federiciane cl 0,75", desc: "Vino Bianco", price: 15.0 },
-      { id: "vn8", cat: "Vini", name: "Aglianico della Casa cl 0,75 (Bottiglia)", desc: "Vino Rosso", price: 7.0 },
-      { id: "vn9", cat: "Vini", name: "Aglianico della Casa (Calice)", desc: "Vino Rosso", price: 2.5 },
-      { id: "vn10", cat: "Vini", name: "Piedirosso IGP Tenuta Principe cl 0,75 (Bottiglia)", desc: "Vino Rosso", price: 12.0 },
-      { id: "vn11", cat: "Vini", name: "Piedirosso IGP Tenuta Principe (Calice)", desc: "Vino Rosso", price: 3.5 },
-      { id: "vn12", cat: "Vini", name: "Epomeo Rosso Casa Vinicola Carlo Mazzella (Ischia) cl 0,75 (Bottiglia)", desc: "Vino Rosso", price: 15.0 },
-      { id: "vn13", cat: "Vini", name: "Epomeo Rosso Casa Vinicola Carlo Mazzella (Calice)", desc: "Vino Rosso", price: 4.5 },
-      { id: "vn14", cat: "Vini", name: "Pallagrello Quercete Terre del Volturno Rosso cl 0,75 (Bottiglia)", desc: "Vino Rosso", price: 18.0 },
-      { id: "vn15", cat: "Vini", name: "Pallagrello Quercete Terre del Volturno Rosso (Calice)", desc: "Vino Rosso", price: 4.5 },
-      { id: "vn16", cat: "Vini", name: "Casavecchia Quercete Terre del Volturno cl 0,75 (Bottiglia)", desc: "Vino Rosso", price: 18.0 },
-      { id: "vn17", cat: "Vini", name: "Casavecchia Quercete Terre del Volturno (Calice)", desc: "Vino Rosso", price: 4.5 },
-      { id: "vn18", cat: "Vini", name: "Onice Aglianico Superiore Cantine Nativ cl 0,75", desc: "Vino Rosso", price: 25.0 },
-      { id: "vn19", cat: "Vini", name: "Ocone Frizzichella cl 0,75", desc: "Vino Rosato", price: 15.0 },
-
-      // AMARI
-      { id: "am1", cat: "Amari", name: "Limoncello", desc: "", price: 2.5 },
-      { id: "am2", cat: "Amari", name: "Grappa", desc: "", price: 4.0 },
-      { id: "am3", cat: "Amari", name: "Amaro", desc: "", price: 3.5 },
-      { id: "am4", cat: "Amari", name: "Jefferson", desc: "", price: 5.0 },
-      { id: "am5", cat: "Amari", name: "Rum", desc: "", price: 4.0 },
-      { id: "am6", cat: "Amari", name: "Meloncello", desc: "", price: 2.5 }
+      // DOLCE
+      { id: "do1", cat: "Dolce", name: "Pizza con Nutella Ferrero", desc: "", price: 6.0 }
     ];
 
     /* =====================================================================
-       LOGICA CLIENTE, TAVOLO, CAMERIERE, CARRELLO E INVIO
+       STATO E LOGICA
        ===================================================================== */
-    document.getElementById("callBtnLink").href = `tel:+39${PHONE_NUMBER}`;
+    let currentMode = "table"; // "table" oppure "delivery"
+    let orderCounter = Number(localStorage.getItem("lvb_order_seq") || "0");
 
-    // Popola selettore Tavoli (1..20 + Asporto)
+    function nextOrderNumber() {
+      orderCounter += 1;
+      localStorage.setItem("lvb_order_seq", String(orderCounter));
+      return orderCounter;
+    }
+
+    // Suono "driin" sintetizzato via Web Audio API (nessun file audio esterno necessario)
+    function playDriinSound() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+
+        [880, 1174.66].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq, now + i * 0.14);
+          gain.gain.setValueAtTime(0.001, now + i * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.18, now + i * 0.14 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.14 + 0.45);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.14);
+          osc.stop(now + i * 0.14 + 0.46);
+        });
+      } catch (_) {}
+    }
+
+    document.getElementById("callBtnLink").href = `tel:+39${PHONE_NUMBER}`;
+    document.getElementById("googleReviewLink").href = GOOGLE_REVIEW_URL;
+
+    // Popola selettore Tavoli
     const tableSelect = document.getElementById("tableSelect");
     const params = new URLSearchParams(window.location.search);
     const presetTable = params.get("tavolo");
 
-    for (let i = 1; i <= TOTAL_TABLES; i++) {
+    TABLE_NUMBERS.forEach(num => {
       const opt = document.createElement("option");
-      opt.value = `Tavolo ${i}`;
-      opt.textContent = `Tavolo ${i}`;
-      if (presetTable && String(i) === presetTable) opt.selected = true;
+      opt.value = `Tavolo ${num}`;
+      opt.textContent = `Tavolo ${num}`;
+      if (presetTable && String(num) === presetTable) opt.selected = true;
       tableSelect.appendChild(opt);
-    }
-    const takeOpt = document.createElement("option");
-    takeOpt.value = "Asporto";
-    takeOpt.textContent = "Asporto";
-    tableSelect.appendChild(takeOpt);
+    });
 
-    function getSelectedTable() {
-      return tableSelect.value;
+    const tableHint = document.getElementById("tableStatusHint");
+    function syncTableHint() {
+      if (tableSelect.value) {
+        tableSelect.classList.remove("missing");
+        tableHint.textContent = `Selezionato: ${tableSelect.value}`;
+        tableHint.classList.add("ok");
+      } else {
+        tableSelect.classList.add("missing");
+        tableHint.textContent = "Seleziona il tuo tavolo per ordinare";
+        tableHint.classList.remove("ok");
+      }
     }
+    syncTableHint();
+    tableSelect.addEventListener("change", syncTableHint);
+
+    function ensureTableSelected() {
+      if (!tableSelect.value) {
+        tableSelect.focus();
+        toast("Prima seleziona il numero del tuo tavolo!");
+        return false;
+      }
+      return true;
+    }
+
+    // Switch modalità: Tavolo vs Asporto / Domicilio
+    const modeTableBtn = document.getElementById("modeTableBtn");
+    const modeDeliveryBtn = document.getElementById("modeDeliveryBtn");
+    const tableBar = document.getElementById("tableBar");
+    const deliveryBanner = document.getElementById("deliveryBanner");
+    const deliveryFields = document.getElementById("deliveryFields");
+    const tableTimingField = document.getElementById("tableTimingField");
+
+    modeTableBtn.addEventListener("click", () => {
+      currentMode = "table";
+      modeTableBtn.classList.add("active");
+      modeDeliveryBtn.classList.remove("active");
+      tableBar.style.display = "block";
+      deliveryBanner.classList.remove("active");
+      deliveryFields.style.display = "none";
+      tableTimingField.style.display = "block";
+      document.getElementById("custFullName").required = false;
+      document.getElementById("custStreet").required = false;
+    });
+
+    modeDeliveryBtn.addEventListener("click", () => {
+      currentMode = "delivery";
+      modeDeliveryBtn.classList.add("active");
+      modeTableBtn.classList.remove("active");
+      tableBar.style.display = "none";
+      deliveryBanner.classList.add("active");
+      deliveryFields.style.display = "block";
+      tableTimingField.style.display = "none";
+      document.getElementById("custFullName").required = true;
+      document.getElementById("custStreet").required = true;
+    });
 
     function euro(n) {
       return n.toFixed(2).replace(".", ",") + " €";
@@ -1037,27 +1231,80 @@
       el.textContent = msg;
       el.style.display = "block";
       clearTimeout(window._t);
-      window._t = setTimeout(() => { el.style.display = "none"; }, 1700);
+      window._t = setTimeout(() => { el.style.display = "none"; }, 2000);
     }
 
-    // Chiama Cameriere
-    document.getElementById("callWaiterBtn").addEventListener("click", async () => {
-      const tavolo = getSelectedTable();
+    // Notifica Chiama Cameriere (solo in modalità tavolo, con tavolo obbligatorio)
+    const waiterModal = document.getElementById("waiterModal");
+    let selectedReason = "Richiesta assistenza al tavolo";
+    let waiterCooldown = false;
+
+    document.getElementById("openWaiterModalBtn").addEventListener("click", () => {
+      if (!ensureTableSelected()) return;
+      document.getElementById("waiterModalTitle").textContent = `Chiama Cameriere — ${tableSelect.value}`;
+      waiterModal.classList.add("open");
+    });
+
+    document.getElementById("closeWaiterModal").addEventListener("click", () => waiterModal.classList.remove("open"));
+    waiterModal.addEventListener("click", e => { if (e.target === waiterModal) waiterModal.classList.remove("open"); });
+
+    document.querySelectorAll(".reason-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll(".reason-chip").forEach(c => c.classList.remove("selected"));
+        chip.classList.add("selected");
+        selectedReason = chip.dataset.reason;
+      });
+    });
+
+    document.getElementById("waiterCallForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+      if (!ensureTableSelected()) return;
+      if (waiterCooldown) {
+        toast("Chiamata già inviata poco fa, attendi qualche secondo.");
+        return;
+      }
+
+      const seq = nextOrderNumber();
+      const tavolo = tableSelect.value;
+      const extra = document.getElementById("waiterExtraNote").value.trim();
+
       if (SERVER_ENDPOINT) {
         try {
           await fetch(SERVER_ENDPOINT, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ tipo: "chiamata_cameriere", tavolo, timestamp: new Date().toISOString() })
+            body: JSON.stringify({
+              tipo: "chiamata_cameriere",
+              numeroCronologico: seq,
+              tavolo,
+              motivo: selectedReason,
+              nota: extra,
+              timestamp: new Date().toISOString()
+            })
           });
         } catch (_) {}
       }
-      const text = encodeURIComponent(`🔔 *La Vera Bellezza* — Richiesta cameriere su *${tavolo}*.`);
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank");
-      toast(`Cameriere avvisato (${tavolo})`);
+
+      playDriinSound();
+      let msg = `🔔 *Chiamata Cameriere (#${seq}) — La Vera Bellezza*\n• *${tavolo}*\n• *Richiesta:* ${selectedReason}`;
+      if (extra) msg += `\n• *Nota:* ${extra}`;
+
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+      waiterModal.classList.remove("open");
+      document.getElementById("waiterExtraNote").value = "";
+      toast(`Chiamata #${seq} inviata per ${tavolo}!`);
+
+      waiterCooldown = true;
+      setTimeout(() => { waiterCooldown = false; }, 5000);
     });
 
-    // Tab Sezioni
+    // Modale Recensione
+    const reviewModal = document.getElementById("reviewModal");
+    document.getElementById("openReviewBtn").addEventListener("click", () => reviewModal.classList.add("open"));
+    document.getElementById("closeReviewModal").addEventListener("click", () => reviewModal.classList.remove("open"));
+    reviewModal.addEventListener("click", e => { if (e.target === reviewModal) reviewModal.classList.remove("open"); });
+
+    // Tab Sezioni Menù
     document.querySelectorAll(".sec-tab").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".sec-tab").forEach(b => b.classList.remove("active"));
@@ -1207,10 +1454,15 @@
 
     const modal = document.getElementById("orderModal");
     document.getElementById("openOrderModal").addEventListener("click", () => {
-      document.getElementById("modalTitle").textContent = `Ordine — ${getSelectedTable()}`;
+      if (currentMode === "table" && !ensureTableSelected()) return;
+      document.getElementById("modalTitle").textContent =
+        currentMode === "table"
+          ? `Ordine — ${tableSelect.value}`
+          : "Ordine Asporto / Domicilio";
       drawModalList();
       modal.classList.add("open");
     });
+
     document.getElementById("closeOrderModal").addEventListener("click", () => modal.classList.remove("open"));
     modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
 
@@ -1249,27 +1501,53 @@
 
     document.getElementById("clientOrderForm").addEventListener("submit", async function(e) {
       e.preventDefault();
+      if (currentMode === "table" && !ensureTableSelected()) return;
+
       const vals = Object.values(cart);
       if (!vals.length) {
         alert("Aggiungi almeno un piatto prima di inviare l'ordinazione.");
         return;
       }
 
-      const tavolo = getSelectedTable();
-      const timing = document.getElementById("timingSelect").value;
+      const seq = nextOrderNumber();
       const notes = document.getElementById("clientNotes").value.trim();
       const total = vals.reduce((a, b) => a + b.price * b.qty, 0);
+      const lines = vals.map(i => `• ${i.qty}x ${i.name} (${euro(i.price * i.qty)})`).join("\n");
 
-      const payload = {
-        tipo: "ordinazione",
-        locale: "La Vera Bellezza",
-        tavolo,
-        tempistica: timing,
-        note: notes,
-        totale: total,
-        piatti: vals,
-        timestamp: new Date().toISOString()
-      };
+      let payload;
+      let msg;
+
+      if (currentMode === "table") {
+        const tavolo = tableSelect.value;
+        const timing = document.getElementById("timingSelect").value;
+        payload = {
+          tipo: "ordine_tavolo",
+          numeroCronologico: seq,
+          tavolo,
+          tempistica: timing,
+          note: notes,
+          totale: total,
+          piatti: vals,
+          timestamp: new Date().toISOString()
+        };
+        msg = `Buongiorno *La Vera Bellezza* — *Ordine #${seq}*\n• *${tavolo}*\n\n${lines}\n\n*Totale indicativo:* ${euro(total)}\n• *Tempistica:* ${timing}`;
+      } else {
+        const fullName = document.getElementById("custFullName").value.trim();
+        const street = document.getElementById("custStreet").value.trim();
+        payload = {
+          tipo: "ordine_asporto_domicilio",
+          numeroCronologico: seq,
+          nomeCognome: fullName,
+          via: street,
+          note: notes,
+          totale: total,
+          piatti: vals,
+          timestamp: new Date().toISOString()
+        };
+        msg = `Buongiorno *La Vera Bellezza* — *Ordine Asporto/Domicilio #${seq}*\n• *Nome e Cognome:* ${fullName}\n• *Via:* ${street}\n\n${lines}\n\n*Totale indicativo:* ${euro(total)}`;
+      }
+
+      if (notes) msg += `\n• *Note:* ${notes}`;
 
       if (SERVER_ENDPOINT) {
         try {
@@ -1281,13 +1559,7 @@
         } catch (_) {}
       }
 
-      const lines = vals.map(i => `• ${i.qty}x ${i.name} (${euro(i.price * i.qty)})`).join("\n");
-      let msg = `Buongiorno *La Vera Bellezza*, ordinazione da *${tavolo}*:\n\n`;
-      msg += `${lines}\n\n`;
-      msg += `*Totale indicativo:* ${euro(total)}\n`;
-      msg += `• *Tempistica:* ${timing}\n`;
-      if (notes) msg += `• *Note:* ${notes}\n`;
-
+      playDriinSound();
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
     });
   </script>
