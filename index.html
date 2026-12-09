@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>La Vera Bellezza — Tavoli & Asporto | Caserta</title>
+  <title>La Vera Bellezza — Tavoli, Asporto & Domicilio | Caserta</title>
   <style>
     :root {
       --azzurro: #0088d1;
@@ -94,8 +94,8 @@
 
     .mode-switch {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
       background: rgba(0, 46, 77, 0.42);
       padding: 6px;
       border-radius: 16px;
@@ -106,14 +106,14 @@
     .mode-btn {
       border: none;
       border-radius: 12px;
-      padding: 11px 8px;
+      padding: 10px 6px;
       background: transparent;
       color: var(--bianco);
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 900;
       cursor: pointer;
       text-transform: uppercase;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.2px;
     }
 
     .mode-btn.active {
@@ -200,7 +200,7 @@
       color: var(--verde);
     }
 
-    .delivery-banner {
+    .info-banner {
       background: var(--bianco);
       border-radius: 20px;
       padding: 14px;
@@ -209,16 +209,16 @@
       display: none;
     }
 
-    .delivery-banner.active { display: block; }
+    .info-banner.active { display: block; }
 
-    .delivery-banner h3 {
+    .info-banner h3 {
       margin: 0 0 4px;
       font-size: 16px;
       font-weight: 900;
       color: var(--blu-notte);
     }
 
-    .delivery-banner p {
+    .info-banner p {
       margin: 0;
       font-size: 12.5px;
       color: var(--muto);
@@ -227,8 +227,8 @@
 
     .section-tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
       background: rgba(0, 46, 77, 0.38);
       padding: 6px;
       border-radius: 16px;
@@ -239,10 +239,10 @@
     .sec-tab {
       border: none;
       border-radius: 11px;
-      padding: 10px 6px;
+      padding: 10px 8px;
       background: transparent;
       color: var(--bianco);
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 800;
       cursor: pointer;
       line-height: 1.2;
@@ -351,42 +351,6 @@
       text-transform: uppercase;
     }
 
-    .daily-top {
-      background: linear-gradient(135deg, var(--azzurro-chiaro), var(--blu-scuro));
-      color: var(--bianco);
-      padding: 18px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .daily-top h2 {
-      margin: 2px 0 0;
-      font-size: 25px;
-      font-weight: 900;
-      line-height: 1.05;
-    }
-
-    .daily-top h2 span {
-      display: block;
-      color: var(--giallo);
-    }
-
-    .daily-price {
-      background: var(--giallo);
-      color: var(--blu-notte);
-      padding: 10px 14px;
-      border-radius: 16px;
-      text-align: center;
-      font-weight: 900;
-    }
-
-    .daily-price strong { font-size: 26px; display: block; line-height: 1; }
-    .daily-price small { font-size: 10px; text-transform: uppercase; }
-
-    .daily-content { padding: 16px; }
-
     .group-label {
       font-size: 12px;
       font-weight: 900;
@@ -394,31 +358,6 @@
       color: var(--blu-scuro);
       margin: 0 0 7px;
       letter-spacing: 0.6px;
-    }
-
-    .radio-list {
-      display: grid;
-      gap: 7px;
-      margin-bottom: 14px;
-    }
-
-    .radio-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 11px 13px;
-      border-radius: 13px;
-      border: 2px solid var(--bordo);
-      background: var(--ghiaccio);
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .radio-item:has(input:checked) {
-      border-color: var(--azzurro);
-      background: #d9f0fd;
-      color: var(--blu-notte);
     }
 
     .search-wrap { padding: 12px 12px 6px; }
@@ -595,6 +534,8 @@
       text-transform: uppercase;
       white-space: nowrap;
     }
+
+    .bar-bill-btn[hidden] { display: none; }
 
     .bar-cta {
       border: none;
@@ -839,11 +780,14 @@
       <h1 class="brand-title">La Vera Bellezza</h1>
     </header>
 
+    <!-- TRE SEZIONI DISTINTE: TAVOLO, ASPORTO, DOMICILIO -->
     <div class="mode-switch" role="tablist">
-      <button type="button" class="mode-btn active" id="modeTableBtn">Ordine al Tavolo</button>
-      <button type="button" class="mode-btn" id="modeDeliveryBtn">Asporto / Domicilio</button>
+      <button type="button" class="mode-btn active" id="modeTableBtn">Tavolo</button>
+      <button type="button" class="mode-btn" id="modeTakeawayBtn">Asporto</button>
+      <button type="button" class="mode-btn" id="modeDeliveryBtn">Domicilio</button>
     </div>
 
+    <!-- TAVOLO OBBLIGATORIO + CHIAMA CAMERIERE -->
     <div class="table-bar" id="tableBar">
       <div class="table-top-row">
         <div class="table-select-group">
@@ -861,14 +805,21 @@
       </div>
     </div>
 
-    <div class="delivery-banner" id="deliveryBanner">
-      <h3>Ordine da Asporto o Consegna a Domicilio</h3>
-      <p>Scegli i piatti dal menù qui sotto: al momento dell'invio ti chiederemo <strong>Nome e Cognome</strong> e <strong>Via di casa</strong> per il ritiro o la consegna.</p>
+    <!-- CASELLA ASPORTO (NESSUN DATO PERSONALE OBBLIGATORIO) -->
+    <div class="info-banner" id="takeawayBanner">
+      <h3>Ordine da Asporto</h3>
+      <p>Aggiungi i piatti al carrello e invia l'ordine. Se vuoi puoi aggiungere una nota prima dell'invio.</p>
     </div>
 
+    <!-- CASELLA DOMICILIO (INDIRIZZO DI CASA OBBLIGATORIO) -->
+    <div class="info-banner" id="deliveryBanner">
+      <h3>Consegna a Domicilio</h3>
+      <p>Aggiungi i piatti al carrello: al momento dell'invio ti verrà richiesto l'<strong>indirizzo di casa</strong>.</p>
+    </div>
+
+    <!-- SOLO PIZZA DEL MESE E MENU COMPLETO -->
     <div class="section-tabs" role="tablist">
       <button type="button" class="sec-tab active" data-panel="p-mese">Pizza del Mese</button>
-      <button type="button" class="sec-tab" data-panel="p-giorno">Menù del Giorno</button>
       <button type="button" class="sec-tab" data-panel="p-tutti">Menù Completo</button>
     </div>
 
@@ -898,34 +849,6 @@
       </div>
     </section>
 
-    <section class="panel" id="p-giorno">
-      <div class="card-box">
-        <div class="daily-top">
-          <div>
-            <span id="giornoData" style="font-size:11px;font-weight:900;background:#ffd400;color:#00395c;padding:3px 9px;border-radius:999px;text-transform:uppercase;"></span>
-            <h2>Menù del<span>GIORNO</span></h2>
-          </div>
-          <div class="daily-price">
-            <strong id="giornoPrezzo"></strong>
-            <small>Contorno incl.</small>
-          </div>
-        </div>
-        <div class="scacchiera"></div>
-        <div class="daily-content">
-          <p class="group-label">Scegli il Primo</p>
-          <div class="radio-list" id="giornoPrimi"></div>
-
-          <p class="group-label">Scegli il Secondo (contorno incluso)</p>
-          <div class="radio-list" id="giornoSecondi"></div>
-
-          <p id="giornoNota" style="font-size:12px;font-weight:700;color:#4e6476;text-align:center;margin:0 0 12px;"></p>
-          <button type="button" class="btn-giallo" style="width:100%;" id="addGiornoBtn">
-            + Aggiungi Menù del Giorno
-          </button>
-        </div>
-      </div>
-    </section>
-
     <section class="panel" id="p-tutti">
       <div class="card-box">
         <div class="search-wrap">
@@ -937,7 +860,7 @@
     </section>
   </div>
 
-  <!-- BARRA IN BASSO: CARRELLO + INVIA ORDINE + RICHIEDI IL CONTO -->
+  <!-- BARRA IN BASSO -->
   <div class="bottom-bar">
     <div class="bottom-inner">
       <div class="bar-meta">
@@ -951,7 +874,7 @@
     </div>
   </div>
 
-  <!-- MODALE NOTIFICA CHIAMA CAMERIERE -->
+  <!-- MODALE NOTIFICA CHIAMA CAMERIERE (SENZA CONTO) -->
   <div class="modal-bg" id="waiterModal">
     <div class="modal-card">
       <div class="modal-head">
@@ -965,7 +888,6 @@
           <button type="button" class="reason-chip selected" data-reason="Richiesta assistenza al tavolo">Assistenza al tavolo</button>
           <button type="button" class="reason-chip" data-reason="Acqua / Bevande">Acqua / Bevande</button>
           <button type="button" class="reason-chip" data-reason="Posate / Tovaglioli">Posate / Tovaglioli</button>
-          <button type="button" class="reason-chip" data-reason="Richiesta conto">Conto</button>
         </div>
 
         <div class="field">
@@ -975,14 +897,14 @@
 
         <div class="send-stack">
           <button type="submit" class="btn-send btn-send-order">
-            🔔 INVIA AVVISO AL TAVOLO
+            🔔 INVIA L'AVVISO
           </button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- MODALE CARRELLO (NUOVI ORDINI + ORDINI GIÀ INVIATI) -->
+  <!-- MODALE CARRELLO -->
   <div class="modal-bg" id="orderModal">
     <div class="modal-card">
       <div class="modal-head">
@@ -999,17 +921,13 @@
       </div>
 
       <form id="clientOrderForm">
-        <div id="deliveryFields" style="display:none;">
-          <div class="field">
-            <label for="custFullName">Nome e Cognome *</label>
-            <input type="text" id="custFullName" placeholder="Es. Mario Rossi" />
-          </div>
-          <div class="field">
-            <label for="custStreet">Via di casa / Indirizzo *</label>
-            <input type="text" id="custStreet" placeholder="Es. Via Roma 12, Caserta" />
-          </div>
+        <!-- Campo obbligatorio solo per Domicilio -->
+        <div class="field" id="deliveryAddressField" style="display:none;">
+          <label for="custStreet">Indirizzo di casa *</label>
+          <input type="text" id="custStreet" placeholder="Es. Via Roma 12, Caserta" />
         </div>
 
+        <!-- Tempistica solo per Tavolo -->
         <div class="field" id="tableTimingField">
           <label for="timingSelect">Tempistica di uscita dei piatti</label>
           <select id="timingSelect">
@@ -1020,7 +938,7 @@
         </div>
 
         <div class="field">
-          <label for="clientNotes">Note per la cucina / sala (facoltativo)</label>
+          <label for="clientNotes">Note (facoltativo)</label>
           <textarea id="clientNotes" rows="2" placeholder="Es. ben cotta, senza cipolla, intolleranze..."></textarea>
         </div>
 
@@ -1071,13 +989,8 @@
   </div>
 
   <script>
-    /* =====================================================================
-       CONFIGURAZIONE RAPIDA
-       ===================================================================== */
     const SERVER_ENDPOINT = "";
     const GOOGLE_REVIEW_URL = "https://search.google.com/local/writereview?placeid=ChIJu6tsXc1VOhMRthQDcpj9BD8";
-
-    // Numeri tavoli dalla mappa della sala
     const TABLE_NUMBERS = [10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30];
 
     const PIZZA_MESE = {
@@ -1087,20 +1000,6 @@
       deadline: "Disponibile fino al 30 Dicembre",
       price: 10.0,
       image: "pizza-del-mese.jpg"
-    };
-
-    const MENU_GIORNO = {
-      date: "9 Dicembre",
-      price: 8.0,
-      note: "*Menù valido solo a pranzo • Contorno incluso",
-      primi: [
-        "Paccheri ragù e ricotta",
-        "Orecchiette pesto e mozzarella"
-      ],
-      secondi: [
-        "Provola alla pizzaiola",
-        "Cotoletta"
-      ]
     };
 
     const MENU_ITEMS = [
@@ -1171,14 +1070,12 @@
       { id: "do1", cat: "Dolce", name: "Pizza con Nutella Ferrero", desc: "", price: 6.0 }
     ];
 
-    /* =====================================================================
-       STATO CARRELLO, STORICO INVII E CONTATORE CRONOLOGICO
-       ===================================================================== */
     document.getElementById("googleReviewBtn").href = GOOGLE_REVIEW_URL;
 
-    let currentMode = "table"; // "table" oppure "delivery"
-    const draftCart = {};     // piatti in bozza da inviare
-    const sentOrders = [];    // ordini già inviati in questa sessione
+    // Modalità: "table" | "takeaway" | "delivery"
+    let currentMode = "table";
+    const draftCart = {};
+    const sentOrders = [];
     let orderSeq = Number(localStorage.getItem("lvb_seq") || "0");
 
     function nextSeq() {
@@ -1257,37 +1154,42 @@
       return true;
     }
 
-    // Cambio modalità Tavolo / Asporto-Domicilio
+    // Switch modalità: Tavolo / Asporto / Domicilio
     const modeTableBtn = document.getElementById("modeTableBtn");
+    const modeTakeawayBtn = document.getElementById("modeTakeawayBtn");
     const modeDeliveryBtn = document.getElementById("modeDeliveryBtn");
     const tableBar = document.getElementById("tableBar");
+    const takeawayBanner = document.getElementById("takeawayBanner");
     const deliveryBanner = document.getElementById("deliveryBanner");
-    const deliveryFields = document.getElementById("deliveryFields");
+    const deliveryAddressField = document.getElementById("deliveryAddressField");
     const tableTimingField = document.getElementById("tableTimingField");
+    const openBillBtn = document.getElementById("openBillBtn");
+    const modalBillBtn = document.getElementById("modalBillBtn");
+    const custStreetInput = document.getElementById("custStreet");
 
-    modeTableBtn.addEventListener("click", () => {
-      currentMode = "table";
-      modeTableBtn.classList.add("active");
-      modeDeliveryBtn.classList.remove("active");
-      tableBar.style.display = "block";
-      deliveryBanner.classList.remove("active");
-      deliveryFields.style.display = "none";
-      tableTimingField.style.display = "block";
-      document.getElementById("custFullName").required = false;
-      document.getElementById("custStreet").required = false;
-    });
+    function setMode(mode) {
+      currentMode = mode;
+      modeTableBtn.classList.toggle("active", mode === "table");
+      modeTakeawayBtn.classList.toggle("active", mode === "takeaway");
+      modeDeliveryBtn.classList.toggle("active", mode === "delivery");
 
-    modeDeliveryBtn.addEventListener("click", () => {
-      currentMode = "delivery";
-      modeDeliveryBtn.classList.add("active");
-      modeTableBtn.classList.remove("active");
-      tableBar.style.display = "none";
-      deliveryBanner.classList.add("active");
-      deliveryFields.style.display = "block";
-      tableTimingField.style.display = "none";
-      document.getElementById("custFullName").required = true;
-      document.getElementById("custStreet").required = true;
-    });
+      tableBar.style.display = mode === "table" ? "block" : "none";
+      takeawayBanner.classList.toggle("active", mode === "takeaway");
+      deliveryBanner.classList.toggle("active", mode === "delivery");
+
+      deliveryAddressField.style.display = mode === "delivery" ? "block" : "none";
+      custStreetInput.required = mode === "delivery";
+
+      tableTimingField.style.display = mode === "table" ? "block" : "none";
+
+      const isTable = mode === "table";
+      openBillBtn.hidden = !isTable;
+      modalBillBtn.style.display = isTable ? "inline-flex" : "none";
+    }
+
+    modeTableBtn.addEventListener("click", () => setMode("table"));
+    modeTakeawayBtn.addEventListener("click", () => setMode("takeaway"));
+    modeDeliveryBtn.addEventListener("click", () => setMode("delivery"));
 
     function euro(n) {
       return n.toFixed(2).replace(".", ",") + " €";
@@ -1301,7 +1203,7 @@
       window._t = setTimeout(() => { el.style.display = "none"; }, 2100);
     }
 
-    // Notifica Chiama Cameriere (invio notifica, no chiamata telefonica)
+    // Notifica Chiama Cameriere
     const waiterModal = document.getElementById("waiterModal");
     let selectedReason = "Richiesta assistenza al tavolo";
     let waiterCooldown = false;
@@ -1353,7 +1255,7 @@
       setTimeout(() => { waiterCooldown = false; }, 5000);
     });
 
-    // Tab menù
+    // Tab menù (Pizza del Mese / Menù Completo)
     document.querySelectorAll(".sec-tab").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".sec-tab").forEach(b => b.classList.remove("active"));
@@ -1385,27 +1287,6 @@
 
     document.getElementById("addMeseBtn").addEventListener("click", () => {
       addItem(PIZZA_MESE.id, PIZZA_MESE.name, PIZZA_MESE.price);
-    });
-
-    // Menù del giorno
-    document.getElementById("giornoData").textContent = MENU_GIORNO.date;
-    document.getElementById("giornoPrezzo").textContent = `${MENU_GIORNO.price}€`;
-    document.getElementById("giornoNota").textContent = MENU_GIORNO.note;
-
-    const primiBox = document.getElementById("giornoPrimi");
-    MENU_GIORNO.primi.forEach((p, idx) => {
-      primiBox.innerHTML += `<label class="radio-item"><input type="radio" name="gPrimo" value="${p}" ${idx === 0 ? "checked" : ""}/><span>${p}</span></label>`;
-    });
-
-    const secondiBox = document.getElementById("giornoSecondi");
-    MENU_GIORNO.secondi.forEach((s, idx) => {
-      secondiBox.innerHTML += `<label class="radio-item"><input type="radio" name="gSecondo" value="${s}" ${idx === 0 ? "checked" : ""}/><span>${s}</span></label>`;
-    });
-
-    document.getElementById("addGiornoBtn").addEventListener("click", () => {
-      const p = document.querySelector('input[name="gPrimo"]:checked')?.value || "";
-      const s = document.querySelector('input[name="gSecondo"]:checked')?.value || "";
-      addItem(`giorno-${p}-${s}`, `Menù del Giorno (${p} + ${s})`, MENU_GIORNO.price);
     });
 
     // Catalogo
@@ -1509,14 +1390,16 @@
       drawModalCart();
     }
 
-    // Modale Carrello (Nuovi + Già Inviati)
+    // Modale Carrello
     const orderModal = document.getElementById("orderModal");
     document.getElementById("openOrderModal").addEventListener("click", () => {
       if (currentMode === "table" && !ensureTableSelected()) return;
-      document.getElementById("modalTitle").textContent =
-        currentMode === "table"
-          ? `Carrello — ${tableSelect.value}`
-          : "Carrello Asporto / Domicilio";
+      const titles = {
+        table: `Carrello — ${tableSelect.value}`,
+        takeaway: "Carrello — Asporto",
+        delivery: "Carrello — Domicilio"
+      };
+      document.getElementById("modalTitle").textContent = titles[currentMode];
       drawModalCart();
       orderModal.classList.add("open");
     });
@@ -1582,10 +1465,15 @@
       }
     }
 
-    // Invio Ordine (nuovi piatti -> passano in "Ordini già inviati")
+    // Invio Ordine
     document.getElementById("clientOrderForm").addEventListener("submit", async function(e) {
       e.preventDefault();
       if (currentMode === "table" && !ensureTableSelected()) return;
+      if (currentMode === "delivery" && !custStreetInput.value.trim()) {
+        custStreetInput.focus();
+        toast("Inserisci l'indirizzo di casa per la consegna a domicilio!");
+        return;
+      }
 
       const vals = Object.values(draftCart);
       if (!vals.length) {
@@ -1610,12 +1498,20 @@
           piatti: copiedItems,
           timestamp: new Date().toISOString()
         };
+      } else if (currentMode === "takeaway") {
+        payload = {
+          tipo: "ordine_asporto",
+          numeroCronologico: seq,
+          note: notes,
+          totale: total,
+          piatti: copiedItems,
+          timestamp: new Date().toISOString()
+        };
       } else {
         payload = {
-          tipo: "ordine_asporto_domicilio",
+          tipo: "ordine_domicilio",
           numeroCronologico: seq,
-          nomeCognome: document.getElementById("custFullName").value.trim(),
-          via: document.getElementById("custStreet").value.trim(),
+          indirizzo: custStreetInput.value.trim(),
           note: notes,
           totale: total,
           piatti: copiedItems,
@@ -1634,17 +1530,14 @@
       toast(`Ordine #${seq} inviato!`);
     });
 
-    // Modale Richiedi il Conto + Recensione
+    // Modale Richiedi il Conto + Recensione (solo tavolo)
     const billModal = document.getElementById("billModal");
     const billConfirmBox = document.getElementById("billConfirmBox");
 
     function openBillModal() {
-      if (currentMode === "table" && !ensureTableSelected()) return;
+      if (currentMode !== "table" || !ensureTableSelected()) return;
       billConfirmBox.classList.remove("active");
-      document.getElementById("billModalTitle").textContent =
-        currentMode === "table"
-          ? `Richiedi il Conto — ${tableSelect.value}`
-          : "Richiedi il Conto — Asporto / Domicilio";
+      document.getElementById("billModalTitle").textContent = `Richiedi il Conto — ${tableSelect.value}`;
 
       const draftTotal = Object.values(draftCart).reduce((a, b) => a + b.price * b.qty, 0);
       const sentTotal = getSentTotal();
@@ -1683,12 +1576,13 @@
       billModal.classList.add("open");
     }
 
-    document.getElementById("openBillBtn").addEventListener("click", openBillModal);
-    document.getElementById("modalBillBtn").addEventListener("click", openBillModal);
+    openBillBtn.addEventListener("click", openBillModal);
+    modalBillBtn.addEventListener("click", openBillModal);
     document.getElementById("closeBillModal").addEventListener("click", () => billModal.classList.remove("open"));
     billModal.addEventListener("click", e => { if (e.target === billModal) billModal.classList.remove("open"); });
 
     document.getElementById("confirmBillBtn").addEventListener("click", async () => {
+      if (currentMode !== "table" || !ensureTableSelected()) return;
       const seq = nextSeq();
       const draftTotal = Object.values(draftCart).reduce((a, b) => a + b.price * b.qty, 0);
       const grandTotal = draftTotal + getSentTotal();
@@ -1696,10 +1590,7 @@
       await sendToServer({
         tipo: "richiesta_conto",
         numeroCronologico: seq,
-        modalita: currentMode,
-        tavolo: currentMode === "table" ? tableSelect.value : null,
-        nomeCognome: currentMode === "delivery" ? document.getElementById("custFullName").value.trim() : null,
-        via: currentMode === "delivery" ? document.getElementById("custStreet").value.trim() : null,
+        tavolo: tableSelect.value,
         totale: grandTotal,
         timestamp: new Date().toISOString()
       });
