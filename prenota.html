@@ -14,7 +14,7 @@
       --accent-dark: #5e1510;
       --gold: #c29248;
       --border: #e4d8c8;
-      --whatsapp: #1f5a3a;
+      --confirm: #1f5a3a;
       --call: #9e2a2b;
     }
 
@@ -210,14 +210,59 @@
       opacity: 0.96;
     }
 
-    .btn-whatsapp {
-      background: linear-gradient(135deg, #215e3d, var(--whatsapp));
+    .btn-send {
+      background: linear-gradient(135deg, #215e3d, var(--confirm));
       box-shadow: 0 8px 18px rgba(31, 90, 58, 0.25);
     }
 
     .btn-call {
       background: linear-gradient(135deg, var(--call), var(--accent-dark));
       box-shadow: 0 8px 18px rgba(158, 42, 43, 0.25);
+    }
+
+    .btn-secondary {
+      background: #2b1a16;
+      color: #f6ead6;
+      font-size: 12.5px;
+      padding: 11px 16px;
+    }
+
+    .confirmation-box {
+      display: none;
+      background: #edf7f1;
+      border: 1.5px solid #9bd0b0;
+      border-radius: 18px;
+      padding: 16px;
+      margin-top: 16px;
+      color: var(--ink);
+    }
+
+    .confirmation-box.show {
+      display: block;
+    }
+
+    .confirmation-title {
+      margin: 0 0 8px;
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--confirm);
+    }
+
+    .confirmation-text {
+      margin: 0 0 12px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .confirmation-recap {
+      background: #ffffff;
+      border: 1px solid #cde5d5;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      margin-bottom: 12px;
     }
 
     .footer-note {
@@ -247,7 +292,7 @@
 
       <div class="body">
         <p class="intro">
-          Scegli l'esperienza e prenota. Puoi inviare la richiesta su WhatsApp o chiamarci direttamente per riservare il tuo tavolo.
+          Compila i dati per inviare la tua richiesta di prenotazione direttamente al locale oppure chiamaci subito.
         </p>
 
         <form id="bookingForm">
@@ -321,25 +366,41 @@
           </div>
 
           <div class="info-box">
-            <strong>Info utile:</strong> la prenotazione è valida dopo la conferma da parte della pizzeria. Per tavolate numerose o richieste particolari indicalo nelle note.
+            <strong>Come funziona:</strong> inviando il modulo la richiesta arriva subito al pannello del locale. Riceverai qui il riepilogo di invio e, se hai urgenza o vuoi conferma immediata a voce, puoi chiamarci direttamente.
           </div>
 
           <div class="btn-group">
-            <button type="submit" class="action-btn btn-whatsapp">
-              PRENOTA SU WHATSAPP
+            <button type="submit" class="action-btn btn-send">
+              INVIA PRENOTAZIONE
             </button>
             <a href="tel:08231543535" class="action-btn btn-call">
               CHIAMA DIRETTAMENTE
             </a>
           </div>
-          <p class="footer-note">Gratuito • Conferma immediata del tavolo</p>
+
+          <div class="confirmation-box" id="confirmationBox" aria-live="polite">
+            <h2 class="confirmation-title">✅ Richiesta di prenotazione inviata al locale</h2>
+            <p class="confirmation-text">
+              Abbiamo trasmesso la tua richiesta a <strong>La Vera Bellezza</strong>. La prenotazione sarà confermata dallo staff del locale (puoi chiamarci direttamente al numero qui sotto per qualsiasi verifica o urgenza).
+            </p>
+            <div class="confirmation-recap" id="confirmationRecap"></div>
+            <div class="btn-group">
+              <a href="tel:08231543535" class="action-btn btn-call">
+                CHIAMA LA PIZZERIA
+              </a>
+              <button type="button" class="action-btn btn-secondary" id="newBookingBtn">
+                Fai un'altra prenotazione
+              </button>
+            </div>
+          </div>
+
+          <p class="footer-note">La Vera Bellezza • Caserta</p>
         </form>
       </div>
     </div>
   </div>
 
   <script>
-    const WHATSAPP_NUMBER = "393389743948";
     const bookingChannel = ("BroadcastChannel" in window)
       ? new BroadcastChannel("lvb_caserta_channel")
       : null;
@@ -369,7 +430,12 @@
       return `${d}/${m}/${y}`;
     }
 
-    document.getElementById("bookingForm").addEventListener("submit", function(e) {
+    const form = document.getElementById("bookingForm");
+    const confirmationBox = document.getElementById("confirmationBox");
+    const confirmationRecap = document.getElementById("confirmationRecap");
+    const newBookingBtn = document.getElementById("newBookingBtn");
+
+    form.addEventListener("submit", function(e) {
       e.preventDefault();
 
       const tipo = hiddenTipo.value;
@@ -394,20 +460,25 @@
         });
       }
 
-      let msg = `Buongiorno pizzeria *La Vera Bellezza*, vorrei prenotare un tavolo:\n\n`;
-      msg += `• *Tipo:* ${tipo}\n`;
-      msg += `• *Nome:* ${nome}\n`;
-      msg += `• *Data:* ${data}\n`;
-      msg += `• *Orario:* ${ora}\n`;
-      msg += `• *Persone:* ${persone}\n`;
-      msg += `• *Telefono:* ${telefono}\n`;
-      if (note) {
-        msg += `• *Note:* ${note}\n`;
-      }
-      msg += `\nResto in attesa di conferma, grazie!`;
+      confirmationRecap.innerHTML = `
+        <strong>Nome:</strong> ${nome}<br>
+        <strong>Esperienza:</strong> ${tipo}<br>
+        <strong>Data e ora:</strong> ${data} alle ${ora}<br>
+        <strong>Persone:</strong> ${persone}<br>
+        <strong>Telefono:</strong> ${telefono}
+        ${note ? `<br><strong>Note:</strong> ${note}` : ""}
+      `;
 
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
-      window.open(url, "_blank");
+      confirmationBox.classList.add("show");
+      confirmationBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    newBookingBtn.addEventListener("click", () => {
+      form.reset();
+      dateInput.value = `${yyyy}-${mm}-${dd}`;
+      chips.forEach((c, idx) => c.classList.toggle("active", idx === 0));
+      hiddenTipo.value = "Tavolo in Pizzeria";
+      confirmationBox.classList.remove("show");
     });
   </script>
 </body>
