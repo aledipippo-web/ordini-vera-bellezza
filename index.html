@@ -422,6 +422,26 @@
       cursor: pointer;
     }
 
+    .subtotal-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      font-size: 14px;
+      color: var(--muto);
+      font-weight: 700;
+    }
+
+    .delivery-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 6px;
+      font-size: 14.5px;
+      color: var(--blu-notte);
+      font-weight: 800;
+    }
+
     .total-line {
       display: flex;
       justify-content: space-between;
@@ -576,7 +596,7 @@
       </div>
       <span class="badge-citta">Caserta • La Vera Bellezza</span>
       <h1>Ordini e Prenotazioni</h1>
-      <p class="subtitle">Asporto • Domicilio • Prenota un Tavolo</p>
+      <p class="subtitle">Asporto • Domicilio • Prenota un Tavolo (12:00–14:00 • 19:00–23:00)</p>
       <div class="top-nav">
         <a class="nav-pill" href="cucina.html">Gestione Locale</a>
       </div>
@@ -586,7 +606,7 @@
       <h2 class="section-title">1. Scegli Modalità</h2>
       <div class="mode-grid">
         <button type="button" class="mode-btn active" data-mode="Asporto">Asporto</button>
-        <button type="button" class="mode-btn" data-mode="Domicilio">Domicilio</button>
+        <button type="button" class="mode-btn" data-mode="Domicilio">Domicilio (+ € 1,50)</button>
         <button type="button" class="mode-btn" data-mode="Prenotazione">Prenota un Tavolo</button>
       </div>
 
@@ -603,6 +623,15 @@
       <h2 class="section-title">3. Riepilogo Ordine e Pagamento (<span id="modeBadgeLabel">Asporto</span>)</h2>
       <div id="cartItems">
         <p style="font-size:14px;color:var(--muto);margin:0;">Nessun articolo selezionato.</p>
+      </div>
+
+      <div class="subtotal-line" id="subtotalRow">
+        <span>Subtotale articoli</span>
+        <span id="cartSubtotal">€ 0,00</span>
+      </div>
+      <div class="delivery-line hidden" id="deliveryFeeRow">
+        <span>Consegna a domicilio</span>
+        <span id="deliveryFeeValue">€ 1,50</span>
       </div>
 
       <div class="field" style="margin-top:14px;">
@@ -653,6 +682,16 @@
   <script>
     // INSERISCI QUI IL LINK DI PAGAMENTO SUMUP DELLA PIZZERIA (es. "https://pay.sumup.com/b2c/...")
     const SUMUP_LINK = "https://pay.sumup.com/";
+    const DELIVERY_FEE = 1.50;
+
+    const FASCE_ORARIE = [
+      "12:00", "12:15", "12:30", "12:45",
+      "13:00", "13:15", "13:30", "13:45", "14:00",
+      "19:00", "19:15", "19:30", "19:45",
+      "20:00", "20:15", "20:30", "20:45",
+      "21:00", "21:15", "21:30", "21:45",
+      "22:00", "22:15", "22:30", "22:45", "23:00"
+    ];
 
     const CHANNEL_NAME = "lvb_caserta_channel";
     const CUCINA_STATE_KEY = "lvb_cucina_state_v4";
@@ -774,6 +813,31 @@
     let selectedCategory = "Tutte";
     let cart = [];
 
+    function formatEuro(val) {
+      return `€ ${Number(val || 0).toFixed(2).replace(".", ",")}`;
+    }
+
+    function buildTimeOptions(placeholderText = "Seleziona orario (12–14 / 19–23)...") {
+      return `
+        <option value="">${placeholderText}</option>
+        <optgroup label="Pranzo (12:00 – 14:00)">
+          ${FASCE_ORARIE.filter(t => t.startsWith("12:") || t.startsWith("13:") || t === "14:00")
+            .map(t => `<option value="${t}">${t}</option>`).join("")}
+        </optgroup>
+        <optgroup label="Cena (19:00 – 23:00)">
+          ${FASCE_ORARIE.filter(t => t.startsWith("19:") || t.startsWith("20:") || t.startsWith("21:") || t.startsWith("22:") || t === "23:00")
+            .map(t => `<option value="${t}">${t}</option>`).join("")}
+        </optgroup>
+      `;
+    }
+
+    function getCartTotals() {
+      const subtotal = cart.reduce((sum, x) => sum + x.price * x.qty, 0);
+      const deliveryFee = (currentMode === "Domicilio" && cart.length > 0) ? DELIVERY_FEE : 0;
+      const total = subtotal + deliveryFee;
+      return { subtotal, deliveryFee, total };
+    }
+
     function generateOrderCode() {
       const num = Math.floor(1000 + Math.random() * 9000);
       return `LVB-${num}`;
@@ -853,16 +917,9 @@
               <input type="date" id="bookDate" value="${today}" min="${today}" />
             </div>
             <div class="field">
-              <label for="bookTime">Orario (obbligatorio)</label>
+              <label for="bookTime">Orario (12:00–14:00 / 19:00–23:00)</label>
               <select id="bookTime">
-                <option value="">Seleziona orario...</option>
-                <option value="19:30">19:30</option>
-                <option value="20:00">20:00</option>
-                <option value="20:30">20:30</option>
-                <option value="21:00">21:00</option>
-                <option value="21:30">21:30</option>
-                <option value="22:00">22:00</option>
-                <option value="22:30">22:30</option>
+                ${buildTimeOptions()}
               </select>
             </div>
           </div>
@@ -903,8 +960,10 @@
             </div>
           </div>
           <div class="field">
-            <label for="takeawayTime">Orario indicativo di ritiro (facoltativo)</label>
-            <input type="text" id="takeawayTime" placeholder="Es. 20:30 / Appena pronto" />
+            <label for="takeawayTime">Orario ritiro (12:00–14:00 / 19:00–23:00)</label>
+            <select id="takeawayTime">
+              ${buildTimeOptions("Seleziona fascia oraria ritiro...")}
+            </select>
           </div>
         `;
       } else {
@@ -935,8 +994,10 @@
               <input type="tel" id="delTelefono" placeholder="Es. 333 1122334" />
             </div>
             <div class="field">
-              <label for="delTime">Fascia oraria consegna (facoltativo)</label>
-              <input type="text" id="delTime" placeholder="Es. 20:30 / Prima possibile" />
+              <label for="delTime">Orario consegna (12:00–14:00 / 19:00–23:00)</label>
+              <select id="delTime">
+                ${buildTimeOptions("Seleziona fascia oraria consegna...")}
+              </select>
             </div>
           </div>
         `;
@@ -952,7 +1013,7 @@
       const note = (document.getElementById("bookNotes")?.value || "").trim();
 
       if (!nome || !telefono || !data || !ora || !persone) {
-        showBookingFeedback("Compila Nome e Cognome, Telefono, Data, Orario e Numero Persone.", true);
+        showBookingFeedback("Compila Nome e Cognome, Telefono, Data, Orario (12–14 / 19–23) e Numero Persone.", true);
         return;
       }
 
@@ -1012,7 +1073,7 @@
                 <div class="item-desc">${item.desc}</div>
               </div>
               <div class="item-right">
-                <span class="item-price">€ ${item.price.toFixed(2).replace(".", ",")}</span>
+                <span class="item-price">${formatEuro(item.price)}</span>
                 <button type="button" class="add-btn" onclick="addToCart('${group.category.replace(/'/g, "\\'")}', ${idx})">+ Aggiungi</button>
               </div>
             </div>
@@ -1066,7 +1127,7 @@
           <div class="cart-row">
             <div>
               <strong>${item.name}</strong><br>
-              <span style="color:var(--muto);font-size:12.5px;">€ ${(item.price * item.qty).toFixed(2).replace(".", ",")}</span>
+              <span style="color:var(--muto);font-size:12.5px;">${formatEuro(item.price * item.qty)}</span>
             </div>
             <div class="qty-controls">
               <button type="button" class="qty-btn" onclick="updateQty(${i}, -1)">-</button>
@@ -1077,15 +1138,27 @@
         `).join("");
       }
 
-      const total = cart.reduce((sum, x) => sum + x.price * x.qty, 0);
+      const { subtotal, deliveryFee, total } = getCartTotals();
       const itemCount = cart.reduce((sum, x) => sum + x.qty, 0);
-      const totalFormatted = `€ ${total.toFixed(2).replace(".", ",")}`;
+      const subtotalFormatted = formatEuro(subtotal);
+      const deliveryFormatted = formatEuro(DELIVERY_FEE);
+      const totalFormatted = formatEuro(total);
 
+      const deliveryRow = document.getElementById("deliveryFeeRow");
+      if (currentMode === "Domicilio" && cart.length > 0) {
+        deliveryRow.classList.remove("hidden");
+      } else {
+        deliveryRow.classList.add("hidden");
+      }
+
+      document.getElementById("cartSubtotal").textContent = subtotalFormatted;
+      document.getElementById("deliveryFeeValue").textContent = deliveryFormatted;
       document.getElementById("cartTotal").textContent = totalFormatted;
+
       document.getElementById("stickyOrderCount").textContent =
         itemCount === 0
           ? "0 articoli nell'ordine"
-          : `${itemCount} ${itemCount === 1 ? "articolo" : "articoli"} nell'ordine`;
+          : `${itemCount} ${itemCount === 1 ? "articolo" : "articoli"} nell'ordine${currentMode === "Domicilio" ? " + consegna" : ""}`;
       document.getElementById("stickyOrderTotal").textContent = totalFormatted;
     }
 
@@ -1094,13 +1167,13 @@
         const nome = (document.getElementById("takeawayName")?.value || "").trim();
         const telefono = (document.getElementById("takeawayPhone")?.value || "").trim();
         const orario = (document.getElementById("takeawayTime")?.value || "").trim();
-        if (!nome || !telefono) {
-          showFeedback("Per l'asporto inserisci nome e cognome e telefono.", true);
+        if (!nome || !telefono || !orario) {
+          showFeedback("Per l'asporto inserisci nome e cognome, telefono e fascia oraria (12–14 / 19–23).", true);
           return null;
         }
         return {
           mode: "Asporto",
-          label: `Asporto — ${nome} (${telefono})${orario ? " • Ritiro: " + orario : ""}`,
+          label: `Asporto — ${nome} (${telefono}) • Ritiro: ${orario}`,
           nome,
           telefono,
           orario
@@ -1114,14 +1187,14 @@
       const telefono = (document.getElementById("delTelefono")?.value || "").trim();
       const orario = (document.getElementById("delTime")?.value || "").trim();
 
-      if (!nome || !cognome || !via || !scala || !telefono) {
-        showFeedback("Per il domicilio sono obbligatori Nome, Cognome, Via di casa, Scala e Telefono.", true);
+      if (!nome || !cognome || !via || !scala || !telefono || !orario) {
+        showFeedback("Per il domicilio sono obbligatori Nome, Cognome, Via di casa, Scala, Telefono e Orario (12–14 / 19–23).", true);
         return null;
       }
 
       return {
         mode: "Domicilio",
-        label: `Domicilio — ${nome} ${cognome} • ${via}, Scala: ${scala} • Tel: ${telefono}${orario ? " • Ora: " + orario : ""}`,
+        label: `Domicilio — ${nome} ${cognome} • ${via}, Scala: ${scala} • Tel: ${telefono} • Ora: ${orario}`,
         nome,
         cognome,
         via,
@@ -1172,12 +1245,21 @@
       if (!info) return;
 
       const notes = document.getElementById("orderNotes").value.trim();
-      const total = cart.reduce((sum, x) => sum + x.price * x.qty, 0);
-      const totalFormatted = `€ ${total.toFixed(2).replace(".", ",")}`;
+      const { subtotal, deliveryFee, total } = getCartTotals();
+      const totalFormatted = formatEuro(total);
       const orderCode = generateOrderCode();
       const paymentStatusLabel = selectedPayment === "SumUp"
         ? "SumUp (Da verificare in cassa)"
         : "Contanti / POS alla consegna o al ritiro";
+
+      const itemsForCucina = cart.map(x => ({ ...x }));
+      if (deliveryFee > 0) {
+        itemsForCucina.push({
+          name: "Consegna a domicilio",
+          price: DELIVERY_FEE,
+          qty: 1
+        });
+      }
 
       const payload = {
         id: `ord_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
@@ -1186,12 +1268,14 @@
         mode: info.mode,
         customerLabel: `[${orderCode}] ${info.label}`,
         customer: info,
-        items: cart.map(x => ({ ...x })),
+        items: itemsForCucina,
+        subtotal,
+        deliveryFee,
         coversCost: 0,
         total,
         paymentMethod: selectedPayment,
         paymentStatusLabel,
-        notes: `[Pagamento: ${paymentStatusLabel}]${notes ? " — " + notes : ""}`,
+        notes: `[Pagamento: ${paymentStatusLabel}]${deliveryFee > 0 ? " [Consegna: +€ 1,50]" : ""}${notes ? " — " + notes : ""}`,
         status: "in_attesa",
         paid: false,
         timestamp: new Date().toISOString()
@@ -1205,14 +1289,14 @@
       if (selectedPayment === "SumUp") {
         showFeedback(`
           Ordine (<strong>${info.mode}</strong>) inviato al locale!<br>
-          Codice Ordine: <span class="order-code-pill">${orderCode}</span> • Totale da pagare: <strong>${totalFormatted}</strong><br>
+          Codice Ordine: <span class="order-code-pill">${orderCode}</span> • Totale da pagare: <strong>${totalFormatted}</strong>${deliveryFee > 0 ? " (consegna € 1,50 inclusa)" : ""}<br>
           Tocca il pulsante qui sotto per pagare con carta su <strong>SumUp</strong> (indica il tuo nome o il codice <strong>${orderCode}</strong> nella causale/nota se richiesta):
           <a class="btn-sumup" href="${SUMUP_LINK}" target="_blank" rel="noopener noreferrer">Paga ${totalFormatted} con SumUp</a>
         `);
       } else {
         showFeedback(`
           Ordine (<strong>${info.mode}</strong>) inviato al locale!<br>
-          Codice Ordine: <span class="order-code-pill">${orderCode}</span> • Totale: <strong>${totalFormatted}</strong><br>
+          Codice Ordine: <span class="order-code-pill">${orderCode}</span> • Totale: <strong>${totalFormatted}</strong>${deliveryFee > 0 ? " (consegna € 1,50 inclusa)" : ""}<br>
           Metodo scelto: <strong>${selectedPayment}</strong>.
         `);
       }
