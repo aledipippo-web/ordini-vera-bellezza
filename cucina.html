@@ -3,11 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gestione Locale — La Vera Bellezza | Caserta</title>
+  <title>Gestione Locale — La Vera Bellezza Caserta</title>
   <style>
     :root {
       --azzurro: #0088d1;
-      --azzurro-chiaro: #29a8eb;
       --blu-scuro: #005587;
       --blu-notte: #00395c;
       --ghiaccio: #eff8fe;
@@ -20,233 +19,181 @@
       --rosso: #b8292f;
     }
 
-    *, *::before, *::after { box-sizing: border-box; }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      padding: 0 0 44px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: linear-gradient(180deg, var(--azzurro-chiaro) 0%, var(--azzurro) 38%, var(--blu-scuro) 100%);
+      background: linear-gradient(180deg, #1ea0e6 0%, var(--blu-scuro) 100%);
       color: var(--testo);
       min-height: 100vh;
     }
 
-    .scacchiera {
-      height: 16px;
-      width: 100%;
-      background-color: var(--bianco);
-      background-image:
-        linear-gradient(45deg, var(--azzurro) 25%, transparent 25%),
-        linear-gradient(-45deg, var(--azzurro) 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, var(--azzurro) 75%),
-        linear-gradient(-45deg, transparent 75%, var(--azzurro) 75%);
-      background-size: 16px 16px;
-      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
-    }
-
     .container {
-      max-width: 920px;
+      max-width: 980px;
       margin: 0 auto;
-      padding: 14px 14px 32px;
+      padding: 20px 16px 50px;
     }
 
-    .top-bar {
+    .header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
       flex-wrap: wrap;
+      gap: 12px;
       color: var(--bianco);
-      margin-bottom: 14px;
+      margin-bottom: 18px;
     }
 
-    .brand-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-left img {
-      width: 68px;
-      height: auto;
-      filter: grayscale(1) contrast(1.8) brightness(1.15) invert(1);
-      mix-blend-mode: screen;
-    }
-
-    h1 {
+    .header h1 {
       margin: 0;
-      font-size: 22px;
+      font-size: 24px;
       font-weight: 900;
     }
 
-    .top-controls {
+    .header-actions {
       display: flex;
-      gap: 8px;
+      gap: 10px;
       flex-wrap: wrap;
-      align-items: center;
     }
 
-    .bell-btn {
-      border: 2px solid var(--blu-notte);
-      background: var(--giallo);
-      color: var(--blu-notte);
-      border-radius: 999px;
-      padding: 8px 14px;
-      font-size: 12px;
-      font-weight: 900;
-      cursor: pointer;
-    }
-
-    .nav-pill {
-      padding: 8px 13px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.18);
+    .btn-top {
+      border: 1.5px solid rgba(255,255,255,0.4);
+      background: rgba(255,255,255,0.16);
       color: var(--bianco);
-      font-size: 12px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 13px;
       font-weight: 800;
       text-decoration: none;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-    }
-
-    .tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
-    .tab-btn {
-      border: 2px solid var(--bordo);
-      background: var(--ghiaccio);
-      color: var(--blu-notte);
-      border-radius: 999px;
-      padding: 9px 14px;
-      font-size: 12.5px;
-      font-weight: 900;
       cursor: pointer;
     }
 
-    .tab-btn.active {
-      background: var(--giallo);
-      border-color: var(--blu-notte);
+    .grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 780px) {
+      .grid { grid-template-columns: 1fr; }
     }
 
     .card {
       background: var(--bianco);
       border-radius: 20px;
-      padding: 16px;
+      padding: 18px;
       box-shadow: 0 12px 28px rgba(0, 35, 65, 0.22);
-      margin-bottom: 14px;
     }
 
     .card-title {
-      margin: 0 0 12px;
-      font-size: 14px;
+      margin: 0 0 14px;
+      font-size: 15px;
       font-weight: 900;
       text-transform: uppercase;
       color: var(--blu-scuro);
-    }
-
-    .entry-card {
-      border: 1.5px solid var(--bordo);
-      background: var(--ghiaccio);
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 10px;
-    }
-
-    .entry-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 6px;
     }
 
-    .pill {
+    .order-box {
+      border: 2px solid var(--bordo);
+      background: var(--ghiaccio);
+      border-radius: 15px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .order-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .badge {
       display: inline-block;
-      padding: 3px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 900;
       text-transform: uppercase;
     }
 
-    .pill-tavolo { background: #d8effd; color: var(--blu-notte); }
-    .pill-asporto { background: #fff3bf; color: var(--blu-notte); }
-    .pill-domicilio { background: #e3fafc; color: #0b7285; }
-    .pill-pending { background: var(--giallo); color: var(--blu-notte); }
-    .pill-paid { background: #d3f9d8; color: var(--verde); }
-    .pill-alert { background: #ffe3e3; color: var(--rosso); }
+    .badge-asporto { background: #d9f0ff; color: var(--blu-notte); }
+    .badge-domicilio { background: var(--giallo); color: var(--blu-notte); }
+    .badge-unpaid { background: #fdecec; color: var(--rosso); border: 1px solid var(--rosso); }
+    .badge-paid { background: #e6f7ed; color: var(--verde); border: 1px solid var(--verde); }
 
-    .act-row {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-top: 8px;
+    .items-list {
+      margin: 8px 0;
+      padding: 8px 10px;
+      background: var(--bianco);
+      border-radius: 10px;
+      font-size: 14px;
     }
 
-    .act-btn {
+    .items-list div {
+      padding: 3px 0;
+      border-bottom: 1px dashed #e2eef7;
+    }
+
+    .items-list div:last-child { border-bottom: none; }
+
+    .actions-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .btn-sm {
       border: none;
       border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 11.5px;
+      padding: 8px 13px;
+      font-size: 12.5px;
       font-weight: 900;
       cursor: pointer;
     }
 
-    .act-pay { background: var(--verde); color: var(--bianco); }
-    .act-del { background: var(--rosso); color: var(--bianco); }
-    .act-undo { background: var(--blu-scuro); color: var(--bianco); }
+    .btn-pay-toggle { background: var(--giallo); color: var(--blu-notte); }
+    .btn-done { background: var(--verde); color: var(--bianco); }
+    .btn-del { background: #f2d7d8; color: var(--rosso); }
   </style>
 </head>
 <body>
-  <div class="scacchiera"></div>
-
   <div class="container">
-    <div class="top-bar">
-      <div class="brand-left">
-        <img src="logo-vera-bellezza.jpg" alt="La Vera Bellezza" onerror="this.style.display='none'" />
-        <div>
-          <h1>La Vera Bellezza — Gestione</h1>
-          <div style="font-size:12px;opacity:0.92;">Campanello attivo su ogni notifica in tempo reale</div>
-        </div>
+    <header class="header">
+      <div>
+        <h1>Gestione Locale — La Vera Bellezza</h1>
+        <div style="font-size:13px;opacity:0.9;">Asporto • Domicilio • Prenotazioni Tavolo • Verifica SumUp</div>
       </div>
+      <div class="header-actions">
+        <a class="btn-top" href="index.html">Apri Pagina Cliente</a>
+        <button type="button" class="btn-top" id="clearCompletedBtn">Pulisci Completati</button>
+      </div>
+    </header>
 
-      <div class="top-controls">
-        <button type="button" class="bell-btn" id="testBellBtn">🔔 Test Campanello (Din-Din-Din)</button>
-        <a class="nav-pill" href="index.html">Menù / Ordini</a>
-        <a class="nav-pill" href="prenota.html">Prenota Tavolo</a>
-      </div>
+    <div class="grid">
+      <section class="card">
+        <h2 class="card-title">
+          <span>Ordini Asporto & Domicilio</span>
+          <span id="ordersCount">0</span>
+        </h2>
+        <div id="ordersList"></div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">
+          <span>Prenotazioni Tavolo</span>
+          <span id="resCount">0</span>
+        </h2>
+        <div id="reservationsList"></div>
+      </section>
     </div>
-
-    <div class="tabs">
-      <button type="button" class="tab-btn active" data-tab="ordini">Comande & Ordini</button>
-      <button type="button" class="tab-btn" data-tab="richieste">Richieste al Tavolo & Conti</button>
-      <button type="button" class="tab-btn" data-tab="prenotazioni">Tavoli Prenotati</button>
-    </div>
-
-    <section class="card" id="panel-ordini">
-      <h2 class="card-title">Comande — Tavolo / Asporto / Domicilio</h2>
-      <div class="tabs" style="margin-bottom:10px;">
-        <button type="button" class="tab-btn active" data-filter="Tutti">Tutti</button>
-        <button type="button" class="tab-btn" data-filter="Tavolo">Solo Tavolo</button>
-        <button type="button" class="tab-btn" data-filter="Asporto">Solo Asporto</button>
-        <button type="button" class="tab-btn" data-filter="Domicilio">Solo Domicilio</button>
-      </div>
-      <div id="ordersList"></div>
-    </section>
-
-    <section class="card" id="panel-richieste" style="display:none;">
-      <h2 class="card-title">Richieste al Tavolo (Cameriere / Aiuto) & Conti</h2>
-      <div id="requestsList"></div>
-    </section>
-
-    <section class="card" id="panel-prenotazioni" style="display:none;">
-      <h2 class="card-title">Prenotazioni Tavoli</h2>
-      <div id="reservationsList"></div>
-    </section>
   </div>
 
   <script>
@@ -254,251 +201,139 @@
     const CUCINA_STATE_KEY = "lvb_cucina_state_v4";
     const liveChannel = ("BroadcastChannel" in window) ? new BroadcastChannel(CHANNEL_NAME) : null;
 
-    let audioCtx = null;
-    let currentFilter = "Tutti";
+    function formatEuro(val) {
+      return `€ ${Number(val || 0).toFixed(2).replace(".", ",")}`;
+    }
 
     function loadState() {
       try {
         const raw = localStorage.getItem(CUCINA_STATE_KEY);
-        const parsed = raw ? JSON.parse(raw) : {};
+        const parsed = raw ? JSON.parse(raw) : { orders: [], reservations: [] };
         return {
           orders: Array.isArray(parsed.orders) ? parsed.orders : [],
-          billRequests: Array.isArray(parsed.billRequests) ? parsed.billRequests : [],
-          alerts: Array.isArray(parsed.alerts) ? parsed.alerts : [],
           reservations: Array.isArray(parsed.reservations) ? parsed.reservations : []
         };
       } catch (_) {
-        return { orders: [], billRequests: [], alerts: [], reservations: [] };
+        return { orders: [], reservations: [] };
       }
     }
 
-    let state = loadState();
-
-    function saveState() {
-      try {
-        localStorage.setItem(CUCINA_STATE_KEY, JSON.stringify(state));
-      } catch (_) {}
+    function saveState(state) {
+      localStorage.setItem(CUCINA_STATE_KEY, JSON.stringify(state));
       renderAll();
     }
 
-    function playDinDinDin() {
-      try {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (!Ctx) return;
-        if (!audioCtx) audioCtx = new Ctx();
-        if (audioCtx.state === "suspended") audioCtx.resume();
-
-        const notes = [880, 1046.5, 1318.5];
-        notes.forEach((freq, i) => {
-          const start = audioCtx.currentTime + i * 0.14;
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(freq, start);
-          gain.gain.setValueAtTime(0.001, start);
-          gain.gain.exponentialRampToValueAtTime(0.28, start + 0.02);
-          gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.24);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(start);
-          osc.stop(start + 0.25);
-        });
-      } catch (_) {}
-    }
-
-    function modeBadgeClass(mode) {
-      if (mode === "Asporto") return "pill-asporto";
-      if (mode === "Domicilio") return "pill-domicilio";
-      return "pill-tavolo";
-    }
-
-    function renderOrders() {
-      const wrap = document.getElementById("ordersList");
-      const list = currentFilter === "Tutti"
-        ? state.orders
-        : state.orders.filter(o => o.mode === currentFilter);
-
-      if (!list.length) {
-        wrap.innerHTML = `<p style="color:var(--muto);font-size:13px;">Nessuna comanda presente.</p>`;
-        return;
+    window.togglePaid = function(id) {
+      const state = loadState();
+      const ord = state.orders.find(o => o.id === id);
+      if (ord) {
+        ord.paid = !ord.paid;
+        saveState(state);
       }
+    };
 
-      wrap.innerHTML = list.map(o => `
-        <div class="entry-card">
-          <div class="entry-head">
-            <div>
-              <span class="pill ${modeBadgeClass(o.mode)}">${o.mode || "Tavolo"}</span>
-              <strong style="margin-left:6px;">${o.customerLabel || o.tavolo || "Ordine"}</strong>
-            </div>
-            <span class="pill ${o.paid ? "pill-paid" : "pill-pending"}">${o.paid ? "Pagato / Chiuso" : "Da gestire"}</span>
-          </div>
-          <div style="font-size:13px;margin-bottom:4px;">
-            ${(o.items || []).map(it => `${it.qty}x ${it.name} (€ ${(it.price * it.qty).toFixed(2).replace(".", ",")})`).join(" • ")}
-            ${o.coversCost ? ` • Coperto: € ${Number(o.coversCost).toFixed(2).replace(".", ",")}` : ""}
-          </div>
-          <div style="font-size:13px;font-weight:800;color:var(--blu-scuro);">
-            Totale: € ${Number(o.total || 0).toFixed(2).replace(".", ",")}
-            ${o.notes ? ` • Note: ${o.notes}` : ""}
-          </div>
-          <div class="act-row">
-            <button type="button" class="act-btn act-pay" onclick="toggleOrderPaid('${o.id}')">${o.paid ? "Riapri" : "Segna Pagato"}</button>
-            <button type="button" class="act-btn act-del" onclick="deleteOrder('${o.id}')">Elimina</button>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function renderRequests() {
-      const wrap = document.getElementById("requestsList");
-      const combined = [
-        ...state.alerts.map(a => ({ ...a, kind: "cameriere" })),
-        ...state.billRequests.map(b => ({ ...b, kind: "conto" }))
-      ].sort((a, b) => (b.timestamp || "").localeCompare(a.timestamp || ""));
-
-      if (!combined.length) {
-        wrap.innerHTML = `<p style="color:var(--muto);font-size:13px;">Nessuna richiesta al tavolo o conto.</p>`;
-        return;
+    window.toggleOrderStatus = function(id) {
+      const state = loadState();
+      const ord = state.orders.find(o => o.id === id);
+      if (ord) {
+        ord.status = ord.status === "completato" ? "in_attesa" : "completato";
+        saveState(state);
       }
+    };
 
-      wrap.innerHTML = combined.map(item => {
-        if (item.kind === "cameriere") {
-          return `
-            <div class="entry-card">
-              <div class="entry-head">
-                <span class="pill pill-alert">🔔 Chiamata Cameriere</span>
-                <strong>${item.tavolo || "Tavolo"}</strong>
-              </div>
-              <div style="font-size:13px;">${item.messaggio || "Richiesta assistenza al tavolo"}</div>
-              <div class="act-row">
-                <button type="button" class="act-btn act-pay" onclick="dismissAlert('${item.id}')">Presa in Carico / Risolta</button>
-              </div>
-            </div>
-          `;
-        }
-        return `
-          <div class="entry-card">
-            <div class="entry-head">
-              <span class="pill pill-pending">🧾 Richiesta Conto</span>
-              <strong>${item.tavolo || "Tavolo"}</strong>
-            </div>
-            <div class="act-row">
-              <button type="button" class="act-btn act-pay" onclick="dismissBill('${item.id}')">Conto Consegnato</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
+    window.deleteOrder = function(id) {
+      const state = loadState();
+      state.orders = state.orders.filter(o => o.id !== id);
+      saveState(state);
+    };
 
-    function renderReservations() {
-      const wrap = document.getElementById("reservationsList");
-      if (!state.reservations.length) {
-        wrap.innerHTML = `<p style="color:var(--muto);font-size:13px;">Nessuna prenotazione ricevuta.</p>`;
-        return;
-      }
-
-      wrap.innerHTML = state.reservations.map(r => {
-        const statusText = r.stato === "rifiutata" ? "Rifiutata" : (r.confermata ? "Accettata" : "In attesa");
-        const pillClass = r.stato === "rifiutata" ? "pill-alert" : (r.confermata ? "pill-paid" : "pill-pending");
-        return `
-          <div class="entry-card">
-            <div class="entry-head">
-              <strong>${r.nome} — ${r.persone}</strong>
-              <span class="pill ${pillClass}">${statusText}</span>
-            </div>
-            <div style="font-size:13px;">
-              Data: <strong>${r.data}</strong> alle <strong>${r.ora}</strong> • Tel: <strong>${r.telefono}</strong>
-              ${r.note ? `<br>Note: ${r.note}` : ""}
-            </div>
-            <div class="act-row">
-              <button type="button" class="act-btn act-pay" onclick="confirmReservation('${r.id}')">Accetta</button>
-              <button type="button" class="act-btn act-del" onclick="rejectReservation('${r.id}')">Rifiuta</button>
-              <button type="button" class="act-btn act-undo" onclick="deleteReservation('${r.id}')">Elimina</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
+    window.deleteReservation = function(id) {
+      const state = loadState();
+      state.reservations = state.reservations.filter(r => r.id !== id);
+      saveState(state);
+    };
 
     function renderAll() {
-      renderOrders();
-      renderRequests();
-      renderReservations();
+      const state = loadState();
+      document.getElementById("ordersCount").textContent = state.orders.length;
+      document.getElementById("resCount").textContent = state.reservations.length;
+
+      const ordersWrap = document.getElementById("ordersList");
+      if (!state.orders.length) {
+        ordersWrap.innerHTML = `<p style="color:var(--muto);font-size:14px;">Nessun ordine asporto o domicilio al momento.</p>`;
+      } else {
+        ordersWrap.innerHTML = state.orders.map(o => `
+          <div class="order-box" style="opacity:${o.status === "completato" ? "0.65" : "1"};">
+            <div class="order-top">
+              <div>
+                <span class="badge ${o.mode === "Domicilio" ? "badge-domicilio" : "badge-asporto"}">${o.mode || "Asporto"}</span>
+                <strong style="margin-left:6px;color:var(--blu-notte);">${o.orderCode || ""}</strong>
+              </div>
+              <span class="badge ${o.paid ? "badge-paid" : "badge-unpaid"}">
+                ${o.paid ? "PAGATO VERIFICATO" : (o.paymentMethod === "SumUp" ? "SUMUP DA VERIFICARE" : "DA INCASSARE")}
+              </span>
+            </div>
+            <div style="font-size:13.5px;font-weight:800;color:var(--blu-notte);margin-bottom:6px;">
+              ${o.customerLabel || ""}
+            </div>
+            <div class="items-list">
+              ${(o.items || []).map(it => `
+                <div><strong>${it.qty}x</strong> ${it.name} — ${formatEuro(it.price * it.qty)}</div>
+              `).join("")}
+            </div>
+            ${o.notes ? `<div style="font-size:12.5px;color:var(--muto);margin-top:6px;">${o.notes}</div>` : ""}
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-weight:900;font-size:15px;">
+              <span>Metodo: ${o.paymentMethod || "-"}</span>
+              <span>Totale: ${formatEuro(o.total)}</span>
+            </div>
+            <div class="actions-row">
+              <button type="button" class="btn-sm btn-pay-toggle" onclick="togglePaid('${o.id}')">
+                ${o.paid ? "Segna Non Pagato" : "Conferma Pagato"}
+              </button>
+              <button type="button" class="btn-sm btn-done" onclick="toggleOrderStatus('${o.id}')">
+                ${o.status === "completato" ? "Riapri Ordine" : "Segna Consegnato/Ritirato"}
+              </button>
+              <button type="button" class="btn-sm btn-del" onclick="deleteOrder('${o.id}')">Elimina</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      const resWrap = document.getElementById("reservationsList");
+      if (!state.reservations.length) {
+        resWrap.innerHTML = `<p style="color:var(--muto);font-size:14px;">Nessuna prenotazione tavolo ricevuta.</p>`;
+      } else {
+        resWrap.innerHTML = state.reservations.map(r => `
+          <div class="order-box">
+            <div style="font-size:15px;font-weight:900;color:var(--blu-notte);">
+              ${r.nome} • ${r.persone} ${r.persone === 1 ? "persona" : "persone"}
+            </div>
+            <div style="font-size:13.5px;font-weight:800;color:var(--blu-scuro);margin-top:4px;">
+              Data: ${r.data} • Ora: ${r.ora}
+            </div>
+            <div style="font-size:13px;color:var(--testo);margin-top:3px;">
+              Tel: <strong>${r.telefono}</strong>
+            </div>
+            ${r.note ? `<div style="font-size:12.5px;color:var(--muto);margin-top:4px;">Note: ${r.note}</div>` : ""}
+            <div class="actions-row">
+              <button type="button" class="btn-sm btn-del" onclick="deleteReservation('${r.id}')">Rimuovi</button>
+            </div>
+          </div>
+        `).join("");
+      }
     }
 
-    window.toggleOrderPaid = function(id) {
-      const o = state.orders.find(x => x.id === id);
-      if (o) { o.paid = !o.paid; saveState(); }
-    };
-    window.deleteOrder = function(id) {
-      state.orders = state.orders.filter(x => x.id !== id);
-      saveState();
-    };
-    window.dismissAlert = function(id) {
-      state.alerts = state.alerts.filter(x => x.id !== id);
-      saveState();
-    };
-    window.dismissBill = function(id) {
-      state.billRequests = state.billRequests.filter(x => x.id !== id);
-      saveState();
-    };
-    window.confirmReservation = function(id) {
-      const r = state.reservations.find(x => x.id === id);
-      if (r) { r.confermata = true; r.stato = "accettata"; saveState(); }
-    };
-    window.rejectReservation = function(id) {
-      const r = state.reservations.find(x => x.id === id);
-      if (r) { r.confermata = false; r.stato = "rifiutata"; saveState(); }
-    };
-    window.deleteReservation = function(id) {
-      state.reservations = state.reservations.filter(x => x.id !== id);
-      saveState();
-    };
-
-    document.querySelectorAll(".tabs .tab-btn[data-tab]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const tab = btn.dataset.tab;
-        document.querySelectorAll(".tabs .tab-btn[data-tab]").forEach(b => b.classList.toggle("active", b === btn));
-        document.getElementById("panel-ordini").style.display = tab === "ordini" ? "block" : "none";
-        document.getElementById("panel-richieste").style.display = tab === "richieste" ? "block" : "none";
-        document.getElementById("panel-prenotazioni").style.display = tab === "prenotazioni" ? "block" : "none";
-      });
+    document.getElementById("clearCompletedBtn").addEventListener("click", () => {
+      const state = loadState();
+      state.orders = state.orders.filter(o => o.status !== "completato");
+      saveState(state);
     });
-
-    document.querySelectorAll(".tab-btn[data-filter]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        currentFilter = btn.dataset.filter;
-        document.querySelectorAll(".tab-btn[data-filter]").forEach(b => b.classList.toggle("active", b === btn));
-        renderOrders();
-      });
-    });
-
-    document.getElementById("testBellBtn").addEventListener("click", playDinDinDin);
 
     if (liveChannel) {
-      liveChannel.onmessage = (ev) => {
-        const data = ev.data;
-        if (!data || !data.tipo) return;
-        state = loadState();
-        if (data.tipo === "nuovo_ordine" && !state.orders.some(x => x.id === data.id)) {
-          state.orders.unshift({ ...data, status: "in_attesa", paid: false });
-        } else if (data.tipo === "richiesta_conto" && !state.billRequests.some(x => x.id === data.id)) {
-          state.billRequests.unshift(data);
-        } else if (data.tipo === "chiamata_cameriere" && !state.alerts.some(x => x.id === data.id)) {
-          state.alerts.unshift(data);
-        } else if (data.tipo === "prenotazione_tavolo" && !state.reservations.some(x => x.id === data.id)) {
-          state.reservations.push({ ...data, stato: "in_attesa", confermata: false });
-        }
-        saveState();
-        playDinDinDin();
-      };
+      liveChannel.onmessage = () => renderAll();
     }
-
     window.addEventListener("storage", (e) => {
-      if (e.key === CUCINA_STATE_KEY) {
-        state = loadState();
-        renderAll();
-        playDinDinDin();
-      }
+      if (e.key === CUCINA_STATE_KEY) renderAll();
     });
 
     renderAll();
