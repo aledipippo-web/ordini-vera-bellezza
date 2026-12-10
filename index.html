@@ -208,6 +208,7 @@
     }
 
     .field input,
+    .field select,
     .field textarea {
       width: 100%;
       padding: 12px 14px;
@@ -221,6 +222,7 @@
     }
 
     .field input:focus,
+    .field select:focus,
     .field textarea:focus {
       border-color: var(--azzurro);
     }
@@ -532,6 +534,7 @@
     const CHANNEL_NAME = "lvb_caserta_channel";
     const CUCINA_STATE_KEY = "lvb_cucina_state_v4";
     const liveChannel = ("BroadcastChannel" in window) ? new BroadcastChannel(CHANNEL_NAME) : null;
+    const TAVOLI_DISPONIBILI = [10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30];
 
     const ALLERGENI_LISTA = [
       "Glutine",
@@ -888,11 +891,15 @@
       if (currentMode === "Tavolo") {
         waiterBar.classList.add("show");
         billBtn.style.display = "block";
+        const optionsHtml = TAVOLI_DISPONIBILI.map(num => `<option value="Tavolo ${num}">Tavolo ${num}</option>`).join("");
         box.innerHTML = `
           <div class="two-col">
             <div class="field">
               <label for="tableNumber">Numero Tavolo (obbligatorio)</label>
-              <input type="text" id="tableNumber" placeholder="Es. Tavolo 4 o 4" />
+              <select id="tableNumber">
+                <option value="">Seleziona tavolo...</option>
+                ${optionsHtml}
+              </select>
             </div>
             <div class="field">
               <label for="coversCount">Numero Coperti (€ 1,00 cad.)</label>
@@ -1080,7 +1087,7 @@
         const tavolo = (document.getElementById("tableNumber")?.value || "").trim();
         const coperti = Math.max(1, parseInt(document.getElementById("coversCount")?.value, 10) || 1);
         if (!tavolo) {
-          showFeedback("Devi inserire il numero del tavolo per inviare l'ordine al tavolo.", true);
+          showFeedback("Devi selezionare il numero del tavolo per inviare l'ordine al tavolo.", true);
           return null;
         }
         return {
@@ -1143,7 +1150,7 @@
     document.getElementById("callWaiterBtn").addEventListener("click", () => {
       const tavolo = (document.getElementById("tableNumber")?.value || "").trim();
       if (!tavolo) {
-        showFeedback("Inserisci prima il numero del tavolo per chiamare il cameriere.", true);
+        showFeedback("Seleziona prima il numero del tavolo per chiamare il cameriere.", true);
         return;
       }
       const payload = {
@@ -1196,7 +1203,7 @@
       if (currentMode !== "Tavolo") return;
       const tavolo = (document.getElementById("tableNumber")?.value || "").trim();
       if (!tavolo) {
-        showFeedback("Inserisci il numero del tavolo per richiedere il conto.", true);
+        showFeedback("Seleziona il numero del tavolo per richiedere il conto.", true);
         return;
       }
       const payload = {
