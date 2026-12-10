@@ -602,7 +602,6 @@
       const id = `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
 
       if (data.tipo === "ordine_tavolo" || data.tipo === "ordine_asporto" || data.tipo === "ordine_domicilio") {
-        // Parte SEMPRE come "Da servire" (servito: false), mai già servito
         state.orders.push({
           id,
           numeroCronologico: data.numeroCronologico || (state.orders.length + 1),
@@ -623,7 +622,6 @@
         const label = data.tipo === "ordine_tavolo" ? data.tavolo : (data.tipo === "ordine_asporto" ? "Asporto" : "Domicilio");
         showLiveBanner(`🔔 Driin! Nuova comanda #${data.numeroCronologico || ""} (${label}) — DA SERVIRE`);
       } else if (data.tipo === "richiesta_conto") {
-        // Va ESCLUSIVAMENTE nei Conti da Pagare e NON viene aggiunto tra gli ordini normali
         const hasOpenTableOrders = data.tavolo && state.orders.some(o => o.tipo === "ordine_tavolo" && !o.pagato && o.tavolo === data.tavolo);
         if (hasOpenTableOrders) {
           state.orders.forEach(o => {
@@ -834,7 +832,6 @@
       document.getElementById("tableUnservedSummary").textContent =
         `${unservedTableCount} ancora da servire su ${tableOrders.length} comande`;
 
-      // Conti Tavoli da Pagare (unificati per tavolo)
       const unpaidTableOrders = tableOrders.filter(o => !o.pagato);
       const unpaidTableBillReqs = state.billRequests.filter(b => !b.pagato && b.tipo === "tavolo");
       const tableGroupsMap = {};
