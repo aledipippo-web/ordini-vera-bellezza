@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>La Vera Bellezza — Tavoli, Asporto & Domicilio | Caserta</title>
+  <title>La Vera Bellezza — Caserta | Ordini e Menù</title>
   <style>
     :root {
       --azzurro: #0088d1;
@@ -12,7 +12,6 @@
       --blu-notte: #00395c;
       --ghiaccio: #eff8fe;
       --giallo: #ffd400;
-      --giallo-scuro: #e6be00;
       --bianco: #ffffff;
       --testo: #13222e;
       --muto: #4e6476;
@@ -25,7 +24,7 @@
 
     body {
       margin: 0;
-      padding: 0 0 104px;
+      padding: 0 0 96px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: linear-gradient(180deg, var(--azzurro-chiaro) 0%, var(--azzurro) 38%, var(--blu-scuro) 100%);
       color: var(--testo);
@@ -46,22 +45,21 @@
     }
 
     .container {
-      max-width: 600px;
+      max-width: 680px;
       margin: 0 auto;
-      padding: 14px 12px 20px;
+      padding: 14px 14px 28px;
     }
 
     .top-header {
       text-align: center;
       color: var(--bianco);
-      padding: 8px 10px 14px;
+      padding: 6px 10px 14px;
     }
 
     .logo-box {
-      max-width: 220px;
+      max-width: 210px;
       margin: 0 auto 8px;
       background: transparent;
-      padding: 0;
     }
 
     .logo-box img {
@@ -87,1508 +85,1090 @@
       margin-bottom: 6px;
     }
 
-    .brand-title {
+    h1 {
       margin: 0;
       font-size: 25px;
       font-weight: 900;
       text-shadow: 0 2px 8px rgba(0, 35, 65, 0.25);
     }
 
-    .mode-switch {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      background: rgba(0, 46, 77, 0.42);
-      padding: 6px;
-      border-radius: 16px;
-      margin-bottom: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
+    .subtitle {
+      margin: 6px 0 0;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0.96;
     }
 
-    .mode-btn {
-      border: none;
-      border-radius: 12px;
-      padding: 10px 6px;
-      background: transparent;
-      color: var(--bianco);
-      font-size: 12px;
-      font-weight: 900;
-      cursor: pointer;
-      text-transform: uppercase;
-      letter-spacing: 0.2px;
-    }
-
-    .mode-btn.active {
-      background: var(--giallo);
-      color: var(--blu-notte);
-      box-shadow: 0 4px 12px rgba(0, 25, 45, 0.25);
-    }
-
-    .table-bar {
-      background: var(--bianco);
-      border-radius: 20px;
-      padding: 12px 14px;
-      margin-bottom: 12px;
-      box-shadow: 0 10px 24px rgba(0, 35, 65, 0.22);
-    }
-
-    .table-top-row {
+    .top-nav {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
       gap: 8px;
+      justify-content: center;
       flex-wrap: wrap;
+      margin-top: 10px;
     }
 
-    .table-select-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex: 1 1 180px;
-    }
-
-    .table-select-group label {
-      font-size: 12px;
-      font-weight: 900;
-      color: var(--blu-notte);
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-
-    .table-select-group select {
-      flex: 1;
-      padding: 9px 12px;
-      border-radius: 12px;
-      border: 2px solid var(--azzurro);
-      background: var(--ghiaccio);
-      color: var(--blu-notte);
-      font-size: 14px;
-      font-weight: 800;
-      outline: none;
-    }
-
-    .table-select-group select.missing {
-      border-color: var(--rosso);
-      background: #fff5f5;
-    }
-
-    .waiter-btn {
-      border: none;
-      border-radius: 12px;
-      background: var(--giallo);
-      color: var(--blu-notte);
-      font-size: 12.5px;
-      font-weight: 900;
-      padding: 10px 14px;
-      cursor: pointer;
-      text-transform: uppercase;
-      letter-spacing: 0.3px;
-      box-shadow: 0 4px 12px rgba(230, 190, 0, 0.35);
-    }
-
-    .table-sub-row {
-      margin-top: 8px;
-      padding-top: 8px;
-      border-top: 1px dashed var(--bordo);
-      font-size: 12px;
-    }
-
-    .required-hint {
-      color: var(--rosso);
-      font-weight: 800;
-    }
-
-    .required-hint.ok {
-      color: var(--verde);
-    }
-
-    .info-banner {
-      background: var(--bianco);
-      border-radius: 20px;
-      padding: 14px;
-      margin-bottom: 12px;
-      box-shadow: 0 10px 24px rgba(0, 35, 65, 0.22);
-      display: none;
-    }
-
-    .info-banner.active { display: block; }
-
-    .info-banner h3 {
-      margin: 0 0 4px;
-      font-size: 16px;
-      font-weight: 900;
-      color: var(--blu-notte);
-    }
-
-    .info-banner p {
-      margin: 0;
-      font-size: 12.5px;
-      color: var(--muto);
-      line-height: 1.4;
-    }
-
-    .section-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
-      background: rgba(0, 46, 77, 0.38);
-      padding: 6px;
-      border-radius: 16px;
-      margin-bottom: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-    }
-
-    .section-tabs.two-cols {
-      grid-template-columns: 1fr 1fr;
-    }
-
-    .sec-tab {
-      border: none;
-      border-radius: 11px;
-      padding: 10px 6px;
-      background: transparent;
+    .nav-pill {
+      display: inline-block;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
       color: var(--bianco);
       font-size: 12px;
       font-weight: 800;
-      cursor: pointer;
-      line-height: 1.2;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.35);
     }
 
-    .sec-tab[hidden] { display: none; }
-
-    .sec-tab.active {
-      background: var(--giallo);
-      color: var(--blu-notte);
-      box-shadow: 0 4px 12px rgba(0, 25, 45, 0.25);
-    }
-
-    .panel { display: none; }
-    .panel.active { display: block; }
-
-    .card-box {
+    .card {
       background: var(--bianco);
       border-radius: 22px;
-      overflow: hidden;
+      padding: 16px 15px 20px;
       box-shadow: 0 14px 32px rgba(0, 35, 65, 0.24);
       margin-bottom: 14px;
     }
 
-    .promo-banner {
-      background: linear-gradient(180deg, var(--azzurro-chiaro), var(--blu-scuro));
-      color: var(--bianco);
-      padding: 20px 16px;
-      text-align: center;
-    }
-
-    .promo-kicker {
-      margin: 0;
-      font-size: 15px;
-      font-style: italic;
-      font-weight: 700;
-    }
-
-    .promo-big {
-      margin: 0 0 8px;
-      font-size: 38px;
-      font-weight: 900;
-      color: var(--giallo);
-      line-height: 0.98;
-      text-transform: uppercase;
-    }
-
-    .promo-desc {
-      margin: 0 auto 12px;
-      max-width: 400px;
-      font-size: 14px;
-      font-weight: 700;
-      line-height: 1.4;
-    }
-
-    .promo-desc strong { color: var(--giallo); }
-
-    .promo-img-wrap {
-      max-width: 240px;
-      margin: 0 auto 12px;
-      border-radius: 50%;
-      padding: 5px;
-      background: rgba(255, 255, 255, 0.22);
-    }
-
-    .promo-img-wrap img {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      object-fit: cover;
-      border-radius: 50%;
-      display: block;
-    }
-
-    .promo-tag {
-      display: inline-block;
-      background: var(--giallo);
-      color: var(--blu-notte);
-      font-size: 11.5px;
-      font-weight: 900;
-      padding: 5px 13px;
-      border-radius: 999px;
-      text-transform: uppercase;
-    }
-
-    .card-foot {
-      padding: 14px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .price-big {
-      font-size: 22px;
-      font-weight: 900;
-      color: var(--blu-notte);
-    }
-
-    .btn-giallo {
-      border: none;
-      border-radius: 999px;
-      background: var(--giallo);
-      color: var(--blu-notte);
+    .section-title {
+      margin: 0 0 10px;
       font-size: 13px;
       font-weight: 900;
-      padding: 12px 18px;
-      cursor: pointer;
       text-transform: uppercase;
-    }
-
-    .daily-top {
-      background: linear-gradient(135deg, var(--azzurro-chiaro), var(--blu-scuro));
-      color: var(--bianco);
-      padding: 18px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .daily-top h2 {
-      margin: 4px 0 0;
-      font-size: 25px;
-      font-weight: 900;
-      line-height: 1.05;
-    }
-
-    .daily-top h2 span {
-      display: block;
-      color: var(--giallo);
-    }
-
-    .daily-price {
-      background: var(--giallo);
-      color: var(--blu-notte);
-      padding: 10px 14px;
-      border-radius: 16px;
-      text-align: center;
-      font-weight: 900;
-    }
-
-    .daily-price strong { font-size: 26px; display: block; line-height: 1; }
-    .daily-price small { font-size: 10px; text-transform: uppercase; }
-
-    .daily-content { padding: 16px; }
-
-    .lunch-only-notice {
-      background: #fff8d6;
-      border: 1.5px solid var(--giallo-scuro);
-      color: var(--blu-notte);
-      border-radius: 12px;
-      padding: 9px 12px;
-      font-size: 12.5px;
-      font-weight: 800;
-      text-align: center;
-      margin-bottom: 14px;
-    }
-
-    .group-label {
-      font-size: 12px;
-      font-weight: 900;
-      text-transform: uppercase;
+      letter-spacing: 0.5px;
       color: var(--blu-scuro);
-      margin: 0 0 7px;
-      letter-spacing: 0.6px;
     }
 
-    .radio-list {
+    .mode-grid {
       display: grid;
-      gap: 7px;
-      margin-bottom: 14px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
     }
 
-    .radio-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 11px 13px;
-      border-radius: 13px;
+    @media (max-width: 500px) {
+      .mode-grid { grid-template-columns: 1fr; }
+    }
+
+    .mode-btn {
       border: 2px solid var(--bordo);
       background: var(--ghiaccio);
-      font-size: 14px;
-      font-weight: 700;
+      color: var(--blu-notte);
+      border-radius: 14px;
+      padding: 11px 10px;
+      font-size: 13px;
+      font-weight: 900;
       cursor: pointer;
+      text-align: center;
     }
 
-    .radio-item:has(input:checked) {
-      border-color: var(--azzurro);
-      background: #d9f0fd;
+    .mode-btn.active {
+      background: var(--giallo);
+      border-color: var(--blu-notte);
       color: var(--blu-notte);
     }
 
-    .search-wrap { padding: 12px 12px 6px; }
-
-    .search-box {
-      width: 100%;
-      padding: 11px 13px;
-      border-radius: 13px;
-      border: 2px solid var(--bordo);
+    .context-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 14px;
       background: var(--ghiaccio);
-      font-size: 14px;
+      border: 1.5px solid var(--bordo);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 500px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    .field {
+      margin-bottom: 10px;
+    }
+
+    .field:last-child { margin-bottom: 0; }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--blu-notte);
+      margin-bottom: 4px;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 2px solid var(--bordo);
+      background: var(--bianco);
+      font-size: 13.5px;
+      font-family: inherit;
+      color: var(--testo);
       outline: none;
     }
 
-    .search-box:focus {
+    .field input:focus,
+    .field textarea:focus {
       border-color: var(--azzurro);
-      background: var(--bianco);
+    }
+
+    .waiter-bar {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: #fff9db;
+      border: 1.5px solid var(--giallo);
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .waiter-bar.show { display: flex; }
+
+    .btn-waiter {
+      border: 2px solid var(--blu-notte);
+      background: var(--giallo);
+      color: var(--blu-notte);
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-size: 12.5px;
+      font-weight: 900;
+      cursor: pointer;
     }
 
     .cat-bar {
       display: flex;
       gap: 6px;
       overflow-x: auto;
-      padding: 6px 12px 12px;
-      scrollbar-width: none;
-      border-bottom: 1.5px solid var(--bordo);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      -webkit-overflow-scrolling: touch;
     }
 
-    .cat-bar::-webkit-scrollbar { display: none; }
-
-    .cat-btn {
+    .cat-pill {
       flex: 0 0 auto;
       border: 1.5px solid var(--bordo);
       background: var(--ghiaccio);
       color: var(--blu-notte);
+      border-radius: 999px;
+      padding: 7px 12px;
       font-size: 12px;
       font-weight: 800;
-      padding: 7px 12px;
-      border-radius: 999px;
       cursor: pointer;
-      white-space: nowrap;
     }
 
-    .cat-btn.active {
-      background: var(--azzurro);
+    .cat-pill.active {
+      background: var(--blu-scuro);
       color: var(--bianco);
-      border-color: var(--azzurro);
+      border-color: var(--blu-scuro);
     }
 
-    .items-wrap { padding: 10px 12px 16px; }
-
-    .cat-title {
+    .menu-group-title {
       margin: 14px 0 8px;
-      padding: 7px 12px;
-      background: var(--azzurro);
-      color: var(--giallo);
+      padding: 6px 10px;
       border-radius: 10px;
-      font-size: 14px;
+      background: var(--ghiaccio);
+      border-left: 4px solid var(--azzurro);
+      font-size: 13px;
       font-weight: 900;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .cat-title:first-child { margin-top: 2px; }
-    .cat-title span { color: var(--bianco); font-size: 11px; font-weight: 700; text-transform: none; }
-
-    .dish-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 13px;
-      border: 1.5px solid #e4f1fa;
-      background: #fcfefe;
-      margin-bottom: 8px;
-    }
-
-    .dish-title {
-      font-size: 14px;
-      font-weight: 800;
       color: var(--blu-notte);
-      margin: 0 0 2px;
     }
 
-    .dish-sub {
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 4px;
+      border-bottom: 1px solid #e6f2fa;
+    }
+
+    .menu-item:last-child { border-bottom: none; }
+
+    .item-name {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--blu-notte);
+    }
+
+    .item-desc {
       font-size: 12px;
       color: var(--muto);
+      margin-top: 2px;
       line-height: 1.35;
-      margin: 0 0 4px;
     }
 
-    .dish-euro {
-      font-size: 13.5px;
-      font-weight: 900;
-      color: var(--azzurro);
-    }
-
-    .stepper {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .step-btn {
-      width: 31px;
-      height: 31px;
-      border-radius: 10px;
-      border: none;
-      background: var(--azzurro);
-      color: var(--bianco);
-      font-size: 18px;
-      font-weight: 900;
-      cursor: pointer;
-      line-height: 1;
-    }
-
-    .step-btn.minus {
-      background: #e0f1fc;
-      color: var(--blu-notte);
-    }
-
-    .step-num {
-      min-width: 18px;
-      text-align: center;
-      font-size: 14px;
-      font-weight: 900;
-    }
-
-    .bottom-bar {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 60;
-      background: rgba(0, 57, 92, 0.96);
-      border-top: 2px solid var(--giallo);
-      padding: 10px 12px 14px;
-      backdrop-filter: blur(8px);
-    }
-
-    .bottom-inner {
-      max-width: 600px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .bar-meta { color: var(--bianco); }
-    .bar-count { font-size: 11.5px; font-weight: 800; color: var(--giallo); }
-    .bar-total { font-size: 19px; font-weight: 900; }
-
-    .bar-actions {
+    .item-right {
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-shrink: 0;
     }
 
-    .bar-bill-btn {
-      border: 1.5px solid var(--giallo);
-      border-radius: 999px;
-      background: transparent;
-      color: var(--giallo);
-      font-size: 11.5px;
+    .item-price {
+      font-size: 14px;
       font-weight: 900;
-      padding: 11px 13px;
-      cursor: pointer;
-      text-transform: uppercase;
-      white-space: nowrap;
+      color: var(--blu-scuro);
+      min-width: 52px;
+      text-align: right;
     }
 
-    .bar-bill-btn[hidden] { display: none; }
-
-    .bar-cta {
+    .add-btn {
       border: none;
-      border-radius: 999px;
-      background: var(--giallo);
-      color: var(--blu-notte);
-      font-size: 12.5px;
-      font-weight: 900;
-      padding: 12px 16px;
-      cursor: pointer;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-
-    .modal-bg {
-      position: fixed;
-      inset: 0;
-      z-index: 120;
-      background: rgba(0, 24, 42, 0.72);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      padding: 12px;
-    }
-
-    .modal-bg.open { display: flex; }
-
-    .modal-card {
-      width: 100%;
-      max-width: 560px;
-      max-height: 90vh;
-      overflow-y: auto;
-      background: var(--bianco);
-      border-radius: 22px;
-      padding: 18px 16px 22px;
-    }
-
-    .modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1.5px solid var(--bordo);
-      padding-bottom: 10px;
-      margin-bottom: 12px;
-    }
-
-    .modal-head h3 {
-      margin: 0;
-      font-size: 18px;
-      font-weight: 900;
-      color: var(--blu-notte);
-    }
-
-    .close-x {
-      border: none;
-      background: var(--ghiaccio);
-      color: var(--blu-notte);
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      font-size: 17px;
-      font-weight: 900;
-      cursor: pointer;
-    }
-
-    .reason-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 12px;
-    }
-
-    .reason-chip {
-      border: 1.5px solid var(--bordo);
-      background: var(--ghiaccio);
-      color: var(--blu-notte);
       border-radius: 999px;
       padding: 7px 12px;
-      font-size: 12.5px;
-      font-weight: 800;
+      background: var(--azzurro);
+      color: var(--bianco);
+      font-size: 12px;
+      font-weight: 900;
       cursor: pointer;
     }
 
-    .reason-chip.selected {
-      background: var(--azzurro);
-      color: var(--bianco);
-      border-color: var(--azzurro);
-    }
-
-    .cart-block-title {
+    .allergeni-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-top: 8px;
       font-size: 12px;
-      font-weight: 900;
-      text-transform: uppercase;
-      color: var(--blu-scuro);
-      margin: 10px 0 6px;
-      letter-spacing: 0.5px;
+      color: var(--testo);
     }
 
-    .summary-list { margin-bottom: 12px; }
+    @media (max-width: 480px) {
+      .allergeni-grid { grid-template-columns: 1fr; }
+    }
 
-    .summary-item {
+    .cart-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
       padding: 8px 0;
-      border-bottom: 1px dashed var(--bordo);
-      font-size: 13.5px;
-    }
-
-    .sent-history-box {
-      background: var(--ghiaccio);
-      border: 1.5px solid var(--bordo);
-      border-radius: 14px;
-      padding: 10px 12px;
-      margin-bottom: 14px;
-    }
-
-    .sent-item {
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 6px 0;
-      border-bottom: 1px dashed #b9dcf2;
+      border-bottom: 1px solid #e6f2fa;
       font-size: 13px;
     }
 
-    .sent-item:last-child { border-bottom: none; }
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
 
-    .field { margin-bottom: 10px; }
-
-    .field label {
-      display: block;
-      font-size: 11.5px;
-      font-weight: 800;
+    .qty-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: 1.5px solid var(--blu-scuro);
+      background: var(--ghiaccio);
       color: var(--blu-notte);
-      margin-bottom: 4px;
+      font-weight: 900;
+      cursor: pointer;
     }
 
-    .field select, .field input, .field textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1.5px solid var(--bordo);
-      font-size: 14px;
-      font-family: inherit;
-      outline: none;
+    .total-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 2px solid var(--bordo);
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--blu-notte);
     }
 
-    .field select:focus, .field input:focus, .field textarea:focus {
-      border-color: var(--azzurro);
-    }
-
-    .send-stack {
+    .btn-row {
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 8px;
       margin-top: 12px;
     }
 
-    .btn-send {
+    .btn-primary {
       width: 100%;
       border: none;
       border-radius: 999px;
       padding: 14px 16px;
+      background: linear-gradient(135deg, var(--azzurro-chiaro), var(--blu-scuro));
       color: var(--bianco);
       font-size: 13.5px;
       font-weight: 900;
       text-transform: uppercase;
       letter-spacing: 0.4px;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      text-decoration: none;
+      box-shadow: 0 8px 18px rgba(0, 57, 92, 0.24);
     }
 
-    .btn-send-order { background: linear-gradient(135deg, var(--azzurro-chiaro), var(--blu-scuro)); }
-    .btn-bill { background: linear-gradient(135deg, #217a43, var(--verde)); }
-    .btn-review { background: var(--giallo); color: var(--blu-notte); }
-
-    .bill-confirm-box {
-      display: none;
-      margin-top: 14px;
-      padding: 14px;
-      border-radius: 16px;
-      background: var(--ghiaccio);
-      border: 2px solid var(--azzurro);
-      text-align: center;
-    }
-
-    .bill-confirm-box.active { display: block; }
-
-    .bill-status-msg {
-      font-size: 14.5px;
-      font-weight: 900;
-      color: var(--blu-notte);
-      margin: 0 0 12px;
-      line-height: 1.35;
-    }
-
-    .review-prompt-big {
-      font-size: 22px;
-      font-weight: 900;
-      color: var(--blu-notte);
-      margin: 0 0 10px;
-      line-height: 1.15;
-    }
-
-    .toast {
-      position: fixed;
-      top: 16px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--blu-notte);
-      color: var(--giallo);
-      font-size: 13px;
-      font-weight: 800;
-      padding: 10px 18px;
+    .btn-bill {
+      width: 100%;
+      border: 2px solid var(--blu-notte);
       border-radius: 999px;
-      z-index: 200;
-      display: none;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+      padding: 12px 16px;
+      background: var(--giallo);
+      color: var(--blu-notte);
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+      cursor: pointer;
     }
+
+    .feedback-msg {
+      display: none;
+      margin-top: 10px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: #e9f8ef;
+      border: 1.5px solid var(--verde);
+      color: var(--blu-notte);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .feedback-msg.show { display: block; }
   </style>
 </head>
 <body>
   <div class="scacchiera"></div>
-  <div class="toast" id="toastBox">Avviso inviato!</div>
 
   <div class="container">
     <header class="top-header">
       <div class="logo-box">
         <img
           src="logo-vera-bellezza.jpg"
-          alt="La Vera Bellezza — trattoria - pizzeria"
+          alt="La Vera Bellezza — Caserta"
           onerror="this.parentElement.style.display='none'"
         />
       </div>
-      <span class="badge-citta">Caserta • Trattoria & Pizzeria</span>
-      <h1 class="brand-title">La Vera Bellezza</h1>
+      <span class="badge-citta">Caserta • La Vera Bellezza</span>
+      <h1>Ordina e Scopri il Menù</h1>
+      <p class="subtitle" id="headerSubtitle">Servizio al Tavolo • Asporto • Domicilio</p>
+      <div class="top-nav">
+        <a class="nav-pill" href="prenota.html">Prenota un Tavolo</a>
+        <a class="nav-pill" href="cucina.html">Pannello Locale</a>
+      </div>
     </header>
 
-    <div class="mode-switch" role="tablist">
-      <button type="button" class="mode-btn active" id="modeTableBtn">Tavolo</button>
-      <button type="button" class="mode-btn" id="modeTakeawayBtn">Asporto</button>
-      <button type="button" class="mode-btn" id="modeDeliveryBtn">Domicilio</button>
-    </div>
-
-    <div class="table-bar" id="tableBar">
-      <div class="table-top-row">
-        <div class="table-select-group">
-          <label for="tableSelect">Tavolo *:</label>
-          <select id="tableSelect" class="missing">
-            <option value="" selected disabled>-- Seleziona tavolo --</option>
-          </select>
-        </div>
-        <button type="button" class="waiter-btn" id="openWaiterModalBtn">
-          🔔 Chiama Cameriere
-        </button>
+    <section class="card">
+      <h2 class="section-title">1. Scegli Modalità di Servizio</h2>
+      <div class="mode-grid">
+        <button type="button" class="mode-btn active" data-mode="Tavolo">🍽️ Al Tavolo</button>
+        <button type="button" class="mode-btn" data-mode="Asporto">🛍️ Asporto</button>
+        <button type="button" class="mode-btn" data-mode="Domicilio">🛵 Domicilio</button>
       </div>
-      <div class="table-sub-row">
-        <span class="required-hint" id="tableStatusHint">Seleziona il tuo tavolo per inviare ordini o chiamare il cameriere</span>
-      </div>
-    </div>
 
-    <div class="info-banner" id="takeawayBanner">
-      <h3>Ordine da Asporto</h3>
-      <p>Aggiungi i piatti al carrello e invia l'ordine. Se vuoi puoi aggiungere una nota prima dell'invio.</p>
-    </div>
+      <div class="context-box" id="contextFields"></div>
 
-    <div class="info-banner" id="deliveryBanner">
-      <h3>Consegna a Domicilio</h3>
-      <p>Aggiungi i piatti al carrello: al momento dell'invio ti verrà richiesto l'<strong>indirizzo di casa</strong>.</p>
-    </div>
-
-    <div class="section-tabs" id="sectionTabs" role="tablist">
-      <button type="button" class="sec-tab active" data-panel="p-mese">Pizza del Mese</button>
-      <button type="button" class="sec-tab" id="tabDailyBtn" data-panel="p-giorno">Menù del Giorno</button>
-      <button type="button" class="sec-tab" data-panel="p-tutti">Menù Completo</button>
-    </div>
-
-    <section class="panel active" id="p-mese">
-      <div class="card-box">
-        <div class="promo-banner">
-          <p class="promo-kicker">Pizza del</p>
-          <h2 class="promo-big">MESE</h2>
-          <p class="promo-desc" id="meseDesc"></p>
-
-          <div class="promo-img-wrap" id="meseImgBox">
-            <img
-              id="meseImg"
-              src="pizza-del-mese.jpg"
-              alt="Pizza del Mese"
-              onerror="document.getElementById('meseImgBox').style.display='none'"
-            />
-          </div>
-
-          <span class="promo-tag" id="meseScadenza"></span>
-        </div>
-        <div class="scacchiera"></div>
-        <div class="card-foot">
-          <div class="price-big" id="mesePrezzo"></div>
-          <button type="button" class="btn-giallo" id="addMeseBtn">+ Aggiungi</button>
-        </div>
+      <div class="waiter-bar show" id="waiterBar">
+        <span style="font-size:12.5px;font-weight:800;color:var(--blu-notte);">
+          Hai bisogno di assistenza al tavolo?
+        </span>
+        <button type="button" class="btn-waiter" id="callWaiterBtn">🔔 Chiama Cameriere</button>
       </div>
     </section>
 
-    <section class="panel" id="p-giorno">
-      <div class="card-box">
-        <div class="daily-top">
-          <div>
-            <span id="giornoData" style="font-size:11px;font-weight:900;background:#ffd400;color:#00395c;padding:3px 9px;border-radius:999px;text-transform:uppercase;"></span>
-            <h2>Menù del<span>GIORNO</span></h2>
-          </div>
-          <div class="daily-price">
-            <strong id="giornoPrezzo"></strong>
-            <small>Menù fisso</small>
-          </div>
-        </div>
-        <div class="scacchiera"></div>
-        <div class="daily-content">
-          <div class="lunch-only-notice">
-            Menù fisso valido <strong>solo a pranzo</strong> • Contorno incluso
-          </div>
-
-          <p class="group-label">Scegli il Primo</p>
-          <div class="radio-list" id="giornoPrimi"></div>
-
-          <p class="group-label">Scegli il Secondo (contorno incluso)</p>
-          <div class="radio-list" id="giornoSecondi"></div>
-
-          <p id="giornoNota" style="font-size:12px;font-weight:700;color:#4e6476;text-align:center;margin:0 0 12px;"></p>
-          <button type="button" class="btn-giallo" style="width:100%;" id="addGiornoBtn">
-            + Aggiungi Menù del Giorno
-          </button>
-        </div>
-      </div>
+    <section class="card">
+      <h2 class="section-title">2. Scegli dal Menù</h2>
+      <div class="cat-bar" id="categoryBar"></div>
+      <div id="menuContainer"></div>
     </section>
 
-    <section class="panel" id="p-tutti">
-      <div class="card-box">
-        <div class="search-wrap">
-          <input type="text" class="search-box" id="searchInput" placeholder="Cerca piatto, pizza, ingrediente, panino o dolce..." />
-        </div>
-        <div class="cat-bar" id="catBar"></div>
-        <div class="items-wrap" id="menuListWrap"></div>
+    <section class="card" id="cartSection">
+      <h2 class="section-title">3. Riepilogo Comanda (<span id="modeBadgeLabel">Tavolo</span>)</h2>
+      <div id="cartItems"><p style="font-size:13px;color:var(--muto);margin:0;">Nessun articolo inserito.</p></div>
+
+      <div class="field" style="margin-top:10px;">
+        <label for="orderNotes">Note cucina / richieste extra</label>
+        <input type="text" id="orderNotes" placeholder="Es. ben cotta, senza cipolla, citofono..." />
       </div>
+
+      <div class="total-line">
+        <span>Totale</span>
+        <span id="cartTotal">€ 0,00</span>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn-primary" id="sendOrderBtn">Invia l'Ordine</button>
+        <button type="button" class="btn-bill" id="requestBillBtn">🧾 Richiedi Conto</button>
+      </div>
+
+      <div class="feedback-msg" id="feedbackBox"></div>
     </section>
-  </div>
-
-  <div class="bottom-bar">
-    <div class="bottom-inner">
-      <div class="bar-meta">
-        <div class="bar-count" id="barCount">0 nuovi • 0 inviati</div>
-        <div class="bar-total" id="barTotal">0,00 €</div>
-      </div>
-      <div class="bar-actions">
-        <button type="button" class="bar-bill-btn" id="openBillBtn">Richiedi Conto</button>
-        <button type="button" class="bar-cta" id="openOrderModal">Invia Ordine</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="modal-bg" id="waiterModal">
-    <div class="modal-card">
-      <div class="modal-head">
-        <h3 id="waiterModalTitle">Chiama Cameriere</h3>
-        <button type="button" class="close-x" id="closeWaiterModal">✕</button>
-      </div>
-
-      <form id="waiterCallForm">
-        <p class="group-label">Seleziona una richiesta rapida</p>
-        <div class="reason-chips" id="waiterChips">
-          <button type="button" class="reason-chip selected" data-reason="Richiesta assistenza al tavolo">Assistenza al tavolo</button>
-          <button type="button" class="reason-chip" data-reason="Acqua / Bevande">Acqua / Bevande</button>
-          <button type="button" class="reason-chip" data-reason="Posate / Tovaglioli">Posate / Tovaglioli</button>
-        </div>
-
-        <div class="field">
-          <label for="waiterExtraNote">Messaggio aggiuntivo (facoltativo)</label>
-          <input type="text" id="waiterExtraNote" placeholder="Es. un bicchiere in più, seggiolone..." />
-        </div>
-
-        <div class="send-stack">
-          <button type="submit" class="btn-send btn-send-order">
-            🔔 INVIA L'AVVISO
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <div class="modal-bg" id="orderModal">
-    <div class="modal-card">
-      <div class="modal-head">
-        <h3 id="modalTitle">Il Tuo Carrello</h3>
-        <button type="button" class="close-x" id="closeOrderModal">✕</button>
-      </div>
-
-      <div class="cart-block-title">Nuovi piatti da inviare</div>
-      <div class="summary-list" id="summaryList"></div>
-
-      <div id="sentSectionWrap" style="display:none;">
-        <div class="cart-block-title">Ordini già inviati</div>
-        <div class="sent-history-box" id="sentHistoryList"></div>
-      </div>
-
-      <form id="clientOrderForm">
-        <div class="field" id="deliveryAddressField" style="display:none;">
-          <label for="custStreet">Indirizzo di casa *</label>
-          <input type="text" id="custStreet" placeholder="Es. Via Roma 12, Caserta" />
-        </div>
-
-        <div class="field" id="tableTimingField">
-          <label for="timingSelect">Tempistica di uscita dei piatti</label>
-          <select id="timingSelect">
-            <option value="Tutto insieme" selected>Tutto insieme</option>
-            <option value="Prima antipasti / fritti, poi pizza / piatti">Prima antipasti / fritti, poi pizza / piatti</option>
-            <option value="Bibite subito, piatti appena pronti">Bibite subito, piatti appena pronti</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label for="clientNotes">Note (facoltativo)</label>
-          <textarea id="clientNotes" rows="2" placeholder="Es. ben cotta, senza cipolla, intolleranze..."></textarea>
-        </div>
-
-        <div class="send-stack">
-          <button type="submit" class="btn-send btn-send-order">
-            INVIA ORDINE
-          </button>
-          <button type="button" class="btn-send btn-bill" id="modalBillBtn">
-            RICHIEDI IL CONTO
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <div class="modal-bg" id="billModal">
-    <div class="modal-card">
-      <div class="modal-head">
-        <h3 id="billModalTitle">Richiedi il Conto</h3>
-        <button type="button" class="close-x" id="closeBillModal">✕</button>
-      </div>
-
-      <div id="billSummaryBox" class="summary-list"></div>
-
-      <div class="send-stack">
-        <button type="button" class="btn-send btn-bill" id="confirmBillBtn">
-          CONFERMA RICHIESTA CONTO ALLA CASSA
-        </button>
-      </div>
-
-      <div class="bill-confirm-box" id="billConfirmBox">
-        <p class="bill-status-msg">
-          OK, il conto è stato mandato alla cassa, recati alla cassa per pagare.
-        </p>
-        <p class="review-prompt-big">Ti è piaciuto?<br>Lascia una recensione</p>
-        <a
-          id="googleReviewBtn"
-          href="https://search.google.com/local/writereview?placeid=ChIJu6tsXc1VOhMRthQDcpj9BD8"
-          target="_blank"
-          rel="noopener"
-          class="btn-send btn-review"
-        >
-          ★ LASCIA UNA RECENSIONE SU GOOGLE
-        </a>
-      </div>
-    </div>
   </div>
 
   <script>
-    const SERVER_ENDPOINT = "";
-    const TABLE_NUMBERS = [10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30];
+    const CHANNEL_NAME = "lvb_caserta_channel";
+    const CUCINA_STATE_KEY = "lvb_cucina_state_v4";
+    const liveChannel = ("BroadcastChannel" in window) ? new BroadcastChannel(CHANNEL_NAME) : null;
 
-    const liveChannel = ("BroadcastChannel" in window)
-      ? new BroadcastChannel("lvb_caserta_channel")
-      : null;
-
-    const PIZZA_MESE = {
-      id: "pizza-del-mese",
-      name: "Pizza del Mese",
-      descHTML: "Fior di latte • Carciofi arrostiti • Pecorino romano<br><strong>All'uscita: Speck & crema Nduja</strong>",
-      deadline: "Disponibile fino al 30 Dicembre",
-      price: 10.0,
-      image: "pizza-del-mese.jpg"
-    };
-
-    const MENU_GIORNO = {
-      date: "Menù Fisso Pranzo",
-      price: 8.0,
-      note: "*Menù fisso valido solo a pranzo • Contorno incluso",
-      primi: [
-        "Paccheri ragù e ricotta",
-        "Orecchiette pesto e mozzarella"
-      ],
-      secondi: [
-        "Provola alla pizzaiola",
-        "Cotoletta"
-      ]
-    };
-
-    const MENU_ITEMS = [
-      { id: "sf1", cat: "Gli sfizi", name: "Cuoppo di Terra (12 pz)", desc: "Zeppoline, crocchè, arancini, mozzarella in carrozza e verdure pastellate", price: 4.5 },
-      { id: "sf2", cat: "Gli sfizi", name: "Crocchè di Patate", desc: "", price: 1.5 },
-      { id: "sf3", cat: "Gli sfizi", name: "Mozzarella in Carrozza", desc: "", price: 2.0 },
-      { id: "sf4", cat: "Gli sfizi", name: "Frittatina di Pasta", desc: "", price: 2.0 },
-      { id: "sf5", cat: "Gli sfizi", name: "Patatine Fritte", desc: "", price: 3.5 },
-      { id: "sf6", cat: "Gli sfizi", name: "Patatine Fritte (1/2 porzione)", desc: "", price: 2.0 },
-      { id: "sf7", cat: "Gli sfizi", name: "Patate Monty", desc: "Con provola di Agerola e würstel", price: 5.0 },
-      { id: "sf8", cat: "Gli sfizi", name: "Patate Dippers", desc: "", price: 5.0 },
-      { id: "sf9", cat: "Gli sfizi", name: "Patate Dippers con Polpettine di Scottona", desc: "Polpettine di scottona e fonduta di formaggio", price: 8.0 },
-
-      { id: "cl1", cat: "Le classiche", name: "Marinara", desc: "Pomodoro San Marzano, aglio e origano", price: 4.0 },
-      { id: "cl2", cat: "Le classiche", name: "Margherita", desc: "Pomodoro San Marzano e fior di latte di Agerola", price: 5.0 },
-      { id: "cl3", cat: "Le classiche", name: "Napoli", desc: "Pomodoro San Marzano, olive di Gaeta, capperi, acciughe di Cetara, aglio e origano", price: 5.5 },
-      { id: "cl4", cat: "Le classiche", name: "Diavola", desc: "Pomodoro San Marzano, fior di latte di Agerola e salame piccante", price: 6.5 },
-      { id: "cl5", cat: "Le classiche", name: "Parmigiana", desc: "Pomodoro San Marzano, parmigiana di melanzane, provola di Agerola e scaglie di Parmigiano Reggiano", price: 6.5 },
-      { id: "cl6", cat: "Le classiche", name: "Siciliana", desc: "Pomodoro San Marzano, fior di latte di Agerola e melanzane a funghetto", price: 6.5 },
-      { id: "cl7", cat: "Le classiche", name: "Tedesca", desc: "Fior di latte di Agerola, würstel e patatine", price: 6.5 },
-      { id: "cl8", cat: "Le classiche", name: "Verace", desc: "Pomodoro San Marzano, mozzarella di bufala DOP e olio evo", price: 7.0 },
-      { id: "cl9", cat: "Le classiche", name: "Saporita", desc: "Fior di latte di Agerola, salsiccia e friarielli", price: 7.5 },
-      { id: "cl10", cat: "Le classiche", name: "Capricciosa", desc: "Pomodoro San Marzano, fior di latte, prosciutto cotto, funghi, carciofi e olive", price: 7.5 },
-
-      { id: "bv1", cat: "Bevande", name: "Acqua Naturale / Frizzante", desc: "Bottiglia", price: 2.0 },
-      { id: "bv2", cat: "Bevande", name: "Bibita in Lattina", desc: "Coca-Cola, Fanta, Sprite, Thè", price: 2.5 },
-      { id: "bv3", cat: "Bevande", name: "Birra Artigianale / Classica", desc: "33 cl", price: 4.0 }
+    const ALLERGENI_LISTA = [
+      "Glutine",
+      "Crostacei",
+      "Uova",
+      "Pesce",
+      "Arachidi",
+      "Soia",
+      "Latte e derivati",
+      "Frutta a guscio",
+      "Sedano",
+      "Senape",
+      "Semi di sesamo",
+      "Anidride solforosa e solfiti",
+      "Lupini",
+      "Molluschi",
+      "Mais",
+      "Funghi"
     ];
 
-    let mode = "table";
-    let activeCat = "Tutte";
-    let orderCounter = 1;
-    let draftCart = {};
-    let sentOrders = [];
-
-    function euro(n) {
-      return Number(n || 0).toFixed(2).replace(".", ",") + " €";
-    }
-
-    function showToast(msg) {
-      const box = document.getElementById("toastBox");
-      box.textContent = msg;
-      box.style.display = "block";
-      clearTimeout(window._t);
-      window._t = setTimeout(() => { box.style.display = "none"; }, 2600);
-    }
-
-    function getSelectedTable() {
-      const val = document.getElementById("tableSelect").value;
-      return val ? `Tavolo ${val}` : "";
-    }
-
-    function populateTables() {
-      const sel = document.getElementById("tableSelect");
-      TABLE_NUMBERS.forEach(n => {
-        const opt = document.createElement("option");
-        opt.value = String(n);
-        opt.textContent = `Tavolo ${n}`;
-        sel.appendChild(opt);
-      });
-      sel.addEventListener("change", () => {
-        const ok = Boolean(sel.value);
-        sel.classList.toggle("missing", !ok);
-        const hint = document.getElementById("tableStatusHint");
-        hint.textContent = ok
-          ? `Tavolo ${sel.value} attivo — puoi ordinare, richiedere il conto o chiamare il cameriere`
-          : "Seleziona il tuo tavolo per inviare ordini o chiamare il cameriere";
-        hint.classList.toggle("ok", ok);
-        updateBottomBar();
-      });
-    }
-
-    function renderPromoAndDaily() {
-      document.getElementById("meseDesc").innerHTML = PIZZA_MESE.descHTML;
-      document.getElementById("meseScadenza").textContent = PIZZA_MESE.deadline;
-      document.getElementById("mesePrezzo").textContent = euro(PIZZA_MESE.price);
-
-      document.getElementById("giornoData").textContent = MENU_GIORNO.date;
-      document.getElementById("giornoPrezzo").textContent = euro(MENU_GIORNO.price);
-      document.getElementById("giornoNota").textContent = MENU_GIORNO.note;
-
-      const primiWrap = document.getElementById("giornoPrimi");
-      primiWrap.innerHTML = MENU_GIORNO.primi.map((p, idx) => `
-        <label class="radio-item">
-          <input type="radio" name="primoGiorno" value="${p}" ${idx === 0 ? "checked" : ""} />
-          <span>${p}</span>
-        </label>
-      `).join("");
-
-      const secWrap = document.getElementById("giornoSecondi");
-      secWrap.innerHTML = MENU_GIORNO.secondi.map((s, idx) => `
-        <label class="radio-item">
-          <input type="radio" name="secondoGiorno" value="${s}" ${idx === 0 ? "checked" : ""} />
-          <span>${s}</span>
-        </label>
-      `).join("");
-    }
-
-    function addToDraft(item) {
-      if (!draftCart[item.id]) {
-        draftCart[item.id] = { id: item.id, name: item.name, price: Number(item.price), qty: 0 };
+    const MENU_TAVOLO = [
+      {
+        category: "Sfizi",
+        items: [
+          { name: "Cuoppo di Terra", desc: "zeppoline, crocchè, arancini, mozzarella in carrozza e verdure pastellate", price: 7.00 },
+          { name: "Crocchè di Patate", desc: "crocchetta di patate", price: 2.00 },
+          { name: "Frittatina di Pasta", desc: "frittatina classica", price: 2.50 },
+          { name: "Arancino", desc: "arancino fritto", price: 2.00 },
+          { name: "Montanare (2 pz)", desc: "2 pezzi di montanara", price: 5.00 },
+          { name: "Mozzarella in Carrozza", desc: "fior di latte dorato e fritto", price: 2.50 },
+          { name: "Patatine Fritte*", desc: "*prodotto surgelato", price: 5.00 },
+          { name: "Patatine Dippers", desc: "patatine dippers", price: 6.00 },
+          { name: "Patate Monty, Provola di Agerola e Würstel", desc: "con provola di Agerola e würstel", price: 6.50 },
+          { name: "Patate Dippers con Polpettine di Scottona", desc: "con fonduta di formaggio", price: 8.50 }
+        ]
+      },
+      {
+        category: "Antipasti",
+        items: [
+          { name: "Tegamino di Parmigiana di Melanzane", desc: "parmigiana di melanzane al tegamino", price: 7.00 },
+          { name: "Contadino", desc: "misto di verdure di stagione, mozzarella di bufala DOP", price: 8.00 },
+          { name: "Bruschette Miste (4 pz)", desc: "4 bruschette assortite", price: 5.00 },
+          { name: "Bruschette al Pomodoro (6 pz)", desc: "6 bruschette al pomodoro", price: 4.00 },
+          { name: "Tagliere di Salumi e Formaggi Nostrani e Mozzarella di Bufala DOP", desc: "selezione di salumi, formaggi nostrani e bufala DOP", price: 12.50 }
+        ]
+      },
+      {
+        category: "Insalate",
+        items: [
+          { name: "Ciliegina", desc: "misto di insalatine, radicchio, melanzane grigliate, carote, pomodorini, olive bianche e mozzarella di bufala DOP", price: 8.50 },
+          { name: "Verdummara", desc: "misto di insalatine, radicchio, olive bianche, carote, verdure grigliate, uova sode, provola di Agerola, pesto di basilico", price: 8.50 },
+          { name: "Carpaccio", desc: "bresaola, rucola, pomodorini, scaglie di parmigiano e ananas", price: 9.00 },
+          { name: "La Vegana", desc: "misto di insalatine, radicchio, pomodorini, patate, mais, rucola, carote, mandorle tostate, chips di frutta e verdure", price: 9.00 },
+          { name: "Mangiami", desc: "misto di insalatine, rucola, radicchio, finocchio, noci, chips di frutta e verdure", price: 9.00 },
+          { name: "Pimpante", desc: "misto di insalatine, radicchio, tocchetti di pollo, tonno, uova sode, pomodorini, carote, scaglie di parmigiano", price: 9.50 },
+          { name: "Fresella", desc: "misto insalatine, pomodori, rucola, mozzarella di bufala DOP, olive, carote, mais, tonno", price: 9.00 },
+          { name: "Caprese", desc: "mozzarella di bufala, pomodori all'insalata, origano e basilico", price: 8.50 }
+        ]
+      },
+      {
+        category: "Le Classiche",
+        items: [
+          { name: "Marinara", desc: "pomodoro San Marzano, aglio, origano", price: 5.00 },
+          { name: "Margherita", desc: "pomodoro San Marzano, fior di latte di Agerola, basilico", price: 6.00 },
+          { name: "Capricciosa", desc: "pomodoro San Marzano, fior di latte di Agerola, carciofini, funghi champignon, prosciutto cotto, olive nere", price: 8.50 },
+          { name: "Parmigiana", desc: "pomodoro San Marzano, parmigiana di melanzane, provola di Agerola e parmigiano", price: 8.00 },
+          { name: "Diavola", desc: "pomodoro San Marzano, fior di latte di Agerola, salame piccante nostrano", price: 7.50 },
+          { name: "Siciliana", desc: "pomodoro San Marzano, fior di latte di Agerola, melanzane a funghetto", price: 7.50 },
+          { name: "Pizza Chef", desc: "fior di latte di Agerola, panna, prosciutto cotto e funghi champignon", price: 8.00 },
+          { name: "Mimosa", desc: "fior di latte di Agerola, panna, prosciutto cotto e mais", price: 7.50 },
+          { name: "Napoli", desc: "pomodoro San Marzano, olive di Gaeta, capperi, acciughe di Cetara, aglio e origano", price: 6.00 },
+          { name: "Tedesca", desc: "fior di latte di Agerola, würstel e patatine", price: 7.50 },
+          { name: "La Vera Bellezza", desc: "ripieno di fior di latte di Agerola e ricotta, all'uscita prosciutto crudo di Parma, rucola, scaglie di parmigiano e olio evo", price: 9.00 },
+          { name: "Ripieno", desc: "pomodoro San Marzano, fior di latte di Agerola, ricotta, salame Napoli e pepe", price: 8.50 },
+          { name: "Zingara", desc: "pomodorini, fior di latte di Agerola, in uscita prosciutto crudo di Parma, rucola, scaglie di parmigiano e rucola", price: 9.00 },
+          { name: "La Saporita", desc: "fior di latte di Agerola, gorgonzola, emmenthal, scamorza", price: 8.00 },
+          { name: "Popolana", desc: "provola di Agerola, ragù napoletano, polpettine di carne scottona e ricotta di bufala", price: 9.00 },
+          { name: "Gustosa", desc: "fior di latte di Agerola, crema di noci, prosciutto crudo di Parma", price: 8.50 },
+          { name: "La Verace", desc: "Pomodoro San Marzano, mozzarella di bufala DOP, basilico e olio evo", price: 8.00 },
+          { name: "Contadina", desc: "ripieno di scarola stufata con olive nere e capperi, provola di Agerola", price: 8.00 },
+          { name: "Campagnola", desc: "pomodorini, provola di Agerola e verdure di stagione", price: 8.50 },
+          { name: "Vulio", desc: "metà ripieno ricotta, salame e fior di latte, metà margherita", price: 8.50 },
+          { name: "Valtellina", desc: "fior di latte di Agerola, bresaola, rucola e scaglie di parmigiano", price: 9.00 },
+          { name: "Tirolese", desc: "provola di Agerola crema di pecorino DOP, speck di montagna", price: 8.50 },
+          { name: "Cafona", desc: "crema di pistacchio di Bronte, mortadella e provola di Agerola", price: 9.00 },
+          { name: "Sfiziosa", desc: "crema di noci, fior di latte di Agerola, gorgonzola e speck", price: 8.50 },
+          { name: "Cocozza", desc: "crema di zucca, fior di latte di Agerola, salsiccia paesana e funghi porcini", price: 9.00 },
+          { name: "Panzarotto", desc: "fior di latte di Agerola, crocchè di patate, panna e prosciutto cotto", price: 8.00 },
+          { name: "Pizza Fritta Ripiena", desc: "provola di Agerola, ricotta, cicoli napoletani e pepe", price: 8.00 },
+          { name: "Carrettiera", desc: "provola di Agerola, salsiccia paesana e friarielli a km0", price: 9.00 },
+          { name: "A' Nonn", desc: "provola di Agerola, sugo e carne alla genovese, formaggio grattugiato", price: 9.00 }
+        ]
+      },
+      {
+        category: "Le Gourmet",
+        items: [
+          { name: "Partenope DOP", desc: "pomodorini rossi del piennolo, pomodorini gialli a pacchetelle, mozzarella di bufala DOP, basilico e olio evo in uscita", price: 9.00 },
+          { name: "Don Mimì", desc: "pomodorini gialli a pacchetelle, provola di Agerola, spianata calabra, basilico e olio evo", price: 9.00 },
+          { name: "Casertana", desc: "crema di pecorino DOP, fior di latte di Agerola, funghi porcini e salsiccia di maialino nero casertano", price: 10.00 },
+          { name: "Lucariello", desc: "pesto di basilico, pomodorini rossi del piennolo, pomodorini gialli a pacchetelle, fior di latte di Agerola, olio evo", price: 9.00 },
+          { name: "La Cetarese", desc: "mozzarella di bufala DOP, acciughe di Cetara, pomodorini gialli a pacchetelle, olive nere e olio evo", price: 8.50 },
+          { name: "Zuccotto", desc: "vellutata di zucca, provola di Agerola, pancetta paesana, scaglie di parmigiano", price: 9.00 },
+          { name: "Leopoldo", desc: "fior di latte e provola di Agerola, pomodorini gialli a pacchetelle, pancetta cafona, tarallo sbriciolato di \"Leopoldo\" (a Forio Napoli)", price: 10.00 },
+          { name: "Ripieno Bronte", desc: "crema di pistacchio di Bronte, fior di latte di Agerola, ricotta di bufala campana, mortadella IGP, basilico e olio evo", price: 9.50 },
+          { name: "La Cilentana", desc: "fior di latte di Agerola, salamino piccante di maialino nero, olive nere, pomodori secchi del Cilento e scaglie di provolone", price: 9.50 }
+        ]
+      },
+      {
+        category: "Panuozzi",
+        items: [
+          { name: "Profumato", desc: "fior di latte di Agerola, pomodorini, prosciutto crudo di Parma e rucola", price: 9.00 },
+          { name: "Leggero", desc: "bresaola, fior di latte di Agerola, rucola e scaglie di parmigiano", price: 9.00 },
+          { name: "Panuozzo Paesano", desc: "provola di Agerola, salsiccia paesana e friarielli a km0", price: 9.00 }
+        ]
+      },
+      {
+        category: "Panini",
+        items: [
+          { name: "Completo", desc: "doppio hamburger, insalata mista, provola di Agerola, patate fritte*", price: 9.00 },
+          { name: "Mammà", desc: "provola di Agerola, melanzane a funghetto, polpettine di carne scottona", price: 8.50 },
+          { name: "Pub", desc: "cotoletta di carne, fior di latte di Agerola e patate fritte*", price: 8.50 }
+        ]
+      },
+      {
+        category: "... Per Finire",
+        items: [
+          { name: "Ananas", desc: "ananas fresco", price: 4.00 },
+          { name: "Tagliata di Frutta", desc: "frutta fresca tagliata", price: 4.00 },
+          { name: "Tiramisù", desc: "dolce al cucchiaio", price: 4.50 },
+          { name: "Cocco e Nutella", desc: "cocco e Nutella", price: 5.00 },
+          { name: "Tortino al Cioccolato con Cuore Caldo e Gelato a Vaniglia", desc: "tortino caldo dal cuore morbido con gelato alla vaniglia", price: 6.00 },
+          { name: "Cheesecake Vari Gusti", desc: "cheesecake assortita", price: 4.50 },
+          { name: "Semifreddi Bindi", desc: "semifreddo Bindi", price: 6.00 },
+          { name: "Ricotta e Pera", desc: "dolce ricotta e pera", price: 5.00 },
+          { name: "Pizza alla Nutella", desc: "pizza dolce con Nutella", price: 7.50 },
+          { name: "Tartufo Bindi", desc: "tartufo Bindi", price: 5.50 },
+          { name: "Sorbetto al Limone", desc: "sorbetto al limone", price: 4.00 },
+          { name: "Croccante Bindi", desc: "croccante Bindi", price: 6.50 }
+        ]
+      },
+      {
+        category: "Bibite",
+        items: [
+          { name: "Acqua Naturale", desc: "acqua minerale naturale", price: 2.00 },
+          { name: "Acqua Frizzante", desc: "acqua minerale frizzante", price: 2.00 },
+          { name: "Acqua Sorgesana in Vetro cl 0,75", desc: "bottiglia in vetro cl 0,75", price: 2.00 },
+          { name: "Acqua Lete in Vetro cl 0,75", desc: "bottiglia in vetro cl 0,75", price: 2.00 },
+          { name: "Coca Cola in Vetro cl 0,33", desc: "bottiglia in vetro cl 0,33", price: 2.50 },
+          { name: "Coca Cola Zero in Vetro cl 0,33", desc: "bottiglia in vetro cl 0,33", price: 2.50 },
+          { name: "Coca Cola 00 in Vetro cl 0,33", desc: "bottiglia in vetro cl 0,33", price: 2.50 },
+          { name: "Fanta in Vetro cl 0,33", desc: "bottiglia in vetro cl 0,33", price: 2.50 },
+          { name: "Sprite in Vetro cl 0,33", desc: "bottiglia in vetro cl 0,33", price: 2.50 }
+        ]
+      },
+      {
+        category: "Birre in Bottiglia",
+        items: [
+          { name: "Weiss Krombacher cl 0,50", desc: "birra in bottiglia cl 0,50", price: 5.00 },
+          { name: "Kozel Chiara cl 0,33", desc: "birra in bottiglia cl 0,33", price: 3.00 },
+          { name: "Ceres Strong cl 0,33", desc: "birra in bottiglia cl 0,33", price: 4.00 },
+          { name: "Birra Forst Rossa Doppio Malto cl 0,33", desc: "birra doppio malto in bottiglia cl 0,33", price: 4.00 }
+        ]
+      },
+      {
+        category: "Birre alla Spina",
+        items: [
+          { name: "Menabrea Chiara cl 0,20", desc: "birra alla spina cl 0,20", price: 3.00 },
+          { name: "Menabrea Chiara cl 0,40", desc: "birra alla spina cl 0,40", price: 4.50 },
+          { name: "Menabrea Rossa cl 0,20", desc: "birra alla spina cl 0,20", price: 3.50 },
+          { name: "Menabrea Rossa cl 0,40", desc: "birra alla spina cl 0,40", price: 6.00 },
+          { name: "Menabrea Rossa cl 0,50", desc: "birra alla spina cl 0,50", price: 7.00 }
+        ]
+      },
+      {
+        category: "Vini",
+        items: [
+          { name: "Falanghina della Casa cl 0,75", desc: "vino bianco", price: 7.00 },
+          { name: "Falanghina della Casa (Calice)", desc: "al calice", price: 2.50 },
+          { name: "Greco IGP — Cantine Santacosta cl 0,75", desc: "vino bianco", price: 15.00 },
+          { name: "Greco IGP — Cantine Santacosta (Calice)", desc: "al calice", price: 4.50 },
+          { name: "Pallagrello Quercete — Terre del Volturno cl 0,75", desc: "vino bianco", price: 18.00 },
+          { name: "Pallagrello Quercete — Terre del Volturno (Calice)", desc: "al calice", price: 4.50 },
+          { name: "Pompeiano Falanghina Frizzante — Cantine Federiciane cl 0,75", desc: "vino bianco frizzante", price: 15.00 },
+          { name: "Aglianico della Casa cl 0,75", desc: "vino rosso", price: 7.00 },
+          { name: "Aglianico della Casa (Calice)", desc: "al calice", price: 2.50 },
+          { name: "Piedirosso IGP — Tenuta Principe cl 0,75", desc: "vino rosso", price: 12.00 },
+          { name: "Piedirosso IGP — Tenuta Principe (Calice)", desc: "al calice", price: 3.50 },
+          { name: "Epomeo Rosso — Casa Vinicola Carlo Mazzella (Ischia) cl 0,75", desc: "vino rosso", price: 15.00 },
+          { name: "Epomeo Rosso — Casa Vinicola Carlo Mazzella (Calice)", desc: "al calice", price: 4.50 },
+          { name: "Pallagrello Quercete Rosso — Terre del Volturno cl 0,75", desc: "vino rosso", price: 18.00 },
+          { name: "Pallagrello Quercete Rosso — Terre del Volturno (Calice)", desc: "al calice", price: 4.50 },
+          { name: "Casavecchia Quercete — Terre del Volturno cl 0,75", desc: "vino rosso", price: 18.00 },
+          { name: "Casavecchia Quercete — Terre del Volturno (Calice)", desc: "al calice", price: 4.50 },
+          { name: "Onice Aglianico Superiore — Cantine Nativ cl 0,75", desc: "vino rosso", price: 25.00 },
+          { name: "Ocone Frizzichella cl 0,75", desc: "vino rosato", price: 15.00 }
+        ]
+      },
+      {
+        category: "Amari",
+        items: [
+          { name: "Limoncello", desc: "digestivo", price: 2.50 },
+          { name: "Grappa", desc: "digestivo", price: 4.00 },
+          { name: "Amaro", desc: "digestivo", price: 3.50 },
+          { name: "Jefferson", desc: "digestivo", price: 5.00 },
+          { name: "Rum", desc: "distillato", price: 4.00 },
+          { name: "Meloncello", desc: "digestivo", price: 2.50 }
+        ]
       }
-      draftCart[item.id].qty += 1;
-      updateBottomBar();
-      renderMenuItems();
-      showToast(`Aggiunto: ${item.name}`);
-    }
+    ];
 
-    function changeQty(id, delta) {
-      if (!draftCart[id]) return;
-      draftCart[id].qty += delta;
-      if (draftCart[id].qty <= 0) delete draftCart[id];
-      updateBottomBar();
-      renderMenuItems();
-      renderOrderModalSummary();
-    }
-
-    function getDraftSummary() {
-      const list = Object.values(draftCart).filter(i => i.qty > 0);
-      const count = list.reduce((acc, i) => acc + i.qty, 0);
-      const total = list.reduce((acc, i) => acc + i.qty * i.price, 0);
-      return { list, count, total };
-    }
-
-    function getSentTotal() {
-      return sentOrders.reduce((acc, o) => acc + Number(o.totale || 0), 0);
-    }
-
-    function updateBottomBar() {
-      const { count, total } = getDraftSummary();
-      const sentCount = sentOrders.length;
-      const sentTotal = getSentTotal();
-
-      document.getElementById("barCount").textContent = `${count} nuovi • ${sentCount} inviati`;
-      document.getElementById("barTotal").textContent = euro(total + sentTotal);
-
-      const billBtn = document.getElementById("openBillBtn");
-      const hasTableOrSent = (mode === "table" && Boolean(getSelectedTable())) || sentCount > 0 || total > 0;
-      billBtn.hidden = !hasTableOrSent;
-    }
-
-    function setMode(newMode) {
-      mode = newMode;
-      document.getElementById("modeTableBtn").classList.toggle("active", mode === "table");
-      document.getElementById("modeTakeawayBtn").classList.toggle("active", mode === "takeaway");
-      document.getElementById("modeDeliveryBtn").classList.toggle("active", mode === "delivery");
-
-      document.getElementById("tableBar").style.display = mode === "table" ? "block" : "none";
-      document.getElementById("takeawayBanner").classList.toggle("active", mode === "takeaway");
-      document.getElementById("deliveryBanner").classList.toggle("active", mode === "delivery");
-      document.getElementById("deliveryAddressField").style.display = mode === "delivery" ? "block" : "none";
-      document.getElementById("tableTimingField").style.display = mode === "table" ? "block" : "none";
-
-      const dailyTab = document.getElementById("tabDailyBtn");
-      const secTabs = document.getElementById("sectionTabs");
-      dailyTab.hidden = mode !== "table";
-      secTabs.classList.toggle("two-cols", mode !== "table");
-
-      if (mode !== "table" && document.getElementById("p-giorno").classList.contains("active")) {
-        switchPanel("p-tutti");
+    const MENU_ASPORTO_DOMICILIO = [
+      {
+        category: "Gli Sfizi",
+        items: [
+          { name: "Cuoppo di Terra (12 pz)", desc: "frittura mista di terra", price: 4.50 },
+          { name: "Crocchè", desc: "crocchetta di patate", price: 1.50 },
+          { name: "Mozzarella in Carrozza", desc: "mozzarella in carrozza", price: 2.00 },
+          { name: "Frittatina di Pasta", desc: "frittatina di pasta", price: 2.00 },
+          { name: "Patatine Fritte", desc: "porzione intera", price: 3.50 },
+          { name: "Patatine Fritte (1/2 porzione)", desc: "mezza porzione", price: 2.00 },
+          { name: "Patate Monty", desc: "con provola di Agerola e würstel", price: 5.00 },
+          { name: "Patate Dippers", desc: "patatine dippers", price: 5.00 },
+          { name: "Patate Dippers con Polpettine", desc: "polpettine di scottona e fonduta di formaggio", price: 8.00 }
+        ]
+      },
+      {
+        category: "Le Classiche",
+        items: [
+          { name: "Marinara", desc: "pomodoro San Marzano, aglio e origano", price: 4.00 },
+          { name: "Margherita", desc: "pomodoro San Marzano e fior di latte di Agerola", price: 5.00 },
+          { name: "Napoli", desc: "pomodoro San Marzano, olive di Gaeta, capperi, acciughe di Cetara, aglio e origano", price: 5.50 },
+          { name: "Diavola", desc: "pomodoro San Marzano, fior di latte di Agerola e salame piccante", price: 6.50 },
+          { name: "Parmigiana", desc: "pomodoro San Marzano, parmigiana di melanzane, provola di Agerola e scaglie di Parmigiano Reggiano", price: 6.50 },
+          { name: "Siciliana", desc: "pomodoro San Marzano, fior di latte di Agerola e melanzane a funghetto", price: 6.50 },
+          { name: "Tedesca", desc: "fior di latte di Agerola, würstel e patatine", price: 6.50 },
+          { name: "Verace", desc: "pomodoro San Marzano, mozzarella di bufala DOP e olio evo", price: 7.00 },
+          { name: "La Saporita", desc: "fior di latte di Agerola, gorgonzola, scamorza ed Emmenthal", price: 7.00 },
+          { name: "Mimosa", desc: "fior di latte di Agerola, panna, prosciutto cotto e mais", price: 7.00 },
+          { name: "Panzarotto", desc: "fior di latte di Agerola, crocchè di patate, panna e prosciutto cotto", price: 7.00 },
+          { name: "Pizza Chef", desc: "fior di latte di Agerola, panna, prosciutto cotto e funghi champignon", price: 7.00 },
+          { name: "Campagnola", desc: "pomodorini, provola di Agerola e verdure di stagione", price: 7.50 },
+          { name: "Cafona", desc: "crema di pistacchio, mortadella e provola di Agerola", price: 8.50 },
+          { name: "O' Vulio", desc: "metà ripieno di ricotta, fior di latte di Agerola, salame e pepe. Metà Margherita", price: 7.50 },
+          { name: "Capricciosa", desc: "pomodoro San Marzano, fior di latte di Agerola, carciofini, funghi champignon, cotto e olive nere", price: 7.50 },
+          { name: "Sfiziosa", desc: "fior di latte di Agerola, gorgonzola, crema di noci e speck", price: 8.00 },
+          { name: "Carrettiera", desc: "provola di Agerola, friarielli a km0 e salsiccia", price: 8.00 },
+          { name: "Gustosa", desc: "fior di latte di Agerola, crema di noci e prosciutto crudo di Parma", price: 8.00 },
+          { name: "Zingara", desc: "pomodorini, fior di latte di Agerola, prosciutto crudo di Parma, rucola e scaglie", price: 8.00 },
+          { name: "Valtellina", desc: "fior di latte di Agerola, bresaola, rucola e scaglie", price: 8.50 },
+          { name: "Popolana", desc: "provola di Agerola, ragù napoletano, polpettine di carne scottona e ricotta di bufala", price: 8.50 }
+        ]
+      },
+      {
+        category: "Pizze d'Autore",
+        items: [
+          { name: "Partenope DOP", desc: "pomodorini gialli a pacchetelle, pomodorini rossi del Piennolo, mozzarella di bufala DOP e olio evo", price: 8.50 },
+          { name: "Don Mimì", desc: "pomodorini gialli a pacchetelle, provola di Agerola, spianata piccante e olio evo", price: 8.50 },
+          { name: "Lucariello", desc: "pesto di basilico, pomodorini rossi del Piennolo, pomodorini gialli a pacchetelle, fior di latte di Agerola e olio evo", price: 8.50 },
+          { name: "Cilentana", desc: "fior di latte di Agerola, salamino piccante di maialino nero casertano, pomodori secchi del Cilento e scaglie di caciotta", price: 9.00 },
+          { name: "Zuccotto", desc: "vellutata di zucca, provola di Agerola, pancetta e scaglie di Parmigiano Reggiano", price: 8.50 },
+          { name: "Casertana", desc: "crema di pecorino, fior di latte di Agerola, funghi porcini e salsiccia di maialino nero", price: 9.00 },
+          { name: "Leopoldo", desc: "fior di latte di Agerola, datterini gialli, pancetta cafona e tarallo di \"Leopoldo\" sbriciolato", price: 9.00 },
+          { name: "Cocozza", desc: "fior di latte di Agerola, vellutata di zucca, funghi porcini e salsiccia di maialino casertano", price: 9.00 },
+          { name: "A' Nonn", desc: "fior di latte di Agerola, sugo e carne alla genovese e formaggio grattugiato", price: 9.00 }
+        ]
+      },
+      {
+        category: "I Ripieni",
+        items: [
+          { name: "Ripieno", desc: "pomodoro San Marzano, fior di latte di Agerola, ricotta, salame e pepe", price: 7.50 },
+          { name: "Pizza Fritta", desc: "calzone fritto con provola di Agerola, ricotta, cicoli e pepe", price: 7.50 },
+          { name: "Contadina", desc: "ripieno di scarola, provola di Agerola e olive nere", price: 7.50 },
+          { name: "Ripieno Bronte", desc: "crema di pistacchio di Bronte, fior di latte di Agerola, ricotta di bufala, mortadella di Modena IGP e basilico", price: 9.00 },
+          { name: "La Vera Bellezza", desc: "ripieno con fior di latte di Agerola e ricotta, all'uscita prosciutto crudo, rucola e scaglie di Parmigiano Reggiano", price: 8.00 }
+        ]
+      },
+      {
+        category: "I Panini",
+        items: [
+          { name: "Pub", desc: "cotoletta, patate e fior di latte di Agerola", price: 7.50 },
+          { name: "Mammà", desc: "provola di Agerola, melanzane a funghetto e polpette di carne di scottona", price: 8.00 },
+          { name: "Completo", desc: "doppio hamburger, insalata mista, provola di Agerola e patatine fritte", price: 9.00 }
+        ]
+      },
+      {
+        category: "I Panuozzi",
+        items: [
+          { name: "Paesano", desc: "salsiccia, friarielli a km0 e provola di Agerola", price: 8.00 },
+          { name: "Profumato", desc: "pomodorini, prosciutto crudo di Parma, rucola e fior di latte di Agerola", price: 8.00 },
+          { name: "Leggero", desc: "bresaola, fior di latte di Agerola, rucola e scaglie di Parmigiano", price: 8.50 }
+        ]
+      },
+      {
+        category: "Bevande & Dolce",
+        items: [
+          { name: "Acqua Naturale", desc: "acqua minerale naturale", price: 1.50 },
+          { name: "Acqua Frizzante", desc: "acqua minerale frizzante", price: 1.50 },
+          { name: "Pizza con Nutella Ferrero", desc: "dolce con Nutella Ferrero", price: 6.00 }
+        ]
       }
+    ];
 
-      updateBottomBar();
+    const COPERTO_PRICE = 1.00;
+    let currentMode = "Tavolo";
+    let selectedCategory = "Tutte";
+    let cart = [];
+
+    function getActiveMenu() {
+      return currentMode === "Tavolo" ? MENU_TAVOLO : MENU_ASPORTO_DOMICILIO;
     }
 
-    function switchPanel(panelId) {
-      document.querySelectorAll(".sec-tab").forEach(b => b.classList.toggle("active", b.dataset.panel === panelId));
-      document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === panelId));
+    function pushToCucina(payload) {
+      if (liveChannel) {
+        liveChannel.postMessage(payload);
+      }
+      try {
+        const raw = localStorage.getItem(CUCINA_STATE_KEY);
+        const state = raw ? JSON.parse(raw) : { orders: [], billRequests: [], alerts: [], reservations: [] };
+        if (!Array.isArray(state.orders)) state.orders = [];
+        if (!Array.isArray(state.billRequests)) state.billRequests = [];
+        if (!Array.isArray(state.alerts)) state.alerts = [];
+        if (!Array.isArray(state.reservations)) state.reservations = [];
+
+        if (payload.tipo === "nuovo_ordine") {
+          state.orders.unshift({
+            ...payload,
+            status: "in_attesa",
+            paid: false
+          });
+        } else if (payload.tipo === "richiesta_conto") {
+          state.billRequests.unshift(payload);
+        } else if (payload.tipo === "chiamata_cameriere") {
+          state.alerts.unshift(payload);
+        }
+        localStorage.setItem(CUCINA_STATE_KEY, JSON.stringify(state));
+      } catch (_) {}
     }
 
-    document.querySelectorAll(".sec-tab").forEach(btn => {
-      btn.addEventListener("click", () => switchPanel(btn.dataset.panel));
-    });
+    function showFeedback(text, isError = false) {
+      const box = document.getElementById("feedbackBox");
+      box.textContent = text;
+      box.style.background = isError ? "#fdecec" : "#e9f8ef";
+      box.style.borderColor = isError ? "#b8292f" : "#1b6e3b";
+      box.classList.add("show");
+    }
 
-    document.getElementById("modeTableBtn").addEventListener("click", () => setMode("table"));
-    document.getElementById("modeTakeawayBtn").addEventListener("click", () => setMode("takeaway"));
-    document.getElementById("modeDeliveryBtn").addEventListener("click", () => setMode("delivery"));
+    function renderContextFields() {
+      const box = document.getElementById("contextFields");
+      const waiterBar = document.getElementById("waiterBar");
+      const billBtn = document.getElementById("requestBillBtn");
+      document.getElementById("modeBadgeLabel").textContent = currentMode;
 
-    function renderCategories() {
-      const cats = ["Tutte", ...new Set(MENU_ITEMS.map(i => i.cat))];
-      const bar = document.getElementById("catBar");
+      if (currentMode === "Tavolo") {
+        waiterBar.classList.add("show");
+        billBtn.style.display = "block";
+        box.innerHTML = `
+          <div class="two-col">
+            <div class="field">
+              <label for="tableNumber">Numero Tavolo *</label>
+              <input type="text" id="tableNumber" placeholder="Es. Tavolo 4" />
+            </div>
+            <div class="field">
+              <label for="coversCount">Numero Coperti (€ 1,00 cad.)</label>
+              <input type="number" id="coversCount" min="1" max="30" value="2" />
+            </div>
+          </div>
+        `;
+        const covInput = document.getElementById("coversCount");
+        if (covInput) covInput.addEventListener("input", renderCart);
+      } else if (currentMode === "Asporto") {
+        waiterBar.classList.remove("show");
+        billBtn.style.display = "none";
+        box.innerHTML = `
+          <div class="two-col">
+            <div class="field">
+              <label for="takeawayName">Nome e Cognome *</label>
+              <input type="text" id="takeawayName" placeholder="Es. Marco Bianchi" />
+            </div>
+            <div class="field">
+              <label for="takeawayPhone">Telefono *</label>
+              <input type="tel" id="takeawayPhone" placeholder="Es. 333 9876543" />
+            </div>
+          </div>
+        `;
+      } else {
+        waiterBar.classList.remove("show");
+        billBtn.style.display = "none";
+        box.innerHTML = `
+          <div class="two-col">
+            <div class="field">
+              <label for="delNome">Nome *</label>
+              <input type="text" id="delNome" required placeholder="Es. Anna" />
+            </div>
+            <div class="field">
+              <label for="delCognome">Cognome *</label>
+              <input type="text" id="delCognome" required placeholder="Es. Esposito" />
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="field">
+              <label for="delVia">Via di casa *</label>
+              <input type="text" id="delVia" required placeholder="Es. Via Roma 12" />
+            </div>
+            <div class="field">
+              <label for="delScala">Scala *</label>
+              <input type="text" id="delScala" required placeholder="Es. Scala B, int. 4" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="delTelefono">Telefono *</label>
+            <input type="tel" id="delTelefono" required placeholder="Es. 333 1122334" />
+          </div>
+        `;
+      }
+    }
+
+    function renderCategoryBar() {
+      const menu = getActiveMenu();
+      const cats = ["Tutte", ...menu.map(g => g.category)];
+      if (!cats.includes(selectedCategory)) selectedCategory = "Tutte";
+
+      const bar = document.getElementById("categoryBar");
       bar.innerHTML = cats.map(c => `
-        <button type="button" class="cat-btn ${c === activeCat ? "active" : ""}" data-cat="${c}">${c}</button>
+        <button type="button" class="cat-pill ${c === selectedCategory ? "active" : ""}" data-cat="${c}">${c}</button>
       `).join("");
 
-      bar.querySelectorAll(".cat-btn").forEach(btn => {
+      bar.querySelectorAll(".cat-pill").forEach(btn => {
         btn.addEventListener("click", () => {
-          activeCat = btn.dataset.cat;
-          renderCategories();
-          renderMenuItems();
+          selectedCategory = btn.dataset.cat;
+          renderCategoryBar();
+          renderMenu();
         });
       });
     }
 
-    function renderMenuItems() {
-      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
-      const filtered = MENU_ITEMS.filter(item => {
-        const catOk = activeCat === "Tutte" || item.cat === activeCat;
-        const qOk = !q || item.name.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q) || item.cat.toLowerCase().includes(q);
-        return catOk && qOk;
-      });
+    function renderMenu() {
+      const menu = getActiveMenu();
+      const wrap = document.getElementById("menuContainer");
+      const filtered = selectedCategory === "Tutte"
+        ? menu
+        : menu.filter(g => g.category === selectedCategory);
 
-      const wrap = document.getElementById("menuListWrap");
-      if (!filtered.length) {
-        wrap.innerHTML = `<p style="text-align:center;color:#4e6476;padding:18px 8px;">Nessun piatto trovato.</p>`;
-        return;
-      }
-
-      const grouped = {};
-      filtered.forEach(item => {
-        if (!grouped[item.cat]) grouped[item.cat] = [];
-        grouped[item.cat].push(item);
-      });
-
-      wrap.innerHTML = Object.entries(grouped).map(([cat, items]) => `
-        <div class="cat-title">${cat} <span>${items.length}</span></div>
-        ${items.map(it => {
-          const qty = draftCart[it.id] ? draftCart[it.id].qty : 0;
-          return `
-            <div class="dish-row">
-              <div>
-                <h4 class="dish-title">${it.name}</h4>
-                ${it.desc ? `<p class="dish-sub">${it.desc}</p>` : ""}
-                <div class="dish-euro">${euro(it.price)}</div>
-              </div>
-              <div class="stepper">
-                ${qty > 0 ? `<button type="button" class="step-btn minus" onclick="changeQty('${it.id}', -1)">−</button><span class="step-num">${qty}</span>` : ""}
-                <button type="button" class="step-btn" onclick="addToDraft({id:'${it.id}',name:'${it.name.replace(/'/g, "\\'")}',price:${it.price}})">+</button>
-              </div>
+      let html = filtered.map(group => `
+        <div class="menu-group-title">${group.category}</div>
+        ${group.items.map((item, idx) => `
+          <div class="menu-item">
+            <div>
+              <div class="item-name">${item.name}</div>
+              <div class="item-desc">${item.desc}</div>
             </div>
-          `;
-        }).join("")}
-      `).join("");
-    }
-
-    document.getElementById("searchInput").addEventListener("input", renderMenuItems);
-
-    document.getElementById("addMeseBtn").addEventListener("click", () => {
-      addToDraft({ id: PIZZA_MESE.id, name: PIZZA_MESE.name, price: PIZZA_MESE.price });
-    });
-
-    document.getElementById("addGiornoBtn").addEventListener("click", () => {
-      const primo = document.querySelector('input[name="primoGiorno"]:checked')?.value || "";
-      const secondo = document.querySelector('input[name="secondoGiorno"]:checked')?.value || "";
-      const label = `Menù del Giorno (${primo} + ${secondo})`;
-      const id = `mg_${primo}_${secondo}`.replace(/\s+/g, "_");
-      addToDraft({ id, name: label, price: MENU_GIORNO.price });
-    });
-
-    function emitEvent(payload) {
-      if (liveChannel) {
-        liveChannel.postMessage(payload);
-      }
-      if (SERVER_ENDPOINT) {
-        fetch(SERVER_ENDPOINT, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        }).catch(() => {});
-      }
-    }
-
-    // Modale Cameriere
-    const waiterModal = document.getElementById("waiterModal");
-    let selectedWaiterReason = "Richiesta assistenza al tavolo";
-
-    document.getElementById("openWaiterModalBtn").addEventListener("click", () => {
-      const tavolo = getSelectedTable();
-      if (!tavolo) {
-        showToast("Seleziona prima il tuo tavolo!");
-        document.getElementById("tableSelect").focus();
-        return;
-      }
-      document.getElementById("waiterModalTitle").textContent = `Chiama Cameriere — ${tavolo}`;
-      waiterModal.classList.add("open");
-    });
-
-    document.getElementById("closeWaiterModal").addEventListener("click", () => {
-      waiterModal.classList.remove("open");
-    });
-
-    document.querySelectorAll("#waiterChips .reason-chip").forEach(chip => {
-      chip.addEventListener("click", () => {
-        document.querySelectorAll("#waiterChips .reason-chip").forEach(c => c.classList.remove("selected"));
-        chip.classList.add("selected");
-        selectedWaiterReason = chip.dataset.reason;
-      });
-    });
-
-    document.getElementById("waiterCallForm").addEventListener("submit", e => {
-      e.preventDefault();
-      const tavolo = getSelectedTable();
-      if (!tavolo) return;
-      const nota = document.getElementById("waiterExtraNote").value.trim();
-      emitEvent({
-        tipo: "chiamata_cameriere",
-        numeroCronologico: orderCounter++,
-        tavolo,
-        motivo: selectedWaiterReason,
-        nota,
-        timestamp: new Date().toISOString()
-      });
-      document.getElementById("waiterExtraNote").value = "";
-      waiterModal.classList.remove("open");
-      showToast(`Avviso inviato dal ${tavolo}!`);
-    });
-
-    // Modale Ordine
-    const orderModal = document.getElementById("orderModal");
-
-    function renderOrderModalSummary() {
-      const { list, total } = getDraftSummary();
-      const wrap = document.getElementById("summaryList");
-      if (!list.length) {
-        wrap.innerHTML = `<p style="color:#4e6476;font-size:13px;margin:6px 0;">Nessun nuovo piatto nel carrello.</p>`;
-      } else {
-        wrap.innerHTML = list.map(i => `
-          <div class="summary-item">
-            <span><strong>${i.qty}x</strong> ${i.name}</span>
-            <strong>${euro(i.qty * i.price)}</strong>
+            <div class="item-right">
+              <span class="item-price">€ ${item.price.toFixed(2).replace(".", ",")}</span>
+              <button type="button" class="add-btn" onclick="addToCart('${group.category.replace(/'/g, "\\'")}', ${idx})">+ Aggiungi</button>
+            </div>
           </div>
-        `).join("") + `
-          <div class="summary-item" style="border-bottom:none;font-size:15px;">
-            <strong>Totale nuovi piatti</strong>
-            <strong>${euro(total)}</strong>
+        `).join("")}
+      `).join("");
+
+      html += `
+        <div class="menu-group-title">Allergeni</div>
+        <div class="context-box" style="margin-top:6px;">
+          <div style="font-size:12px;font-weight:800;color:var(--blu-notte);margin-bottom:6px;">
+            Elenco allergeni presenti in cucina/laboratorio (chiedere sempre conferma al personale prima dell'ordine):
+          </div>
+          <div class="allergeni-grid">
+            ${ALLERGENI_LISTA.map(a => `<div>• <strong>${a}</strong></div>`).join("")}
+          </div>
+        </div>
+      `;
+
+      wrap.innerHTML = html;
+    }
+
+    window.addToCart = function(category, index) {
+      const group = getActiveMenu().find(g => g.category === category);
+      if (!group || !group.items[index]) return;
+      const prod = group.items[index];
+      const existing = cart.find(x => x.name === prod.name && x.price === prod.price);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ name: prod.name, price: prod.price, qty: 1 });
+      }
+      renderCart();
+    };
+
+    window.updateQty = function(idx, delta) {
+      if (!cart[idx]) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      renderCart();
+    };
+
+    function getCoversAmount() {
+      if (currentMode !== "Tavolo") return 0;
+      const el = document.getElementById("coversCount");
+      const n = el ? Math.max(0, parseInt(el.value, 10) || 0) : 0;
+      return n * COPERTO_PRICE;
+    }
+
+    function renderCart() {
+      const wrap = document.getElementById("cartItems");
+      if (!cart.length) {
+        wrap.innerHTML = `<p style="font-size:13px;color:var(--muto);margin:0;">Nessun articolo inserito.</p>`;
+      } else {
+        wrap.innerHTML = cart.map((item, i) => `
+          <div class="cart-row">
+            <div>
+              <strong>${item.name}</strong><br>
+              <span style="color:var(--muto);font-size:12px;">€ ${(item.price * item.qty).toFixed(2).replace(".", ",")}</span>
+            </div>
+            <div class="qty-controls">
+              <button type="button" class="qty-btn" onclick="updateQty(${i}, -1)">-</button>
+              <strong style="min-width:18px;text-align:center;">${item.qty}</strong>
+              <button type="button" class="qty-btn" onclick="updateQty(${i}, 1)">+</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      const itemsTotal = cart.reduce((sum, x) => sum + x.price * x.qty, 0);
+      const coversCost = getCoversAmount();
+      const total = itemsTotal + coversCost;
+
+      if (currentMode === "Tavolo" && coversCost > 0) {
+        wrap.innerHTML += `
+          <div class="cart-row" style="color:var(--blu-scuro);">
+            <div><strong>Coperto (${Math.round(coversCost / COPERTO_PRICE)} pers.)</strong></div>
+            <strong>€ ${coversCost.toFixed(2).replace(".", ",")}</strong>
           </div>
         `;
       }
 
-      const sentWrap = document.getElementById("sentSectionWrap");
-      const sentList = document.getElementById("sentHistoryList");
-      if (sentOrders.length) {
-        sentWrap.style.display = "block";
-        sentList.innerHTML = sentOrders.map(o => `
-          <div class="sent-item">
-            <span>Comanda #${o.numeroCronologico} (${(o.piatti || []).map(p => `${p.qty}x ${p.name}`).join(", ")})</span>
-            <strong>${euro(o.totale)}</strong>
-          </div>
-        `).join("");
-      } else {
-        sentWrap.style.display = "none";
-      }
+      document.getElementById("cartTotal").textContent = `€ ${total.toFixed(2).replace(".", ",")}`;
     }
 
-    document.getElementById("openOrderModal").addEventListener("click", () => {
-      if (mode === "table" && !getSelectedTable()) {
-        showToast("Seleziona prima il tuo tavolo!");
-        document.getElementById("tableSelect").focus();
-        return;
-      }
-      renderOrderModalSummary();
-      orderModal.classList.add("open");
-    });
-
-    document.getElementById("closeOrderModal").addEventListener("click", () => {
-      orderModal.classList.remove("open");
-    });
-
-    document.getElementById("clientOrderForm").addEventListener("submit", e => {
-      e.preventDefault();
-      const { list, total } = getDraftSummary();
-      if (!list.length) {
-        showToast("Aggiungi almeno un piatto prima di inviare!");
-        return;
-      }
-
-      let tavolo = "";
-      let indirizzo = "";
-      let tipo = "ordine_asporto";
-
-      if (mode === "table") {
-        tavolo = getSelectedTable();
+    function validateAndBuildCustomerInfo() {
+      if (currentMode === "Tavolo") {
+        const tavolo = (document.getElementById("tableNumber")?.value || "").trim();
+        const coperti = Math.max(1, parseInt(document.getElementById("coversCount")?.value, 10) || 1);
         if (!tavolo) {
-          showToast("Seleziona il tavolo!");
-          return;
+          showFeedback("Inserisci il numero del tavolo prima di inviare.", true);
+          return null;
         }
-        tipo = "ordine_tavolo";
-      } else if (mode === "delivery") {
-        indirizzo = document.getElementById("custStreet").value.trim();
-        if (!indirizzo) {
-          showToast("Inserisci l'indirizzo di consegna!");
-          document.getElementById("custStreet").focus();
-          return;
-        }
-        tipo = "ordine_domicilio";
+        return {
+          mode: "Tavolo",
+          label: `${tavolo} (${coperti} coperti)`,
+          tavolo,
+          coperti
+        };
       }
 
-      const tempistica = mode === "table" ? document.getElementById("timingSelect").value : "";
-      const note = document.getElementById("clientNotes").value.trim();
-      const num = orderCounter++;
+      if (currentMode === "Asporto") {
+        const nome = (document.getElementById("takeawayName")?.value || "").trim();
+        const telefono = (document.getElementById("takeawayPhone")?.value || "").trim();
+        if (!nome || !telefono) {
+          showFeedback("Per l'asporto inserisci nome/cognome e telefono.", true);
+          return null;
+        }
+        return {
+          mode: "Asporto",
+          label: `Asporto — ${nome} (${telefono})`,
+          nome,
+          telefono
+        };
+      }
+
+      const nome = (document.getElementById("delNome")?.value || "").trim();
+      const cognome = (document.getElementById("delCognome")?.value || "").trim();
+      const via = (document.getElementById("delVia")?.value || "").trim();
+      const scala = (document.getElementById("delScala")?.value || "").trim();
+      const telefono = (document.getElementById("delTelefono")?.value || "").trim();
+
+      if (!nome || !cognome || !via || !scala) {
+        showFeedback("Per il domicilio sono obbligatori Nome, Cognome, Via di casa e Scala.", true);
+        return null;
+      }
+
+      return {
+        mode: "Domicilio",
+        label: `Domicilio — ${nome} ${cognome} • ${via}, Scala: ${scala}${telefono ? " • Tel: " + telefono : ""}`,
+        nome,
+        cognome,
+        via,
+        scala,
+        telefono
+      };
+    }
+
+    document.querySelectorAll(".mode-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentMode = btn.dataset.mode;
+        document.querySelectorAll(".mode-btn").forEach(b => b.classList.toggle("active", b === btn));
+        selectedCategory = "Tutte";
+        renderContextFields();
+        renderCategoryBar();
+        renderMenu();
+        renderCart();
+      });
+    });
+
+    document.getElementById("callWaiterBtn").addEventListener("click", () => {
+      const tavolo = (document.getElementById("tableNumber")?.value || "").trim() || "Tavolo da assegnare";
       const payload = {
-        tipo,
-        numeroCronologico: num,
+        id: `alert_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        tipo: "chiamata_cameriere",
         tavolo,
-        indirizzo,
-        tempistica,
-        note,
-        piatti: list.map(i => ({ qty: i.qty, name: i.name, price: i.price })),
-        totale: total,
+        messaggio: `Richiesta cameriere / aiuto al tavolo (${tavolo})`,
+        timestamp: new Date().toISOString()
+      };
+      pushToCucina(payload);
+      showFeedback(`Richiesta cameriere inviata per ${tavolo}!`);
+    });
+
+    document.getElementById("sendOrderBtn").addEventListener("click", () => {
+      if (!cart.length) {
+        showFeedback("Aggiungi almeno un articolo al carrello prima di inviare.", true);
+        return;
+      }
+      const info = validateAndBuildCustomerInfo();
+      if (!info) return;
+
+      const notes = document.getElementById("orderNotes").value.trim();
+      const itemsTotal = cart.reduce((sum, x) => sum + x.price * x.qty, 0);
+      const coversCost = getCoversAmount();
+      const total = itemsTotal + coversCost;
+
+      const payload = {
+        id: `ord_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        tipo: "nuovo_ordine",
+        mode: info.mode,
+        customerLabel: info.label,
+        customer: info,
+        items: cart.map(x => ({ ...x })),
+        coversCost,
+        total,
+        notes,
+        status: "in_attesa",
+        paid: false,
         timestamp: new Date().toISOString()
       };
 
-      emitEvent(payload);
-      sentOrders.push(payload);
-      draftCart = {};
-      document.getElementById("clientNotes").value = "";
-      updateBottomBar();
-      renderMenuItems();
-      renderOrderModalSummary();
-      orderModal.classList.remove("open");
-      showToast(`Comanda #${num} inviata!`);
+      pushToCucina(payload);
+      cart = [];
+      document.getElementById("orderNotes").value = "";
+      renderCart();
+      showFeedback(`Ordine (${info.mode}) inviato al locale! Totale: € ${total.toFixed(2).replace(".", ",")}.`);
     });
 
-    // Modale Conto
-    const billModal = document.getElementById("billModal");
-    const billConfirmBox = document.getElementById("billConfirmBox");
-
-    function openBillModal() {
-      if (mode === "table" && !getSelectedTable()) {
-        showToast("Seleziona prima il tuo tavolo!");
-        return;
-      }
-      const { total: draftTotal } = getDraftSummary();
-      const sentTotal = getSentTotal();
-      const grandTotal = draftTotal + sentTotal;
-
-      document.getElementById("billModalTitle").textContent =
-        mode === "table" ? `Richiedi il Conto — ${getSelectedTable()}` : "Richiedi il Conto";
-      document.getElementById("billSummaryBox").innerHTML = `
-        <div class="summary-item">
-          <span>Totale stimato ordini inviati + carrello</span>
-          <strong>${euro(grandTotal)}</strong>
-        </div>
-      `;
-      billConfirmBox.classList.remove("active");
-      billModal.classList.add("open");
-    }
-
-    document.getElementById("openBillBtn").addEventListener("click", openBillModal);
-    document.getElementById("modalBillBtn").addEventListener("click", () => {
-      orderModal.classList.remove("open");
-      openBillModal();
-    });
-
-    document.getElementById("closeBillModal").addEventListener("click", () => {
-      billModal.classList.remove("open");
-    });
-
-    document.getElementById("confirmBillBtn").addEventListener("click", () => {
-      const { total: draftTotal } = getDraftSummary();
-      const sentTotal = getSentTotal();
-      emitEvent({
+    document.getElementById("requestBillBtn").addEventListener("click", () => {
+      if (currentMode !== "Tavolo") return;
+      const tavolo = (document.getElementById("tableNumber")?.value || "").trim() || "Tavolo";
+      const payload = {
+        id: `bill_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
         tipo: "richiesta_conto",
-        numeroCronologico: orderCounter++,
-        tavolo: mode === "table" ? getSelectedTable() : "",
-        indirizzo: mode === "delivery" ? document.getElementById("custStreet").value.trim() : "",
-        totale: draftTotal + sentTotal,
-        note: "Richiesta conto dal cliente",
+        tavolo,
         timestamp: new Date().toISOString()
-      });
-      billConfirmBox.classList.add("active");
-      showToast("Richiesta conto inviata alla cassa!");
+      };
+      pushToCucina(payload);
+      showFeedback(`Richiesta conto inviata per ${tavolo}!`);
     });
 
-    populateTables();
-    renderPromoAndDaily();
-    renderCategories();
-    renderMenuItems();
-    updateBottomBar();
+    renderContextFields();
+    renderCategoryBar();
+    renderMenu();
+    renderCart();
   </script>
 </body>
 </html>
