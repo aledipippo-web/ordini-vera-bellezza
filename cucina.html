@@ -20,7 +20,7 @@
       --rosso: #b8292f;
     }
 
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -314,6 +314,7 @@
 
     .act-pay { background: var(--verde); color: var(--bianco); }
     .act-prep { background: var(--azzurro); color: var(--bianco); }
+    .act-undo { background: #e8eff5; color: var(--blu-notte); }
     .act-del { background: #ffe5e5; color: var(--rosso); }
 
     .empty-msg {
@@ -367,7 +368,7 @@
       <div class="panel-card">
         <div class="panel-head">
           <h2>Ordinazioni Tavolo (Ordine Cronologico)</h2>
-          <span class="order-time">Aggiornamento automatico</span>
+          <span class="order-time">Partono sempre "Da servire"</span>
         </div>
         <div id="tableOrdersList"></div>
       </div>
@@ -384,7 +385,7 @@
       </div>
     </section>
 
-    <!-- 3. CONTI DA PAGARE (CONTO UNICO PER TAVOLO + ASPORTO + PAGATI CON CANCELLA) -->
+    <!-- 3. CONTI DA PAGARE -->
     <section class="view-panel" id="v-conti">
       <div class="panel-card">
         <div class="panel-head">
@@ -411,12 +412,12 @@
       </div>
     </section>
 
-    <!-- 4. TAVOLI PRENOTATI (SOLO LISTA TAVOLI PRENOTATI, NESSUN FORM PER PRENOTARE) -->
+    <!-- 4. TAVOLI PRENOTATI -->
     <section class="view-panel" id="v-prenotati">
       <div class="panel-card">
         <div class="panel-head">
           <h2>Tavoli Prenotati</h2>
-          <span class="order-time">Elenco prenotazioni ricevute</span>
+          <span class="order-time">Conferma e gestione prenotazioni</span>
         </div>
         <div id="reservationsList"></div>
       </div>
@@ -425,7 +426,7 @@
 
   <script>
     const SERVER_POLL_ENDPOINT = "";
-    const STORAGE_KEY = "lvb_cucina_state_v2";
+    const STORAGE_KEY = "lvb_cucina_state_v3";
 
     const state = loadState();
 
@@ -436,6 +437,7 @@
           const parsed = JSON.parse(raw);
           return {
             orders: Array.isArray(parsed.orders) ? parsed.orders : [],
+            billRequests: Array.isArray(parsed.billRequests) ? parsed.billRequests : [],
             alerts: Array.isArray(parsed.alerts) ? parsed.alerts : [],
             reservations: Array.isArray(parsed.reservations) ? parsed.reservations : []
           };
@@ -443,6 +445,7 @@
       } catch (_) {}
       return {
         orders: [],
+        billRequests: [],
         alerts: [],
         reservations: []
       };
@@ -508,6 +511,7 @@
       const id = `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
 
       if (data.tipo === "ordine_tavolo" || data.tipo === "ordine_asporto" || data.tipo === "ordine_domicilio") {
+        // Parte SEMPRE come "Da servire" (mai "Servito" in automatico)
         state.orders.push({
           id,
           numeroCronologico: data.numeroCronologico || (state.orders.length + 1),
@@ -519,7 +523,8 @@
           piatti: Array.isArray(data.piatti) ? data.piatti : [],
           totale: Number(data.totale || 0),
           pagato: false,
-          stato: "Inviato",
+          servito: false,
+          stato: "Da servire",
           richiestoConto: false,
           timestamp: data.timestamp || new Date().toISOString()
         });
@@ -527,23 +532,24 @@
         const label = data.tipo === "ordine_tavolo" ? data.tavolo : (data.tipo === "ordine_asporto" ? "Asporto" : "Domicilio");
         showLiveBanner(`🔔 Driin! Nuovo Ordine #${data.numeroCronologico || ""} (${label})`);
       } else if (data.tipo === "richiesta_conto") {
-        const matching = state.orders.filter(o => !o.pagato && data.tavolo && o.tavolo === data.tavolo);
-        if (matching.length) {
-          matching.forEach(o => { o.richiestoConto = true; });
+        // Va ESCLUSIVAMENTE nei Conti da Pagare e NON viene aggiunto tra gli ordini normali
+        const hasOpenTableOrders = data.tavolo && state.orders.some(o => o.tipo === "ordine_tavolo" && !o.pagato && o.tavolo === data.tavolo);
+        if (hasOpenTableOrders) {
+          state.orders.forEach(o => {
+            if (o.tipo === "ordine_tavolo" && !o.pagato && o.tavolo === data.tavolo) {
+              o.richiestoConto = true;
+            }
+          });
         } else {
-          state.orders.push({
+          state.billRequests.push({
             id,
-            numeroCronologico: data.numeroCronologico || (state.orders.length + 1),
-            tipo: data.tavolo ? "ordine_tavolo" : "ordine_asporto",
+            numeroCronologico: data.numeroCronologico || (state.billRequests.length + 1),
+            tipo: data.tavolo ? "tavolo" : "asporto",
             tavolo: data.tavolo || "",
             indirizzo: data.indirizzo || "",
-            tempistica: "",
-            note: "Richiesta conto dal cliente",
-            piatti: [],
+            note: data.note || "Richiesta conto dal cliente",
             totale: Number(data.totale || 0),
             pagato: false,
-            stato: "Richiesto conto",
-            richiestoConto: true,
             timestamp: data.timestamp || new Date().toISOString()
           });
         }
@@ -571,6 +577,7 @@
           tipoEsperienza: data.tipoEsperienza || "",
           note: data.note || "",
           tavolo: data.tavolo || "",
+          confermata: false,
           timestamp: data.timestamp || new Date().toISOString()
         });
         saveState();
@@ -583,11 +590,28 @@
       ch.onmessage = e => ingestIncomingEvent(e.data);
     }
 
+    window.toggleOrderServed = function(id, isServed) {
+      const ord = state.orders.find(o => o.id === id);
+      if (!ord) return;
+      ord.servito = Boolean(isServed);
+      if (!ord.pagato) {
+        ord.stato = ord.servito ? "Servito" : "Da servire";
+      }
+      saveState();
+    };
+
     window.markOrderPaid = function(id) {
       const ord = state.orders.find(o => o.id === id);
       if (!ord) return;
       ord.pagato = true;
       ord.stato = "Pagato";
+      saveState();
+    };
+
+    window.markBillRequestPaid = function(id) {
+      const req = state.billRequests.find(b => b.id === id);
+      if (!req) return;
+      req.pagato = true;
       saveState();
     };
 
@@ -600,6 +624,12 @@
           changed = true;
         }
       });
+      state.billRequests.forEach(b => {
+        if (!b.pagato && b.tavolo === tavolo) {
+          b.pagato = true;
+          changed = true;
+        }
+      });
       if (changed) saveState();
     };
 
@@ -608,15 +638,21 @@
       saveState();
     };
 
-    window.deletePaidTableGroup = function(tavolo) {
-      state.orders = state.orders.filter(o => !(o.tipo === "ordine_tavolo" && o.pagato && o.tavolo === tavolo));
+    window.deleteBillRequest = function(id) {
+      state.billRequests = state.billRequests.filter(b => b.id !== id);
       saveState();
     };
 
-    window.setOrderStatus = function(id, stato) {
-      const ord = state.orders.find(o => o.id === id);
-      if (!ord) return;
-      ord.stato = stato;
+    window.deletePaidTableGroup = function(tavolo) {
+      state.orders = state.orders.filter(o => !(o.tipo === "ordine_tavolo" && o.pagato && o.tavolo === tavolo));
+      state.billRequests = state.billRequests.filter(b => !(b.pagato && b.tavolo === tavolo));
+      saveState();
+    };
+
+    window.confirmReservation = function(id) {
+      const res = state.reservations.find(r => r.id === id);
+      if (!res) return;
+      res.confermata = true;
       saveState();
     };
 
@@ -646,7 +682,7 @@
         numeroCronologico: base + 2,
         tavolo: "Tavolo 13",
         tempistica: "Appena pronta",
-        note: "2° ordine stesso tavolo",
+        note: "2° ordine dopo un'ora",
         piatti: [{ qty: 1, name: "Diavola", price: 6.5 }],
         totale: 6.5,
         timestamp: new Date().toISOString()
@@ -665,8 +701,9 @@
     });
 
     document.getElementById("resetAllBtn").addEventListener("click", () => {
-      if (!confirm("Vuoi svuotare tutti gli ordini e i tavoli prenotati della giornata?")) return;
+      if (!confirm("Vuoi svuotare tutti gli ordini, i conti e i tavoli prenotati della giornata?")) return;
       state.orders = [];
+      state.billRequests = [];
       state.alerts = [];
       state.reservations = [];
       saveState();
@@ -689,8 +726,11 @@
       const tableOrders = sortedOrders.filter(o => o.tipo === "ordine_tavolo");
       const takeawayOrders = sortedOrders.filter(o => o.tipo === "ordine_asporto" || o.tipo === "ordine_domicilio");
 
+      // Conti Tavoli da Pagare (accorpa tutti gli ordini aperti dello stesso tavolo + eventuali richieste conto del tavolo)
       const unpaidTableOrders = tableOrders.filter(o => !o.pagato);
+      const unpaidTableBillReqs = state.billRequests.filter(b => !b.pagato && b.tipo === "tavolo");
       const tableGroupsMap = {};
+
       unpaidTableOrders.forEach(o => {
         const key = o.tavolo || "Tavolo non indicato";
         if (!tableGroupsMap[key]) {
@@ -705,12 +745,32 @@
         tableGroupsMap[key].totale += Number(o.totale || 0);
         if (o.richiestoConto) tableGroupsMap[key].richiestoConto = true;
       });
+
+      unpaidTableBillReqs.forEach(b => {
+        const key = b.tavolo || "Tavolo non indicato";
+        if (!tableGroupsMap[key]) {
+          tableGroupsMap[key] = {
+            tavolo: key,
+            orders: [],
+            totale: 0,
+            richiestoConto: true
+          };
+        }
+        tableGroupsMap[key].totale += Number(b.totale || 0);
+        tableGroupsMap[key].richiestoConto = true;
+      });
+
       const tableBills = Object.values(tableGroupsMap);
 
-      const unpaidTakeaway = takeawayOrders.filter(o => !o.pagato);
+      // Conti Asporto / Domicilio da Pagare (ordini non pagati + richieste conto asporto)
+      const unpaidTakeawayOrders = takeawayOrders.filter(o => !o.pagato);
+      const unpaidTakeawayBillReqs = state.billRequests.filter(b => !b.pagato && b.tipo !== "tavolo");
 
+      // Conti Pagati
       const paidTableOrders = tableOrders.filter(o => o.pagato);
+      const paidTableBillReqs = state.billRequests.filter(b => b.pagato && b.tipo === "tavolo");
       const paidTableGroupsMap = {};
+
       paidTableOrders.forEach(o => {
         const key = o.tavolo || "Tavolo non indicato";
         if (!paidTableGroupsMap[key]) {
@@ -719,25 +779,39 @@
         paidTableGroupsMap[key].orders.push(o);
         paidTableGroupsMap[key].totale += Number(o.totale || 0);
       });
+
+      paidTableBillReqs.forEach(b => {
+        const key = b.tavolo || "Tavolo non indicato";
+        if (!paidTableGroupsMap[key]) {
+          paidTableGroupsMap[key] = { tavolo: key, orders: [], totale: 0 };
+        }
+        paidTableGroupsMap[key].totale += Number(b.totale || 0);
+      });
+
       const paidTakeawayOrders = takeawayOrders.filter(o => o.pagato);
+      const paidTakeawayBillReqs = state.billRequests.filter(b => b.pagato && b.tipo !== "tavolo");
 
       document.getElementById("badgeTavoli").textContent = tableOrders.length;
       document.getElementById("badgeAsporto").textContent = takeawayOrders.length;
-      document.getElementById("badgeConti").textContent = tableBills.length + unpaidTakeaway.length;
+      document.getElementById("badgeConti").textContent =
+        tableBills.length + unpaidTakeawayOrders.length + unpaidTakeawayBillReqs.length;
       document.getElementById("badgePrenotati").textContent = state.reservations.length;
 
+      // 1. Ordinazioni Tavolo
       const tWrap = document.getElementById("tableOrdersList");
       if (!tableOrders.length) {
         tWrap.innerHTML = `<p class="empty-msg">Nessuna ordinazione al tavolo al momento.</p>`;
       } else {
         tWrap.innerHTML = tableOrders.map(o => {
+          const isServed = Boolean(o.servito);
+          const statusLabel = o.pagato ? "Pagato" : (isServed ? "Servito" : "Da servire");
           const items = (o.piatti || []).map(p => `${p.qty}x ${p.name}`).join(" • ") || "—";
           return `
             <div class="order-card">
               <div class="order-top">
                 <span class="order-code">Ordine #${o.numeroCronologico} — ${o.tavolo}</span>
                 <span class="order-time">${formatTime(o.timestamp)}</span>
-                <span class="pill ${o.pagato ? "pill-paid" : "pill-pending"}">${o.stato}</span>
+                <span class="pill ${isServed || o.pagato ? "pill-paid" : "pill-pending"}">${statusLabel}</span>
               </div>
               <div class="order-items">${items}</div>
               <div class="order-meta">
@@ -747,9 +821,12 @@
               <div class="order-foot">
                 <span class="order-total">${euro(o.totale)}</span>
                 <div class="btn-row">
-                  ${!o.pagato
-                    ? `<button type="button" class="act-btn act-prep" onclick="setOrderStatus('${o.id}', 'Servito')">Servito</button>`
-                    : `<button type="button" class="act-btn act-del" onclick="deleteOrder('${o.id}')">Cancella</button>`}
+                  ${!isServed
+                    ? `<button type="button" class="act-btn act-prep" onclick="toggleOrderServed('${o.id}', true)">Segna Servito</button>`
+                    : `<button type="button" class="act-btn act-undo" onclick="toggleOrderServed('${o.id}', false)">Segna Da Servire</button>`}
+                  ${o.pagato
+                    ? `<button type="button" class="act-btn act-del" onclick="deleteOrder('${o.id}')">Cancella</button>`
+                    : ""}
                 </div>
               </div>
             </div>
@@ -757,19 +834,22 @@
         }).join("");
       }
 
+      // 2. Ordinazioni Asporto & Domicilio
       const aWrap = document.getElementById("takeawayOrdersList");
       if (!takeawayOrders.length) {
         aWrap.innerHTML = `<p class="empty-msg">Nessuna ordinazione da asporto o domicilio al momento.</p>`;
       } else {
         aWrap.innerHTML = takeawayOrders.map(o => {
           const isDel = o.tipo === "ordine_domicilio";
+          const isReady = Boolean(o.servito);
+          const statusLabel = o.pagato ? "Pagato" : (isReady ? "Pronto" : "Da preparare");
           const items = (o.piatti || []).map(p => `${p.qty}x ${p.name}`).join(" • ") || "—";
           return `
             <div class="order-card">
               <div class="order-top">
                 <span class="order-code">Codice #${o.numeroCronologico} — ${isDel ? "Domicilio" : "Asporto"}</span>
                 <span class="order-time">${formatTime(o.timestamp)}</span>
-                <span class="pill ${o.pagato ? "pill-paid" : "pill-pending"}">${o.stato}</span>
+                <span class="pill ${isReady || o.pagato ? "pill-paid" : "pill-pending"}">${statusLabel}</span>
               </div>
               <div class="order-items">${items}</div>
               <div class="order-meta">
@@ -779,9 +859,12 @@
               <div class="order-foot">
                 <span class="order-total">${euro(o.totale)}</span>
                 <div class="btn-row">
-                  ${!o.pagato
-                    ? `<button type="button" class="act-btn act-prep" onclick="setOrderStatus('${o.id}', 'Pronto')">Pronto</button>`
-                    : `<button type="button" class="act-btn act-del" onclick="deleteOrder('${o.id}')">Cancella</button>`}
+                  ${!isReady
+                    ? `<button type="button" class="act-btn act-prep" onclick="toggleOrderServed('${o.id}', true)">Segna Pronto</button>`
+                    : `<button type="button" class="act-btn act-undo" onclick="toggleOrderServed('${o.id}', false)">Segna Da Preparare</button>`}
+                  ${o.pagato
+                    ? `<button type="button" class="act-btn act-del" onclick="deleteOrder('${o.id}')">Cancella</button>`
+                    : ""}
                 </div>
               </div>
             </div>
@@ -789,18 +872,19 @@
         }).join("");
       }
 
+      // 3A. Conti Tavoli da Pagare (unificati per tavolo)
       const utWrap = document.getElementById("unpaidTableBillsList");
       if (!tableBills.length) {
         utWrap.innerHTML = `<p class="empty-msg">Nessun conto tavolo da pagare.</p>`;
       } else {
         utWrap.innerHTML = tableBills.map(tb => {
           const merged = mergeItems(tb.orders);
-          const itemsTxt = merged.map(m => `${m.qty}x ${m.name}`).join(" • ") || "—";
+          const itemsTxt = merged.map(m => `${m.qty}x ${m.name}`).join(" • ") || "Richiesta conto";
           const codesTxt = tb.orders.map(o => `#${o.numeroCronologico}`).join(", ");
           return `
             <div class="order-card">
               <div class="order-top">
-                <span class="order-code">${tb.tavolo} (${tb.orders.length === 1 ? "1 ordine" : tb.orders.length + " ordini"}: ${codesTxt})</span>
+                <span class="order-code">${tb.tavolo}${codesTxt ? ` (${tb.orders.length === 1 ? "1 ordine" : tb.orders.length + " ordini"}: ${codesTxt})` : ""}</span>
                 ${tb.richiestoConto ? `<span class="pill pill-alert">Richiesto Conto</span>` : `<span class="pill pill-pending">Aperto</span>`}
               </div>
               <div class="order-items">${itemsTxt}</div>
@@ -813,11 +897,10 @@
         }).join("");
       }
 
+      // 3B. Conti Asporto / Domicilio da Pagare
       const uaWrap = document.getElementById("unpaidTakeawayBillsList");
-      if (!unpaidTakeaway.length) {
-        uaWrap.innerHTML = `<p class="empty-msg">Nessun conto asporto/domicilio in attesa di pagamento.</p>`;
-      } else {
-        uaWrap.innerHTML = unpaidTakeaway.map(o => `
+      const allUnpaidTakeawayHtml = [
+        ...unpaidTakeawayOrders.map(o => `
           <div class="order-card">
             <div class="order-top">
               <span class="order-code">Codice #${o.numeroCronologico}</span>
@@ -829,19 +912,38 @@
               <button type="button" class="act-btn act-pay" onclick="markOrderPaid('${o.id}')">Segna Pagato</button>
             </div>
           </div>
-        `).join("");
-      }
+        `),
+        ...unpaidTakeawayBillReqs.map(b => `
+          <div class="order-card">
+            <div class="order-top">
+              <span class="order-code">Richiesta #${b.numeroCronologico}</span>
+              <span class="pill pill-alert">Richiesto Conto</span>
+            </div>
+            <div class="order-items">${b.note || "Richiesta conto dal cliente"}</div>
+            <div class="order-foot">
+              <span class="order-total">Totale: ${euro(b.totale)}</span>
+              <button type="button" class="act-btn act-pay" onclick="markBillRequestPaid('${b.id}')">Segna Pagato</button>
+            </div>
+          </div>
+        `)
+      ];
 
+      uaWrap.innerHTML = !allUnpaidTakeawayHtml.length
+        ? `<p class="empty-msg">Nessun conto asporto/domicilio in attesa di pagamento.</p>`
+        : allUnpaidTakeawayHtml.join("");
+
+      // 3C. Conti Pagati
       const pWrap = document.getElementById("paidBillsList");
       const paidTableCards = Object.values(paidTableGroupsMap).map(pt => {
         const merged = mergeItems(pt.orders);
+        const itemsTxt = merged.map(m => `${m.qty}x ${m.name}`).join(" • ") || "Conto saldato";
         return `
           <div class="order-card">
             <div class="order-top">
               <span class="order-code">${pt.tavolo} — Conto Unificato Pagato</span>
               <span class="pill pill-paid">Pagato</span>
             </div>
-            <div class="order-items">${merged.map(m => `${m.qty}x ${m.name}`).join(" • ") || "—"}</div>
+            <div class="order-items">${itemsTxt}</div>
             <div class="order-foot">
               <span class="order-total">Totale: ${euro(pt.totale)}</span>
               <button type="button" class="act-btn act-del" onclick="deletePaidTableGroup('${pt.tavolo.replace(/'/g, "\\'")}')">Cancella</button>
@@ -850,49 +952,73 @@
         `;
       });
 
-      const paidTakeawayCards = paidTakeawayOrders.map(o => `
-        <div class="order-card">
-          <div class="order-top">
-            <span class="order-code">Codice #${o.numeroCronologico} — ${o.tipo === "ordine_domicilio" ? "Domicilio" : "Asporto"}</span>
-            <span class="pill pill-paid">Pagato</span>
+      const paidTakeawayCards = [
+        ...paidTakeawayOrders.map(o => `
+          <div class="order-card">
+            <div class="order-top">
+              <span class="order-code">Codice #${o.numeroCronologico} — ${o.tipo === "ordine_domicilio" ? "Domicilio" : "Asporto"}</span>
+              <span class="pill pill-paid">Pagato</span>
+            </div>
+            <div class="order-items">${(o.piatti || []).map(p => `${p.qty}x ${p.name}`).join(", ") || "—"}</div>
+            <div class="order-foot">
+              <span class="order-total">Totale: ${euro(o.totale)}</span>
+              <button type="button" class="act-btn act-del" onclick="deleteOrder('${o.id}')">Cancella</button>
+            </div>
           </div>
-          <div class="order-items">${(o.piatti || []).map(p => `${p.qty}x ${p.name}`).join(" • ") || "—"}</div>
-          <div class="order-foot">
-            <span class="order-total">Totale: ${euro(o.totale)}</span>
-            <button type="button" class="act-btn act-del" onclick="deleteOrder('${o.id}')">Cancella</button>
+        `),
+        ...paidTakeawayBillReqs.map(b => `
+          <div class="order-card">
+            <div class="order-top">
+              <span class="order-code">Richiesta #${b.numeroCronologico}</span>
+              <span class="pill pill-paid">Pagato</span>
+            </div>
+            <div class="order-items">${b.note || "Conto saldato"}</div>
+            <div class="order-foot">
+              <span class="order-total">Totale: ${euro(b.totale)}</span>
+              <button type="button" class="act-btn act-del" onclick="deleteBillRequest('${b.id}')">Cancella</button>
+            </div>
           </div>
-        </div>
-      `);
+        `)
+      ];
 
       const allPaidCards = [...paidTableCards, ...paidTakeawayCards];
       pWrap.innerHTML = !allPaidCards.length
         ? `<p class="empty-msg">Nessun conto pagato.</p>`
         : allPaidCards.join("");
 
-      // 4. Tavoli Prenotati (solo lista dei tavoli prenotati)
+      // 4. Tavoli Prenotati (con conferma esplicita)
       const rWrap = document.getElementById("reservationsList");
       if (!state.reservations.length) {
         rWrap.innerHTML = `<p class="empty-msg">Nessun tavolo prenotato al momento.</p>`;
       } else {
-        rWrap.innerHTML = state.reservations.map(r => `
-          <div class="order-card">
-            <div class="order-top">
-              <span class="order-code">${r.ora ? r.ora + " — " : ""}${r.nome}</span>
-              <span class="pill pill-paid">${r.persone}</span>
+        rWrap.innerHTML = state.reservations.map(r => {
+          const isConfirmed = Boolean(r.confermata);
+          return `
+            <div class="order-card">
+              <div class="order-top">
+                <span class="order-code">${r.ora ? r.ora + " — " : ""}${r.nome}</span>
+                <span class="pill ${isConfirmed ? "pill-paid" : "pill-pending"}">${isConfirmed ? "Confermata" : "Da confermare"}</span>
+              </div>
+              <div class="order-meta">
+                <strong>${r.persone}</strong>
+                ${r.data ? ` • Data: <strong>${r.data}</strong>` : ""}
+                ${r.tipoEsperienza ? ` • ${r.tipoEsperienza}` : ""}
+                ${r.telefono ? ` • Tel: <strong>${r.telefono}</strong>` : ""}
+                ${r.tavolo ? ` • Tavolo: <strong>${r.tavolo}</strong>` : ""}
+                ${r.note ? `<br>Note: <strong>${r.note}</strong>` : ""}
+              </div>
+              <div class="order-foot">
+                <span class="order-time">Ricevuta alle: ${formatTime(r.timestamp)}</span>
+                <div class="btn-row">
+                  ${!isConfirmed
+                    ? `<button type="button" class="act-btn act-pay" onclick="confirmReservation('${r.id}')">Conferma Prenotazione</button>`
+                    : ""}
+                  <button type="button" class="act-btn act-del" onclick="deleteReservation('${r.id}')">Cancella</button>
+                </div>
+              </div>
             </div>
-            <div class="order-meta">
-              ${r.data ? `Data: <strong>${r.data}</strong>` : ""}
-              ${r.tipoEsperienza ? ` • ${r.tipoEsperienza}` : ""}
-              ${r.telefono ? ` • Tel: <strong>${r.telefono}</strong>` : ""}
-              ${r.tavolo ? ` • Tavolo: <strong>${r.tavolo}</strong>` : ""}
-              ${r.note ? `<br>Note: <strong>${r.note}</strong>` : ""}
-            </div>
-            <div class="order-foot">
-              <span class="order-time">Ricevuta alle: ${formatTime(r.timestamp)}</span>
-              <button type="button" class="act-btn act-del" onclick="deleteReservation('${r.id}')">Cancella</button>
-            </div>
-          </div>
-        `).join("");
+          `;
+        }).join("");
       }
     }
 
