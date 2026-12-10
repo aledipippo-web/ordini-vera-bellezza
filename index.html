@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>La Vera Bellezza — Caserta | Ordini e Menù</title>
+  <title>La Vera Bellezza — Caserta | Menù e Ordini</title>
   <style>
     :root {
       --azzurro: #0088d1;
@@ -20,11 +20,13 @@
       --rosso: #b8292f;
     }
 
-    *, *::before, *::after { box-sizing: border-box; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
-      padding: 0 0 96px;
+      padding: 0 0 110px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: linear-gradient(180deg, var(--azzurro-chiaro) 0%, var(--azzurro) 38%, var(--blu-scuro) 100%);
       color: var(--testo);
@@ -32,7 +34,7 @@
     }
 
     .scacchiera {
-      height: 16px;
+      height: 18px;
       width: 100%;
       background-color: var(--bianco);
       background-image:
@@ -40,25 +42,25 @@
         linear-gradient(-45deg, var(--azzurro) 25%, transparent 25%),
         linear-gradient(45deg, transparent 75%, var(--azzurro) 75%),
         linear-gradient(-45deg, transparent 75%, var(--azzurro) 75%);
-      background-size: 16px 16px;
-      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+      background-size: 18px 18px;
+      background-position: 0 0, 0 9px, 9px -9px, -9px 0;
     }
 
     .container {
-      max-width: 680px;
+      max-width: 740px;
       margin: 0 auto;
-      padding: 14px 14px 28px;
+      padding: 16px 14px 36px;
     }
 
     .top-header {
       text-align: center;
       color: var(--bianco);
-      padding: 6px 10px 14px;
+      padding: 8px 10px 16px;
     }
 
     .logo-box {
-      max-width: 210px;
-      margin: 0 auto 8px;
+      max-width: 220px;
+      margin: 0 auto 10px;
       background: transparent;
     }
 
@@ -78,7 +80,7 @@
       color: var(--blu-notte);
       font-size: 11px;
       font-weight: 900;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.9px;
       text-transform: uppercase;
       padding: 4px 12px;
       border-radius: 999px;
@@ -87,14 +89,15 @@
 
     h1 {
       margin: 0;
-      font-size: 25px;
+      font-size: 26px;
       font-weight: 900;
+      letter-spacing: -0.3px;
       text-shadow: 0 2px 8px rgba(0, 35, 65, 0.25);
     }
 
     .subtitle {
       margin: 6px 0 0;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 600;
       opacity: 0.96;
     }
@@ -104,12 +107,12 @@
       gap: 8px;
       justify-content: center;
       flex-wrap: wrap;
-      margin-top: 10px;
+      margin-top: 12px;
     }
 
     .nav-pill {
       display: inline-block;
-      padding: 8px 13px;
+      padding: 8px 14px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.18);
       color: var(--bianco);
@@ -122,13 +125,13 @@
     .card {
       background: var(--bianco);
       border-radius: 22px;
-      padding: 16px 15px 20px;
+      padding: 18px 16px 22px;
       box-shadow: 0 14px 32px rgba(0, 35, 65, 0.24);
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .section-title {
-      margin: 0 0 10px;
+      margin: 0 0 12px;
       font-size: 13px;
       font-weight: 900;
       text-transform: uppercase;
@@ -142,8 +145,10 @@
       gap: 8px;
     }
 
-    @media (max-width: 500px) {
-      .mode-grid { grid-template-columns: 1fr; }
+    @media (max-width: 520px) {
+      .mode-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     .mode-btn {
@@ -151,11 +156,12 @@
       background: var(--ghiaccio);
       color: var(--blu-notte);
       border-radius: 14px;
-      padding: 11px 10px;
+      padding: 12px 10px;
       font-size: 13px;
       font-weight: 900;
       cursor: pointer;
       text-align: center;
+      transition: all 0.15s ease;
     }
 
     .mode-btn.active {
@@ -166,8 +172,8 @@
 
     .context-box {
       margin-top: 12px;
-      padding: 12px;
-      border-radius: 14px;
+      padding: 13px;
+      border-radius: 15px;
       background: var(--ghiaccio);
       border: 1.5px solid var(--bordo);
     }
@@ -178,15 +184,19 @@
       gap: 10px;
     }
 
-    @media (max-width: 500px) {
-      .two-col { grid-template-columns: 1fr; }
+    @media (max-width: 520px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
     }
 
     .field {
       margin-bottom: 10px;
     }
 
-    .field:last-child { margin-bottom: 0; }
+    .field:last-child {
+      margin-bottom: 0;
+    }
 
     .field label {
       display: block;
@@ -199,11 +209,11 @@
     .field input,
     .field textarea {
       width: 100%;
-      padding: 10px 12px;
-      border-radius: 11px;
+      padding: 11px 13px;
+      border-radius: 12px;
       border: 2px solid var(--bordo);
       background: var(--bianco);
-      font-size: 13.5px;
+      font-size: 14px;
       font-family: inherit;
       color: var(--testo);
       outline: none;
@@ -216,8 +226,8 @@
 
     .waiter-bar {
       display: none;
-      margin-top: 10px;
-      padding: 10px 12px;
+      margin-top: 12px;
+      padding: 11px 13px;
       border-radius: 14px;
       background: #fff9db;
       border: 1.5px solid var(--giallo);
@@ -227,14 +237,16 @@
       flex-wrap: wrap;
     }
 
-    .waiter-bar.show { display: flex; }
+    .waiter-bar.show {
+      display: flex;
+    }
 
     .btn-waiter {
       border: 2px solid var(--blu-notte);
       background: var(--giallo);
       color: var(--blu-notte);
       border-radius: 999px;
-      padding: 9px 14px;
+      padding: 9px 15px;
       font-size: 12.5px;
       font-weight: 900;
       cursor: pointer;
@@ -242,7 +254,7 @@
 
     .cat-bar {
       display: flex;
-      gap: 6px;
+      gap: 7px;
       overflow-x: auto;
       padding-bottom: 8px;
       margin-bottom: 12px;
@@ -255,7 +267,7 @@
       background: var(--ghiaccio);
       color: var(--blu-notte);
       border-radius: 999px;
-      padding: 7px 12px;
+      padding: 7px 13px;
       font-size: 12px;
       font-weight: 800;
       cursor: pointer;
@@ -268,8 +280,8 @@
     }
 
     .menu-group-title {
-      margin: 14px 0 8px;
-      padding: 6px 10px;
+      margin: 16px 0 8px;
+      padding: 7px 11px;
       border-radius: 10px;
       background: var(--ghiaccio);
       border-left: 4px solid var(--azzurro);
@@ -284,11 +296,13 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 10px;
-      padding: 10px 4px;
+      padding: 11px 4px;
       border-bottom: 1px solid #e6f2fa;
     }
 
-    .menu-item:last-child { border-bottom: none; }
+    .menu-item:last-child {
+      border-bottom: none;
+    }
 
     .item-name {
       font-size: 14px;
@@ -300,7 +314,7 @@
       font-size: 12px;
       color: var(--muto);
       margin-top: 2px;
-      line-height: 1.35;
+      line-height: 1.38;
     }
 
     .item-right {
@@ -314,7 +328,7 @@
       font-size: 14px;
       font-weight: 900;
       color: var(--blu-scuro);
-      min-width: 52px;
+      min-width: 56px;
       text-align: right;
     }
 
@@ -329,17 +343,27 @@
       cursor: pointer;
     }
 
+    .allergeni-box {
+      margin-top: 8px;
+      padding: 13px;
+      border-radius: 14px;
+      background: var(--ghiaccio);
+      border: 1.5px solid var(--bordo);
+    }
+
     .allergeni-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 6px;
+      gap: 6px 12px;
       margin-top: 8px;
-      font-size: 12px;
+      font-size: 12.5px;
       color: var(--testo);
     }
 
-    @media (max-width: 480px) {
-      .allergeni-grid { grid-template-columns: 1fr; }
+    @media (max-width: 500px) {
+      .allergeni-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     .cart-row {
@@ -347,9 +371,9 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      padding: 8px 0;
+      padding: 9px 0;
       border-bottom: 1px solid #e6f2fa;
-      font-size: 13px;
+      font-size: 13.5px;
     }
 
     .qty-controls {
@@ -359,8 +383,8 @@
     }
 
     .qty-btn {
-      width: 24px;
-      height: 24px;
+      width: 26px;
+      height: 26px;
       border-radius: 999px;
       border: 1.5px solid var(--blu-scuro);
       background: var(--ghiaccio);
@@ -374,7 +398,7 @@
       justify-content: space-between;
       align-items: center;
       margin-top: 12px;
-      padding-top: 10px;
+      padding-top: 12px;
       border-top: 2px solid var(--bordo);
       font-size: 16px;
       font-weight: 900;
@@ -384,30 +408,30 @@
     .btn-row {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      margin-top: 12px;
+      gap: 9px;
+      margin-top: 14px;
     }
 
     .btn-primary {
       width: 100%;
       border: none;
       border-radius: 999px;
-      padding: 14px 16px;
+      padding: 15px 18px;
       background: linear-gradient(135deg, var(--azzurro-chiaro), var(--blu-scuro));
       color: var(--bianco);
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 900;
       text-transform: uppercase;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.5px;
       cursor: pointer;
-      box-shadow: 0 8px 18px rgba(0, 57, 92, 0.24);
+      box-shadow: 0 8px 20px rgba(0, 57, 92, 0.25);
     }
 
     .btn-bill {
       width: 100%;
       border: 2px solid var(--blu-notte);
       border-radius: 999px;
-      padding: 12px 16px;
+      padding: 13px 18px;
       background: var(--giallo);
       color: var(--blu-notte);
       font-size: 13px;
@@ -418,9 +442,9 @@
 
     .feedback-msg {
       display: none;
-      margin-top: 10px;
-      padding: 11px 13px;
-      border-radius: 12px;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 13px;
       background: #e9f8ef;
       border: 1.5px solid var(--verde);
       color: var(--blu-notte);
@@ -428,7 +452,9 @@
       font-weight: 700;
     }
 
-    .feedback-msg.show { display: block; }
+    .feedback-msg.show {
+      display: block;
+    }
   </style>
 </head>
 <body>
@@ -444,16 +470,16 @@
         />
       </div>
       <span class="badge-citta">Caserta • La Vera Bellezza</span>
-      <h1>Ordina e Scopri il Menù</h1>
-      <p class="subtitle" id="headerSubtitle">Servizio al Tavolo • Asporto • Domicilio</p>
+      <h1>Menù e Comande</h1>
+      <p class="subtitle">Servizio al Tavolo • Asporto • Domicilio</p>
       <div class="top-nav">
         <a class="nav-pill" href="prenota.html">Prenota un Tavolo</a>
-        <a class="nav-pill" href="cucina.html">Pannello Locale</a>
+        <a class="nav-pill" href="cucina.html">Gestione Locale</a>
       </div>
     </header>
 
     <section class="card">
-      <h2 class="section-title">1. Scegli Modalità di Servizio</h2>
+      <h2 class="section-title">1. Modalità di Servizio</h2>
       <div class="mode-grid">
         <button type="button" class="mode-btn active" data-mode="Tavolo">🍽️ Al Tavolo</button>
         <button type="button" class="mode-btn" data-mode="Asporto">🛍️ Asporto</button>
@@ -464,24 +490,26 @@
 
       <div class="waiter-bar show" id="waiterBar">
         <span style="font-size:12.5px;font-weight:800;color:var(--blu-notte);">
-          Hai bisogno di assistenza al tavolo?
+          Serve aiuto o vuoi chiamare il cameriere al tavolo?
         </span>
         <button type="button" class="btn-waiter" id="callWaiterBtn">🔔 Chiama Cameriere</button>
       </div>
     </section>
 
     <section class="card">
-      <h2 class="section-title">2. Scegli dal Menù</h2>
+      <h2 class="section-title">2. Menù (<span id="menuModeTitle">Tavolo</span>)</h2>
       <div class="cat-bar" id="categoryBar"></div>
       <div id="menuContainer"></div>
     </section>
 
     <section class="card" id="cartSection">
-      <h2 class="section-title">3. Riepilogo Comanda (<span id="modeBadgeLabel">Tavolo</span>)</h2>
-      <div id="cartItems"><p style="font-size:13px;color:var(--muto);margin:0;">Nessun articolo inserito.</p></div>
+      <h2 class="section-title">3. Riepilogo Ordine (<span id="modeBadgeLabel">Tavolo</span>)</h2>
+      <div id="cartItems">
+        <p style="font-size:13px;color:var(--muto);margin:0;">Nessun articolo selezionato.</p>
+      </div>
 
       <div class="field" style="margin-top:10px;">
-        <label for="orderNotes">Note cucina / richieste extra</label>
+        <label for="orderNotes">Note cucina / consegna</label>
         <input type="text" id="orderNotes" placeholder="Es. ben cotta, senza cipolla, citofono..." />
       </div>
 
@@ -529,7 +557,7 @@
         items: [
           { name: "Cuoppo di Terra", desc: "zeppoline, crocchè, arancini, mozzarella in carrozza e verdure pastellate", price: 7.00 },
           { name: "Crocchè di Patate", desc: "crocchetta di patate", price: 2.00 },
-          { name: "Frittatina di Pasta", desc: "frittatina classica", price: 2.50 },
+          { name: "Frittatina di Pasta", desc: "frittatina di pasta", price: 2.50 },
           { name: "Arancino", desc: "arancino fritto", price: 2.00 },
           { name: "Montanare (2 pz)", desc: "2 pezzi di montanara", price: 5.00 },
           { name: "Mozzarella in Carrozza", desc: "fior di latte dorato e fritto", price: 2.50 },
@@ -633,7 +661,7 @@
           { name: "Tagliata di Frutta", desc: "frutta fresca tagliata", price: 4.00 },
           { name: "Tiramisù", desc: "dolce al cucchiaio", price: 4.50 },
           { name: "Cocco e Nutella", desc: "cocco e Nutella", price: 5.00 },
-          { name: "Tortino al Cioccolato con Cuore Caldo e Gelato a Vaniglia", desc: "tortino caldo dal cuore morbido con gelato alla vaniglia", price: 6.00 },
+          { name: "Tortino al Cioccolato con Cuore Caldo e Gelato a Vaniglia", desc: "tortino caldo con cuore morbido e gelato alla vaniglia", price: 6.00 },
           { name: "Cheesecake Vari Gusti", desc: "cheesecake assortita", price: 4.50 },
           { name: "Semifreddi Bindi", desc: "semifreddo Bindi", price: 6.00 },
           { name: "Ricotta e Pera", desc: "dolce ricotta e pera", price: 5.00 },
@@ -854,6 +882,7 @@
       const waiterBar = document.getElementById("waiterBar");
       const billBtn = document.getElementById("requestBillBtn");
       document.getElementById("modeBadgeLabel").textContent = currentMode;
+      document.getElementById("menuModeTitle").textContent = currentMode;
 
       if (currentMode === "Tavolo") {
         waiterBar.classList.add("show");
@@ -921,7 +950,7 @@
 
     function renderCategoryBar() {
       const menu = getActiveMenu();
-      const cats = ["Tutte", ...menu.map(g => g.category)];
+      const cats = ["Tutte", ...menu.map(g => g.category), "Allergeni"];
       if (!cats.includes(selectedCategory)) selectedCategory = "Tutte";
 
       const bar = document.getElementById("categoryBar");
@@ -941,37 +970,43 @@
     function renderMenu() {
       const menu = getActiveMenu();
       const wrap = document.getElementById("menuContainer");
+      const showItems = selectedCategory !== "Allergeni";
       const filtered = selectedCategory === "Tutte"
         ? menu
         : menu.filter(g => g.category === selectedCategory);
 
-      let html = filtered.map(group => `
-        <div class="menu-group-title">${group.category}</div>
-        ${group.items.map((item, idx) => `
-          <div class="menu-item">
-            <div>
-              <div class="item-name">${item.name}</div>
-              <div class="item-desc">${item.desc}</div>
+      let html = "";
+      if (showItems) {
+        html += filtered.map(group => `
+          <div class="menu-group-title">${group.category}</div>
+          ${group.items.map((item, idx) => `
+            <div class="menu-item">
+              <div>
+                <div class="item-name">${item.name}</div>
+                <div class="item-desc">${item.desc}</div>
+              </div>
+              <div class="item-right">
+                <span class="item-price">€ ${item.price.toFixed(2).replace(".", ",")}</span>
+                <button type="button" class="add-btn" onclick="addToCart('${group.category.replace(/'/g, "\\'")}', ${idx})">+ Aggiungi</button>
+              </div>
             </div>
-            <div class="item-right">
-              <span class="item-price">€ ${item.price.toFixed(2).replace(".", ",")}</span>
-              <button type="button" class="add-btn" onclick="addToCart('${group.category.replace(/'/g, "\\'")}', ${idx})">+ Aggiungi</button>
-            </div>
-          </div>
-        `).join("")}
-      `).join("");
+          `).join("")}
+        `).join("");
+      }
 
-      html += `
-        <div class="menu-group-title">Allergeni</div>
-        <div class="context-box" style="margin-top:6px;">
-          <div style="font-size:12px;font-weight:800;color:var(--blu-notte);margin-bottom:6px;">
-            Elenco allergeni presenti in cucina/laboratorio (chiedere sempre conferma al personale prima dell'ordine):
+      if (selectedCategory === "Tutte" || selectedCategory === "Allergeni") {
+        html += `
+          <div class="menu-group-title">Allergeni</div>
+          <div class="allergeni-box">
+            <div style="font-size:12.5px;font-weight:800;color:var(--blu-notte);">
+              Elenco allergeni presenti in cucina/laboratorio (chiedere sempre conferma al personale prima dell'ordine):
+            </div>
+            <div class="allergeni-grid">
+              ${ALLERGENI_LISTA.map(a => `<div>• <strong>${a}</strong></div>`).join("")}
+            </div>
           </div>
-          <div class="allergeni-grid">
-            ${ALLERGENI_LISTA.map(a => `<div>• <strong>${a}</strong></div>`).join("")}
-          </div>
-        </div>
-      `;
+        `;
+      }
 
       wrap.innerHTML = html;
     }
@@ -1006,7 +1041,7 @@
     function renderCart() {
       const wrap = document.getElementById("cartItems");
       if (!cart.length) {
-        wrap.innerHTML = `<p style="font-size:13px;color:var(--muto);margin:0;">Nessun articolo inserito.</p>`;
+        wrap.innerHTML = `<p style="font-size:13px;color:var(--muto);margin:0;">Nessun articolo selezionato.</p>`;
       } else {
         wrap.innerHTML = cart.map((item, i) => `
           <div class="cart-row">
@@ -1119,7 +1154,7 @@
 
     document.getElementById("sendOrderBtn").addEventListener("click", () => {
       if (!cart.length) {
-        showFeedback("Aggiungi almeno un articolo al carrello prima di inviare.", true);
+        showFeedback("Aggiungi almeno un articolo all'ordine prima di inviare.", true);
         return;
       }
       const info = validateAndBuildCustomerInfo();
