@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cucina & Cassa — La Vera Bellezza | Caserta</title>
+  <title>Gestione Locale — La Vera Bellezza | Caserta</title>
   <style>
     :root {
       --azzurro: #0088d1;
@@ -24,9 +24,9 @@
 
     body {
       margin: 0;
-      padding: 0 0 40px;
+      padding: 0 0 44px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: linear-gradient(180deg, var(--azzurro-chiaro) 0%, var(--azzurro) 35%, var(--blu-scuro) 100%);
+      background: linear-gradient(180deg, var(--azzurro-chiaro) 0%, var(--azzurro) 38%, var(--blu-scuro) 100%);
       color: var(--testo);
       min-height: 100vh;
     }
@@ -45,16 +45,16 @@
     }
 
     .container {
-      max-width: 1020px;
+      max-width: 920px;
       margin: 0 auto;
-      padding: 16px 14px 32px;
+      padding: 14px 14px 32px;
     }
 
     .top-bar {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      align-items: center;
+      gap: 10px;
       flex-wrap: wrap;
       color: var(--bianco);
       margin-bottom: 14px;
@@ -63,1085 +63,445 @@
     .brand-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
-    .brand-logo {
-      height: 44px;
-      width: auto;
-      display: block;
-      filter: brightness(0) invert(1);
-      opacity: 0.92;
+    .brand-left img {
+      width: 68px;
+      height: auto;
+      filter: grayscale(1) contrast(1.8) brightness(1.15) invert(1);
+      mix-blend-mode: screen;
     }
 
-    .brand-block h1 {
-      margin: 2px 0 0;
-      font-size: 24px;
+    h1 {
+      margin: 0;
+      font-size: 22px;
       font-weight: 900;
-    }
-
-    .badge-cassa {
-      display: inline-block;
-      background: var(--giallo);
-      color: var(--blu-notte);
-      font-size: 11px;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-      padding: 4px 11px;
-      border-radius: 999px;
     }
 
     .top-controls {
       display: flex;
-      align-items: center;
       gap: 8px;
       flex-wrap: wrap;
+      align-items: center;
     }
 
-    .ctrl-btn {
-      border: none;
-      border-radius: 12px;
-      padding: 9px 13px;
+    .bell-btn {
+      border: 2px solid var(--blu-notte);
+      background: var(--giallo);
+      color: var(--blu-notte);
+      border-radius: 999px;
+      padding: 8px 14px;
       font-size: 12px;
       font-weight: 900;
       cursor: pointer;
-      text-transform: uppercase;
-      background: var(--bianco);
-      color: var(--blu-notte);
-      box-shadow: 0 4px 12px rgba(0, 25, 45, 0.22);
     }
 
-    .ctrl-btn.giallo { background: var(--giallo); }
-    .ctrl-btn.rosso { background: #ffe8e8; color: var(--rosso); }
-
-    .live-banner {
-      background: var(--bianco);
-      border-left: 6px solid var(--giallo);
-      border-radius: 14px;
-      padding: 10px 14px;
-      margin-bottom: 14px;
-      box-shadow: 0 8px 20px rgba(0, 25, 45, 0.18);
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--blu-notte);
-      display: none;
-    }
-
-    .live-banner.show { display: block; }
-
-    .main-tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      background: rgba(0, 42, 70, 0.45);
-      padding: 7px;
-      border-radius: 16px;
-      margin-bottom: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-    }
-
-    @media (max-width: 720px) {
-      .main-tabs { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    .m-tab {
-      border: none;
-      border-radius: 12px;
-      padding: 11px 8px;
-      background: transparent;
+    .nav-pill {
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
       color: var(--bianco);
+      font-size: 12px;
+      font-weight: 800;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      border: 2px solid var(--bordo);
+      background: var(--ghiaccio);
+      color: var(--blu-notte);
+      border-radius: 999px;
+      padding: 9px 14px;
       font-size: 12.5px;
       font-weight: 900;
       cursor: pointer;
-      text-transform: uppercase;
-      line-height: 1.25;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
     }
 
-    .m-tab.active {
+    .tab-btn.active {
       background: var(--giallo);
-      color: var(--blu-notte);
-      box-shadow: 0 4px 12px rgba(0, 20, 35, 0.25);
-    }
-
-    .tab-badge {
-      font-size: 11px;
-      background: rgba(0, 57, 92, 0.22);
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-
-    .m-tab.active .tab-badge {
-      background: var(--blu-notte);
-      color: var(--giallo);
-    }
-
-    .view-panel { display: none; }
-    .view-panel.active { display: block; }
-
-    .panel-card {
-      background: var(--bianco);
-      border-radius: 22px;
-      padding: 16px;
-      box-shadow: 0 14px 30px rgba(0, 25, 45, 0.24);
-      margin-bottom: 16px;
-    }
-
-    .panel-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      border-bottom: 2px solid var(--bordo);
-      padding-bottom: 10px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
-
-    .panel-head h2 {
-      margin: 0;
-      font-size: 18px;
-      font-weight: 900;
-      color: var(--blu-notte);
-    }
-
-    .filter-bar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
-
-    .filter-btn {
-      border: 1.5px solid var(--bordo);
-      background: var(--ghiaccio);
-      color: var(--blu-notte);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .filter-btn.active {
-      background: var(--blu-notte);
-      color: var(--bianco);
       border-color: var(--blu-notte);
     }
 
-    .sub-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
+    .card {
+      background: var(--bianco);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 12px 28px rgba(0, 35, 65, 0.22);
+      margin-bottom: 14px;
     }
 
-    @media (max-width: 780px) {
-      .sub-grid { grid-template-columns: 1fr; }
-    }
-
-    .sub-box {
-      background: var(--ghiaccio);
-      border: 1.5px solid var(--bordo);
-      border-radius: 16px;
-      padding: 12px;
-    }
-
-    .sub-title {
-      margin: 0 0 10px;
-      font-size: 13px;
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 14px;
       font-weight: 900;
       text-transform: uppercase;
       color: var(--blu-scuro);
-      letter-spacing: 0.4px;
     }
 
-    .order-card {
-      background: var(--bianco);
+    .entry-card {
       border: 1.5px solid var(--bordo);
+      background: var(--ghiaccio);
       border-radius: 14px;
       padding: 12px;
       margin-bottom: 10px;
     }
 
-    .order-card.unserved {
-      border-left: 5px solid #e08e00;
-      background: #fffdf7;
-    }
-
-    .order-card:last-child { margin-bottom: 0; }
-
-    .order-top {
+    .entry-head {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 8px;
-      margin-bottom: 6px;
       flex-wrap: wrap;
-    }
-
-    .order-code {
-      font-size: 14px;
-      font-weight: 900;
-      color: var(--blu-notte);
-    }
-
-    .order-time {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--muto);
+      margin-bottom: 6px;
     }
 
     .pill {
       display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
       font-size: 11px;
       font-weight: 900;
       text-transform: uppercase;
-      padding: 3px 9px;
-      border-radius: 999px;
     }
 
-    .pill-pending { background: #fff3cd; color: #7a5200; }
-    .pill-paid { background: #d8f3e2; color: var(--verde); }
+    .pill-tavolo { background: #d8effd; color: var(--blu-notte); }
+    .pill-asporto { background: #fff3bf; color: var(--blu-notte); }
+    .pill-domicilio { background: #e3fafc; color: #0b7285; }
+    .pill-pending { background: var(--giallo); color: var(--blu-notte); }
+    .pill-paid { background: #d3f9d8; color: var(--verde); }
     .pill-alert { background: #ffe3e3; color: var(--rosso); }
 
-    .order-items {
-      font-size: 13.5px;
-      color: var(--testo);
-      margin: 6px 0;
-      line-height: 1.45;
-      font-weight: 600;
-    }
-
-    .order-meta {
-      font-size: 12px;
-      color: var(--muto);
-      margin-bottom: 8px;
-      line-height: 1.4;
-    }
-
-    .order-foot {
+    .act-row {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding-top: 8px;
-      border-top: 1px dashed var(--bordo);
-      flex-wrap: wrap;
-    }
-
-    .order-total {
-      font-size: 15px;
-      font-weight: 900;
-      color: var(--blu-notte);
-    }
-
-    .btn-row {
-      display: flex;
-      align-items: center;
       gap: 6px;
       flex-wrap: wrap;
+      margin-top: 8px;
     }
 
     .act-btn {
       border: none;
-      border-radius: 10px;
-      padding: 7px 11px;
+      border-radius: 999px;
+      padding: 6px 12px;
       font-size: 11.5px;
       font-weight: 900;
       cursor: pointer;
-      text-transform: uppercase;
     }
 
     .act-pay { background: var(--verde); color: var(--bianco); }
-    .act-prep { background: var(--azzurro); color: var(--bianco); }
-    .act-undo { background: #e8eff5; color: var(--blu-notte); }
-    .act-del { background: #ffe5e5; color: var(--rosso); }
-
-    .empty-msg {
-      text-align: center;
-      color: var(--muto);
-      font-size: 13px;
-      padding: 16px 8px;
-      margin: 0;
-    }
+    .act-del { background: var(--rosso); color: var(--bianco); }
+    .act-undo { background: var(--blu-scuro); color: var(--bianco); }
   </style>
 </head>
 <body>
   <div class="scacchiera"></div>
 
   <div class="container">
-    <header class="top-bar">
+    <div class="top-bar">
       <div class="brand-left">
-        <img
-          src="logo-vera-bellezza.jpg"
-          alt="La Vera Bellezza"
-          class="brand-logo"
-          onerror="this.style.display='none'"
-        />
-        <div class="brand-block">
-          <span class="badge-cassa">Cucina & Cassa • La Vera Bellezza</span>
-          <h1>Pannello Gestione</h1>
+        <img src="logo-vera-bellezza.jpg" alt="La Vera Bellezza" onerror="this.style.display='none'" />
+        <div>
+          <h1>La Vera Bellezza — Gestione</h1>
+          <div style="font-size:12px;opacity:0.92;">Campanello attivo su ogni notifica in tempo reale</div>
         </div>
       </div>
+
       <div class="top-controls">
-        <button type="button" class="ctrl-btn giallo" id="newOrdersFocusBtn">📋 Da Servire (<span id="topUnservedCount">0</span>)</button>
-        <button type="button" class="ctrl-btn" id="testDriinBtn">🔔 Test "Driin"</button>
-        <button type="button" class="ctrl-btn" id="demoDataBtn">+ Esempio Ordini</button>
-        <button type="button" class="ctrl-btn rosso" id="resetAllBtn">Svuota Giornata</button>
+        <button type="button" class="bell-btn" id="testBellBtn">🔔 Test Campanello (Din-Din-Din)</button>
+        <a class="nav-pill" href="index.html">Menù / Ordini</a>
+        <a class="nav-pill" href="prenota.html">Prenota Tavolo</a>
       </div>
-    </header>
+    </div>
 
-    <div class="live-banner" id="liveBanner"></div>
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-tab="ordini">Comande & Ordini</button>
+      <button type="button" class="tab-btn" data-tab="richieste">Richieste al Tavolo & Conti</button>
+      <button type="button" class="tab-btn" data-tab="prenotazioni">Tavoli Prenotati</button>
+    </div>
 
-    <nav class="main-tabs" role="tablist">
-      <button type="button" class="m-tab active" data-view="v-tavoli">
-        <span>Ordinazioni Tavolo</span>
-        <span class="tab-badge" id="badgeTavoli">0</span>
-      </button>
-      <button type="button" class="m-tab" data-view="v-asporto">
-        <span>Asporto & Domicilio</span>
-        <span class="tab-badge" id="badgeAsporto">0</span>
-      </button>
-      <button type="button" class="m-tab" data-view="v-conti">
-        <span>Conti da Pagare</span>
-        <span class="tab-badge" id="badgeConti">0</span>
-      </button>
-      <button type="button" class="m-tab" data-view="v-prenotati">
-        <span>Tavoli Prenotati</span>
-        <span class="tab-badge" id="badgePrenotati">0</span>
-      </button>
-    </nav>
-
-    <!-- 1. ORDINAZIONI TAVOLO -->
-    <section class="view-panel active" id="v-tavoli">
-      <div class="panel-card">
-        <div class="panel-head">
-          <h2>Comande Tavoli (Ordine Cronologico)</h2>
-          <span class="order-time" id="tableUnservedSummary">0 ancora da servire</span>
-        </div>
-        <div class="filter-bar">
-          <button type="button" class="filter-btn active" data-filter="all" id="filterAllTables">Tutte</button>
-          <button type="button" class="filter-btn" data-filter="unserved" id="filterUnservedTables">Solo Da Servire</button>
-          <button type="button" class="filter-btn" data-filter="served" id="filterServedTables">Già Servite</button>
-        </div>
-        <div id="tableOrdersList"></div>
+    <section class="card" id="panel-ordini">
+      <h2 class="card-title">Comande — Tavolo / Asporto / Domicilio</h2>
+      <div class="tabs" style="margin-bottom:10px;">
+        <button type="button" class="tab-btn active" data-filter="Tutti">Tutti</button>
+        <button type="button" class="tab-btn" data-filter="Tavolo">Solo Tavolo</button>
+        <button type="button" class="tab-btn" data-filter="Asporto">Solo Asporto</button>
+        <button type="button" class="tab-btn" data-filter="Domicilio">Solo Domicilio</button>
       </div>
+      <div id="ordersList"></div>
     </section>
 
-    <!-- 2. ORDINAZIONI ASPORTO & DOMICILIO -->
-    <section class="view-panel" id="v-asporto">
-      <div class="panel-card">
-        <div class="panel-head">
-          <h2>Ordinazioni Asporto & Domicilio</h2>
-          <span class="order-time">Ordine cronologico di arrivo</span>
-        </div>
-        <div id="takeawayOrdersList"></div>
-      </div>
+    <section class="card" id="panel-richieste" style="display:none;">
+      <h2 class="card-title">Richieste al Tavolo (Cameriere / Aiuto) & Conti</h2>
+      <div id="requestsList"></div>
     </section>
 
-    <!-- 3. CONTI DA PAGARE -->
-    <section class="view-panel" id="v-conti">
-      <div class="panel-card">
-        <div class="panel-head">
-          <h2>Conti da Pagare & Pagati</h2>
-          <span class="order-time">Totale cumulativo per tavolo</span>
-        </div>
-
-        <div class="sub-grid">
-          <div class="sub-box">
-            <h3 class="sub-title">Conti Tavoli da Pagare</h3>
-            <div id="unpaidTableBillsList"></div>
-          </div>
-
-          <div class="sub-box">
-            <h3 class="sub-title">Conti Asporto / Domicilio da Pagare</h3>
-            <div id="unpaidTakeawayBillsList"></div>
-          </div>
-        </div>
-
-        <div class="sub-box" style="margin-top:14px;">
-          <h3 class="sub-title">Conti Pagati</h3>
-          <div id="paidBillsList"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. TAVOLI PRENOTATI -->
-    <section class="view-panel" id="v-prenotati">
-      <div class="panel-card">
-        <div class="panel-head">
-          <h2>Tavoli Prenotati</h2>
-          <span class="order-time">Conferma e gestione prenotazioni</span>
-        </div>
-        <div id="reservationsList"></div>
-      </div>
+    <section class="card" id="panel-prenotazioni" style="display:none;">
+      <h2 class="card-title">Prenotazioni Tavoli</h2>
+      <div id="reservationsList"></div>
     </section>
   </div>
 
   <script>
-    const SERVER_POLL_ENDPOINT = "";
-    const STORAGE_KEY = "lvb_cucina_state_v4";
+    const CHANNEL_NAME = "lvb_caserta_channel";
+    const CUCINA_STATE_KEY = "lvb_cucina_state_v4";
+    const liveChannel = ("BroadcastChannel" in window) ? new BroadcastChannel(CHANNEL_NAME) : null;
 
-    let tableFilter = "all";
-    const state = loadState();
+    let audioCtx = null;
+    let currentFilter = "Tutti";
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          return {
-            orders: Array.isArray(parsed.orders) ? parsed.orders : [],
-            billRequests: Array.isArray(parsed.billRequests) ? parsed.billRequests : [],
-            alerts: Array.isArray(parsed.alerts) ? parsed.alerts : [],
-            reservations: Array.isArray(parsed.reservations) ? parsed.reservations : []
-          };
-        }
-      } catch (_) {}
-      return {
-        orders: [],
-        billRequests: [],
-        alerts: [],
-        reservations: []
-      };
+        const raw = localStorage.getItem(CUCINA_STATE_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return {
+          orders: Array.isArray(parsed.orders) ? parsed.orders : [],
+          billRequests: Array.isArray(parsed.billRequests) ? parsed.billRequests : [],
+          alerts: Array.isArray(parsed.alerts) ? parsed.alerts : [],
+          reservations: Array.isArray(parsed.reservations) ? parsed.reservations : []
+        };
+      } catch (_) {
+        return { orders: [], billRequests: [], alerts: [], reservations: [] };
+      }
     }
+
+    let state = loadState();
 
     function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      try {
+        localStorage.setItem(CUCINA_STATE_KEY, JSON.stringify(state));
+      } catch (_) {}
       renderAll();
     }
 
-    function euro(n) {
-      return Number(n || 0).toFixed(2).replace(".", ",") + " €";
-    }
-
-    function formatTime(iso) {
-      if (!iso) return "";
-      const d = new Date(iso);
-      return d.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" });
-    }
-
-    function playDriinSound() {
+    function playDinDinDin() {
       try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        const now = ctx.currentTime;
-        [880, 1174.66].forEach((freq, i) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = "triangle";
-          osc.frequency.setValueAtTime(freq, now + i * 0.14);
-          gain.gain.setValueAtTime(0.001, now + i * 0.14);
-          gain.gain.exponentialRampToValueAtTime(0.22, now + i * 0.14 + 0.02);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.14 + 0.45);
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+
+        const notes = [880, 1046.5, 1318.5];
+        notes.forEach((freq, i) => {
+          const start = audioCtx.currentTime + i * 0.14;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(0.001, start);
+          gain.gain.exponentialRampToValueAtTime(0.28, start + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.24);
           osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now + i * 0.14);
-          osc.stop(now + i * 0.14 + 0.46);
+          gain.connect(audioCtx.destination);
+          osc.start(start);
+          osc.stop(start + 0.25);
         });
       } catch (_) {}
     }
 
-    function showLiveBanner(text) {
-      const el = document.getElementById("liveBanner");
-      el.textContent = text;
-      el.classList.add("show");
-      playDriinSound();
-      clearTimeout(window._lb);
-      window._lb = setTimeout(() => el.classList.remove("show"), 5000);
+    function modeBadgeClass(mode) {
+      if (mode === "Asporto") return "pill-asporto";
+      if (mode === "Domicilio") return "pill-domicilio";
+      return "pill-tavolo";
     }
 
-    function switchView(viewId) {
-      document.querySelectorAll(".m-tab").forEach(b => b.classList.toggle("active", b.dataset.view === viewId));
-      document.querySelectorAll(".view-panel").forEach(p => p.classList.toggle("active", p.id === viewId));
-    }
+    function renderOrders() {
+      const wrap = document.getElementById("ordersList");
+      const list = currentFilter === "Tutti"
+        ? state.orders
+        : state.orders.filter(o => o.mode === currentFilter);
 
-    document.querySelectorAll(".m-tab").forEach(btn => {
-      btn.addEventListener("click", () => switchView(btn.dataset.view));
-    });
-
-    document.getElementById("newOrdersFocusBtn").addEventListener("click", () => {
-      tableFilter = "unserved";
-      syncFilterButtons();
-      switchView("v-tavoli");
-      renderAll();
-    });
-
-    function syncFilterButtons() {
-      document.getElementById("filterAllTables").classList.toggle("active", tableFilter === "all");
-      document.getElementById("filterUnservedTables").classList.toggle("active", tableFilter === "unserved");
-      document.getElementById("filterServedTables").classList.toggle("active", tableFilter === "served");
-    }
-
-    document.getElementById("filterAllTables").addEventListener("click", () => {
-      tableFilter = "all";
-      syncFilterButtons();
-      renderAll();
-    });
-
-    document.getElementById("filterUnservedTables").addEventListener("click", () => {
-      tableFilter = "unserved";
-      syncFilterButtons();
-      renderAll();
-    });
-
-    document.getElementById("filterServedTables").addEventListener("click", () => {
-      tableFilter = "served";
-      syncFilterButtons();
-      renderAll();
-    });
-
-    function ingestIncomingEvent(data) {
-      if (!data || !data.tipo) return;
-      const id = `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
-
-      if (data.tipo === "ordine_tavolo" || data.tipo === "ordine_asporto" || data.tipo === "ordine_domicilio") {
-        state.orders.push({
-          id,
-          numeroCronologico: data.numeroCronologico || (state.orders.length + 1),
-          tipo: data.tipo,
-          tavolo: data.tavolo || "",
-          indirizzo: data.indirizzo || "",
-          tempistica: data.tempistica || "",
-          note: data.note || "",
-          piatti: Array.isArray(data.piatti) ? data.piatti : [],
-          totale: Number(data.totale || 0),
-          pagato: false,
-          servito: false,
-          stato: "Da servire",
-          richiestoConto: false,
-          timestamp: data.timestamp || new Date().toISOString()
-        });
-        saveState();
-        const label = data.tipo === "ordine_tavolo" ? data.tavolo : (data.tipo === "ordine_asporto" ? "Asporto" : "Domicilio");
-        showLiveBanner(`🔔 Driin! Nuova comanda #${data.numeroCronologico || ""} (${label}) — DA SERVIRE`);
-      } else if (data.tipo === "richiesta_conto") {
-        const hasOpenTableOrders = data.tavolo && state.orders.some(o => o.tipo === "ordine_tavolo" && !o.pagato && o.tavolo === data.tavolo);
-        if (hasOpenTableOrders) {
-          state.orders.forEach(o => {
-            if (o.tipo === "ordine_tavolo" && !o.pagato && o.tavolo === data.tavolo) {
-              o.richiestoConto = true;
-            }
-          });
-        } else {
-          state.billRequests.push({
-            id,
-            numeroCronologico: data.numeroCronologico || (state.billRequests.length + 1),
-            tipo: data.tavolo ? "tavolo" : "asporto",
-            tavolo: data.tavolo || "",
-            indirizzo: data.indirizzo || "",
-            note: data.note || "Richiesta conto dal cliente",
-            totale: Number(data.totale || 0),
-            pagato: false,
-            timestamp: data.timestamp || new Date().toISOString()
-          });
-        }
-        saveState();
-        showLiveBanner(`🔔 Driin! Richiesta conto per ${data.tavolo || "ordine"}`);
-      } else if (data.tipo === "chiamata_cameriere") {
-        state.alerts.push({
-          id,
-          numeroCronologico: data.numeroCronologico || (state.alerts.length + 1),
-          tavolo: data.tavolo || "",
-          motivo: data.motivo || "Assistenza",
-          nota: data.nota || "",
-          timestamp: data.timestamp || new Date().toISOString()
-        });
-        saveState();
-        showLiveBanner(`🔔 Driin! Chiamata dal ${data.tavolo}: ${data.motivo}`);
-      } else if (data.tipo === "prenotazione_tavolo") {
-        state.reservations.push({
-          id,
-          nome: data.nome || "Cliente",
-          data: data.data || "",
-          ora: data.ora || "",
-          persone: data.persone || "",
-          telefono: data.telefono || "",
-          tipoEsperienza: data.tipoEsperienza || "",
-          note: data.note || "",
-          tavolo: data.tavolo || "",
-          confermata: false,
-          timestamp: data.timestamp || new Date().toISOString()
-        });
-        saveState();
-        showLiveBanner(`🔔 Driin! Nuova prenotazione: ${data.nome} (${data.ora}, ${data.persone})`);
-      }
-    }
-
-    if ("BroadcastChannel" in window) {
-      const ch = new BroadcastChannel("lvb_caserta_channel");
-      ch.onmessage = e => ingestIncomingEvent(e.data);
-    }
-
-    window.toggleOrderServed = function(id, isServed) {
-      const ord = state.orders.find(o => o.id === id);
-      if (!ord) return;
-      ord.servito = Boolean(isServed);
-      if (!ord.pagato) {
-        ord.stato = ord.servito ? "Servito" : "Da servire";
-      }
-      saveState();
-    };
-
-    window.markOrderPaid = function(id) {
-      const ord = state.orders.find(o => o.id === id);
-      if (!ord) return;
-      ord.pagato = true;
-      ord.stato = "Pagato";
-      saveState();
-    };
-
-    window.markBillRequestPaid = function(id) {
-      const req = state.billRequests.find(b => b.id === id);
-      if (!req) return;
-      req.pagato = true;
-      saveState();
-    };
-
-    window.markTableBillPaid = function(tavolo) {
-      let changed = false;
-      state.orders.forEach(o => {
-        if (o.tipo === "ordine_tavolo" && !o.pagato && o.tavolo === tavolo) {
-          o.pagato = true;
-          o.stato = "Pagato";
-          changed = true;
-        }
-      });
-      state.billRequests.forEach(b => {
-        if (!b.pagato && b.tavolo === tavolo) {
-          b.pagato = true;
-          changed = true;
-        }
-      });
-      if (changed) saveState();
-    };
-
-    window.deleteOrder = function(id) {
-      state.orders = state.orders.filter(o => o.id !== id);
-      saveState();
-    };
-
-    window.deleteBillRequest = function(id) {
-      state.billRequests = state.billRequests.filter(b => b.id !== id);
-      saveState();
-    };
-
-    window.deletePaidTableGroup = function(tavolo) {
-      state.orders = state.orders.filter(o => !(o.tipo === "ordine_tavolo" && o.pagato && o.tavolo === tavolo));
-      state.billRequests = state.billRequests.filter(b => !(b.pagato && b.tavolo === tavolo));
-      saveState();
-    };
-
-    window.confirmReservation = function(id) {
-      const res = state.reservations.find(r => r.id === id);
-      if (!res) return;
-      res.confermata = true;
-      saveState();
-    };
-
-    window.deleteReservation = function(id) {
-      state.reservations = state.reservations.filter(r => r.id !== id);
-      saveState();
-    };
-
-    document.getElementById("testDriinBtn").addEventListener("click", () => {
-      showLiveBanner("🔔 Driin! Segnale acustico cassa attivo.");
-    });
-
-    document.getElementById("demoDataBtn").addEventListener("click", () => {
-      const base = state.orders.length;
-      ingestIncomingEvent({
-        tipo: "ordine_tavolo",
-        numeroCronologico: base + 1,
-        tavolo: "Tavolo 13",
-        tempistica: "Tutto insieme",
-        note: "1° ordine del tavolo",
-        piatti: [{ qty: 1, name: "Margherita", price: 5.0 }, { qty: 1, name: "Acqua Naturale", price: 2.0 }],
-        totale: 7.0,
-        timestamp: new Date().toISOString()
-      });
-      ingestIncomingEvent({
-        tipo: "ordine_tavolo",
-        numeroCronologico: base + 2,
-        tavolo: "Tavolo 13",
-        tempistica: "Appena pronta",
-        note: "2° ordine aggiunto dopo",
-        piatti: [{ qty: 1, name: "Diavola", price: 6.5 }],
-        totale: 6.5,
-        timestamp: new Date().toISOString()
-      });
-      ingestIncomingEvent({
-        tipo: "ordine_asporto",
-        numeroCronologico: base + 3,
-        tempistica: "Ritiro 21:00",
-        note: "Ben cotta",
-        piatti: [{ qty: 2, name: "Marinara", price: 4.5 }],
-        totale: 9.0,
-        timestamp: new Date().toISOString()
-      });
-      ingestIncomingEvent({
-        tipo: "prenotazione_tavolo",
-        nome: "Marco Esposito",
-        data: "10/12/2026",
-        ora: "20:30",
-        persone: "4 persone",
-        telefono: "3339876543",
-        tipoEsperienza: "Tavolo in Pizzeria",
-        note: "Seggiolone bimbo",
-        timestamp: new Date().toISOString()
-      });
-    });
-
-    document.getElementById("resetAllBtn").addEventListener("click", () => {
-      if (!confirm("Vuoi svuotare tutti gli ordini, i conti e i tavoli prenotati della giornata?")) return;
-      state.orders = [];
-      state.billRequests = [];
-      state.alerts = [];
-      state.reservations = [];
-      saveState();
-    });
-
-    function mergeItems(ordersList) {
-      const map = {};
-      ordersList.forEach(o => {
-        (o.piatti || []).forEach(p => {
-          const key = `${p.name}__${p.price}`;
-          if (!map[key]) map[key] = { name: p.name, price: Number(p.price || 0), qty: 0 };
-          map[key].qty += Number(p.qty || 1);
-        });
-      });
-      return Object.values(map);
-    }
-
-    function renderAll() {
-      const sortedOrders = [...state.orders].sort((a, b) => a.numeroCronologico - b.numeroCronologico);
-      const tableOrders = sortedOrders.filter(o => o.tipo === "ordine_tavolo");
-      const takeawayOrders = sortedOrders.filter(o => o.tipo === "ordine_asporto" || o.tipo === "ordine_domicilio");
-
-      const unservedTableCount = tableOrders.filter(o => !o.servito && !o.pagato).length;
-      const unservedTakeawayCount = takeawayOrders.filter(o => !o.servito && !o.pagato).length;
-      const totalUnserved = unservedTableCount + unservedTakeawayCount;
-
-      document.getElementById("topUnservedCount").textContent = totalUnserved;
-      document.getElementById("tableUnservedSummary").textContent =
-        `${unservedTableCount} ancora da servire su ${tableOrders.length} comande`;
-
-      const unpaidTableOrders = tableOrders.filter(o => !o.pagato);
-      const unpaidTableBillReqs = state.billRequests.filter(b => !b.pagato && b.tipo === "tavolo");
-      const tableGroupsMap = {};
-
-      unpaidTableOrders.forEach(o => {
-        const key = o.tavolo || "Tavolo non indicato";
-        if (!tableGroupsMap[key]) {
-          tableGroupsMap[key] = { tavolo: key, orders: [], totale: 0, richiestoConto: false };
-        }
-        tableGroupsMap[key].orders.push(o);
-        tableGroupsMap[key].totale += Number(o.totale || 0);
-        if (o.richiestoConto) tableGroupsMap[key].richiestoConto = true;
-      });
-
-      unpaidTableBillReqs.forEach(b => {
-        const key = b.tavolo || "Tavolo non indicato";
-        if (!tableGroupsMap[key]) {
-          tableGroupsMap[key] = { tavolo: key, orders: [], totale: 0, richiestoConto: true };
-        }
-        tableGroupsMap[key].totale += Number(b.totale || 0);
-        tableGroupsMap[key].richiestoConto = true;
-      });
-
-      const tableBills = Object.values(tableGroupsMap);
-
-      const unpaidTakeawayOrders = takeawayOrders.filter(o => !o.pagato);
-      const unpaidTakeawayBillReqs = state.billRequests.filter(b => !b.pagato && b.tipo !== "tavolo");
-
-      const paidTableOrders = tableOrders.filter(o => o.pagato);
-      const paidTableBillReqs = state.billRequests.filter(b => b.pagato && b.tipo === "tavolo");
-      const paidTableGroupsMap = {};
-
-      paidTableOrders.forEach(o => {
-        const key = o.tavolo || "Tavolo non indicato";
-        if (!paidTableGroupsMap[key]) {
-          paidTableGroupsMap[key] = { tavolo: key, orders: [], totale: 0 };
-        }
-        paidTableGroupsMap[key].orders.push(o);
-        paidTableGroupsMap[key].totale += Number(o.totale || 0);
-      });
-
-      paidTableBillReqs.forEach(b => {
-        const key = b.tavolo || "Tavolo non indicato";
-        if (!paidTableGroupsMap[key]) {
-          paidTableGroupsMap[key] = { tavolo: key, orders: [], totale: 0 };
-        }
-        paidTableGroupsMap[key].totale += Number(b.totale || 0);
-      });
-
-      const paidTakeawayOrders = takeawayOrders.filter(o => o.pagato);
-      const paidTakeawayBillReqs = state.billRequests.filter(b => b.pagato && b.tipo !== "tavolo");
-
-      document.getElementById("badgeTavoli").textContent = tableOrders.length;
-      document.getElementById("badgeAsporto").textContent = takeawayOrders.length;
-      document.getElementById("badgeConti").textContent =
-        tableBills.length + unpaidTakeawayOrders.length + unpaidTakeawayBillReqs.length;
-      document.getElementById("badgePrenotati").textContent = state.reservations.length;
-
-      // 1. Ordinazioni Tavolo
-      const filteredTableOrders = tableOrders.filter(o => {
-        if (tableFilter === "unserved") return !o.servito;
-        if (tableFilter === "served") return Boolean(o.servito);
-        return true;
-      });
-
-      const tWrap = document.getElementById("tableOrdersList");
-      if (!filteredTableOrders.length) {
-        tWrap.innerHTML = `<p class="empty-msg">Nessuna comanda in questa vista.</p>`;
-      } else {
-        tWrap.innerHTML = filteredTableOrders.map(o => {
-          const isServed = Boolean(o.servito);
-          const statusLabel = o.pagato ? "Pagato" : (isServed ? "Servito" : "Da servire");
-          const items = (o.piatti || []).map(p => `${p.qty}x ${p.name}`).join(" • ") || "—";
-          return `
-            <div class="order-card ${!isServed && !o.pagato ? "unserved" : ""}">
-              <div class="order-top">
-                <span class="order-code">Comanda #${o.numeroCronologico} — ${o.tavolo}</span>
-                <span class="order-time">Ore ${formatTime(o.timestamp)}</span>
-                <span class="pill ${isServed || o.pagato ? "pill-paid" : "pill-pending"}">${statusLabel}</span>
-              </div>
-              <div class="order-items">${items}</div>
-              <div class="order-meta">
-                ${o.tempistica ? `Tempistica: <strong>${o.tempistica}</strong>` : ""}
-                ${o.note ? ` • Note: <strong>${o.note}</strong>` : ""}
-              </div>
-              <div class="order-foot">
-                <span class="order-total">${euro(o.totale)}</span>
-                <div class="btn-row">
-                  ${!isServed
-                    ? `<button type="button" class="act-btn act-prep" onclick="toggleOrderServed('${o.id}', true)">Segna Servito</button>`
-                    : `<button type="button" class="act-btn act-undo" onclick="toggleOrderServed('${o.id}', false)">Segna Da Servire</button>`}
-                  ${o.pagato
-                    ? `<button type="button" class="act-btn act-del" onclick="deleteOrder('${o.id}')">Cancella</button>`
-                    : ""}
-                </div>
-              </div>
-            </div>
-          `;
-        }).join("");
+      if (!list.length) {
+        wrap.innerHTML = `<p style="color:var(--muto);font-size:13px;">Nessuna comanda presente.</p>`;
+        return;
       }
 
-      // 2. Ordinazioni Asporto & Domicilio
-      const aWrap = document.getElementById("takeawayOrdersList");
-      if (!takeawayOrders.length) {
-        aWrap.innerHTML = `<p class="empty-msg">Nessuna ordinazione da asporto o domicilio al momento.</p>`;
-      } else {
-        aWrap.innerHTML = takeawayOrders.map(o => {
-          const isDel = o.tipo === "ordine_domicilio";
-          const isReady = Boolean(o.servito);
-          const statusLabel = o.pagato ? "Pagato" : (isReady ? "Pronto" : "Da preparare");
-          const items = (o.piatti || []).map(p => `${p.qty}x ${p.name}`).join(" • ") || "—";
-          return `
-            <div class="order-card ${!isReady && !o.pagato ? "unserved" : ""}">
-              <div class="order-top">
-                <span class="order-code">Comanda #${o.numeroCronologico} — ${isDel ? "Domicilio" : "Asporto"}</span>
-                <span class="order-time">Ore ${formatTime(o.timestamp)}</span>
-                <span class="pill ${isReady || o.pagato ? "pill-paid" : "pill-pending"}">${statusLabel}</span>
-              </div>
-              <div class="order-items">${items}</div>
-              <div class="order-meta">
-                ${isDel ? `Indirizzo: <strong>${o.indirizzo}</strong>` : "Ritiro in cassa"}
-                ${o.note ? ` • Note: <strong>${o.note}</strong>` : ""}
-              </div>
-              <div class="order-foot">
-                <span class="order-total">${euro(o.totale)}</span>
-                <div class="btn-row">
-                  ${!isReady
-                    ? `<button type="button" class="act-btn act-prep" onclick="toggleOrderServed('${o.id}', true)">Segna Pronto</button>`
-                    : `<button type="button" class="act-btn act-undo" onclick="toggleOrderServed('${o.id}', false)">Segna Da Preparare</button>`}
-                  ${o.pagato
-                    ? `<button type="button" class="act-btn act-del" onclick="deleteOrder('${o.id}')">Cancella</button>`
-                    : ""}
-                </div>
-              </div>
+      wrap.innerHTML = list.map(o => `
+        <div class="entry-card">
+          <div class="entry-head">
+            <div>
+              <span class="pill ${modeBadgeClass(o.mode)}">${o.mode || "Tavolo"}</span>
+              <strong style="margin-left:6px;">${o.customerLabel || o.tavolo || "Ordine"}</strong>
             </div>
-          `;
-        }).join("");
-      }
-
-      // 3A. Conti Tavoli da Pagare
-      const utWrap = document.getElementById("unpaidTableBillsList");
-      if (!tableBills.length) {
-        utWrap.innerHTML = `<p class="empty-msg">Nessun conto tavolo da pagare.</p>`;
-      } else {
-        utWrap.innerHTML = tableBills.map(tb => {
-          const merged = mergeItems(tb.orders);
-          const itemsTxt = merged.map(m => `${m.qty}x ${m.name}`).join(" • ") || "Richiesta conto";
-          const codesTxt = tb.orders.map(o => `#${o.numeroCronologico}`).join(", ");
-          return `
-            <div class="order-card">
-              <div class="order-top">
-                <span class="order-code">${tb.tavolo}${codesTxt ? ` (${tb.orders.length === 1 ? "1 comanda" : tb.orders.length + " comande"}: ${codesTxt})` : ""}</span>
-                ${tb.richiestoConto ? `<span class="pill pill-alert">Richiesto Conto</span>` : `<span class="pill pill-pending">Aperto</span>`}
-              </div>
-              <div class="order-items">${itemsTxt}</div>
-              <div class="order-foot">
-                <span class="order-total">Totale: ${euro(tb.totale)}</span>
-                <button type="button" class="act-btn act-pay" onclick="markTableBillPaid('${tb.tavolo.replace(/'/g, "\\'")}')">Segna Pagato</button>
-              </div>
-            </div>
-          `;
-        }).join("");
-      }
-
-      // 3B. Conti Asporto / Domicilio da Pagare
-      const uaWrap = document.getElementById("unpaidTakeawayBillsList");
-      const allUnpaidTakeawayHtml = [
-        ...unpaidTakeawayOrders.map(o => `
-          <div class="order-card">
-            <div class="order-top">
-              <span class="order-code">Comanda #${o.numeroCronologico}</span>
-              <span class="pill pill-pending">${o.tipo === "ordine_domicilio" ? "Domicilio" : "Asporto"}</span>
-            </div>
-            <div class="order-items">${(o.piatti || []).map(p => `${p.qty}x ${p.name}`).join(", ") || "—"}</div>
-            <div class="order-foot">
-              <span class="order-total">Totale: ${euro(o.totale)}</span>
-              <button type="button" class="act-btn act-pay" onclick="markOrderPaid('${o.id}')">Segna Pagato</button>
-            </div>
+            <span class="pill ${o.paid ? "pill-paid" : "pill-pending"}">${o.paid ? "Pagato / Chiuso" : "Da gestire"}</span>
           </div>
-        `),
-        ...unpaidTakeawayBillReqs.map(b => `
-          <div class="order-card">
-            <div class="order-top">
-              <span class="order-code">Richiesta #${b.numeroCronologico}</span>
-              <span class="pill pill-alert">Richiesto Conto</span>
-            </div>
-            <div class="order-items">${b.note || "Richiesta conto dal cliente"}</div>
-            <div class="order-foot">
-              <span class="order-total">Totale: ${euro(b.totale)}</span>
-              <button type="button" class="act-btn act-pay" onclick="markBillRequestPaid('${b.id}')">Segna Pagato</button>
-            </div>
+          <div style="font-size:13px;margin-bottom:4px;">
+            ${(o.items || []).map(it => `${it.qty}x ${it.name} (€ ${(it.price * it.qty).toFixed(2).replace(".", ",")})`).join(" • ")}
+            ${o.coversCost ? ` • Coperto: € ${Number(o.coversCost).toFixed(2).replace(".", ",")}` : ""}
           </div>
-        `)
-      ];
+          <div style="font-size:13px;font-weight:800;color:var(--blu-scuro);">
+            Totale: € ${Number(o.total || 0).toFixed(2).replace(".", ",")}
+            ${o.notes ? ` • Note: ${o.notes}` : ""}
+          </div>
+          <div class="act-row">
+            <button type="button" class="act-btn act-pay" onclick="toggleOrderPaid('${o.id}')">${o.paid ? "Riapri" : "Segna Pagato"}</button>
+            <button type="button" class="act-btn act-del" onclick="deleteOrder('${o.id}')">Elimina</button>
+          </div>
+        </div>
+      `).join("");
+    }
 
-      uaWrap.innerHTML = !allUnpaidTakeawayHtml.length
-        ? `<p class="empty-msg">Nessun conto asporto/domicilio in attesa di pagamento.</p>`
-        : allUnpaidTakeawayHtml.join("");
+    function renderRequests() {
+      const wrap = document.getElementById("requestsList");
+      const combined = [
+        ...state.alerts.map(a => ({ ...a, kind: "cameriere" })),
+        ...state.billRequests.map(b => ({ ...b, kind: "conto" }))
+      ].sort((a, b) => (b.timestamp || "").localeCompare(a.timestamp || ""));
 
-      // 3C. Conti Pagati
-      const pWrap = document.getElementById("paidBillsList");
-      const paidTableCards = Object.values(paidTableGroupsMap).map(pt => {
-        const merged = mergeItems(pt.orders);
-        const itemsTxt = merged.map(m => `${m.qty}x ${m.name}`).join(" • ") || "Conto saldato";
+      if (!combined.length) {
+        wrap.innerHTML = `<p style="color:var(--muto);font-size:13px;">Nessuna richiesta al tavolo o conto.</p>`;
+        return;
+      }
+
+      wrap.innerHTML = combined.map(item => {
+        if (item.kind === "cameriere") {
+          return `
+            <div class="entry-card">
+              <div class="entry-head">
+                <span class="pill pill-alert">🔔 Chiamata Cameriere</span>
+                <strong>${item.tavolo || "Tavolo"}</strong>
+              </div>
+              <div style="font-size:13px;">${item.messaggio || "Richiesta assistenza al tavolo"}</div>
+              <div class="act-row">
+                <button type="button" class="act-btn act-pay" onclick="dismissAlert('${item.id}')">Presa in Carico / Risolta</button>
+              </div>
+            </div>
+          `;
+        }
         return `
-          <div class="order-card">
-            <div class="order-top">
-              <span class="order-code">${pt.tavolo} — Conto Unificato Pagato</span>
-              <span class="pill pill-paid">Pagato</span>
+          <div class="entry-card">
+            <div class="entry-head">
+              <span class="pill pill-pending">🧾 Richiesta Conto</span>
+              <strong>${item.tavolo || "Tavolo"}</strong>
             </div>
-            <div class="order-items">${itemsTxt}</div>
-            <div class="order-foot">
-              <span class="order-total">Totale: ${euro(pt.totale)}</span>
-              <button type="button" class="act-btn act-del" onclick="deletePaidTableGroup('${pt.tavolo.replace(/'/g, "\\'")}')">Cancella</button>
+            <div class="act-row">
+              <button type="button" class="act-btn act-pay" onclick="dismissBill('${item.id}')">Conto Consegnato</button>
             </div>
           </div>
         `;
-      });
-
-      const paidTakeawayCards = [
-        ...paidTakeawayOrders.map(o => `
-          <div class="order-card">
-            <div class="order-top">
-              <span class="order-code">Comanda #${o.numeroCronologico} — ${o.tipo === "ordine_domicilio" ? "Domicilio" : "Asporto"}</span>
-              <span class="pill pill-paid">Pagato</span>
-            </div>
-            <div class="order-items">${(o.piatti || []).map(p => `${p.qty}x ${p.name}`).join(", ") || "—"}</div>
-            <div class="order-foot">
-              <span class="order-total">Totale: ${euro(o.totale)}</span>
-              <button type="button" class="act-btn act-del" onclick="deleteOrder('${o.id}')">Cancella</button>
-            </div>
-          </div>
-        `),
-        ...paidTakeawayBillReqs.map(b => `
-          <div class="order-card">
-            <div class="order-top">
-              <span class="order-code">Richiesta #${b.numeroCronologico}</span>
-              <span class="pill pill-paid">Pagato</span>
-            </div>
-            <div class="order-items">${b.note || "Conto saldato"}</div>
-            <div class="order-foot">
-              <span class="order-total">Totale: ${euro(b.totale)}</span>
-              <button type="button" class="act-btn act-del" onclick="deleteBillRequest('${b.id}')">Cancella</button>
-            </div>
-          </div>
-        `)
-      ];
-
-      const allPaidCards = [...paidTableCards, ...paidTakeawayCards];
-      pWrap.innerHTML = !allPaidCards.length
-        ? `<p class="empty-msg">Nessun conto pagato.</p>`
-        : allPaidCards.join("");
-
-      // 4. Tavoli Prenotati
-      const rWrap = document.getElementById("reservationsList");
-      if (!state.reservations.length) {
-        rWrap.innerHTML = `<p class="empty-msg">Nessun tavolo prenotato al momento.</p>`;
-      } else {
-        rWrap.innerHTML = state.reservations.map(r => {
-          const isConfirmed = Boolean(r.confermata);
-          return `
-            <div class="order-card">
-              <div class="order-top">
-                <span class="order-code">${r.ora ? r.ora + " — " : ""}${r.nome}</span>
-                <span class="pill ${isConfirmed ? "pill-paid" : "pill-pending"}">${isConfirmed ? "Confermata" : "Da confermare"}</span>
-              </div>
-              <div class="order-meta">
-                <strong>${r.persone}</strong>
-                ${r.data ? ` • Data: <strong>${r.data}</strong>` : ""}
-                ${r.tipoEsperienza ? ` • ${r.tipoEsperienza}` : ""}
-                ${r.telefono ? ` • Tel: <strong>${r.telefono}</strong>` : ""}
-                ${r.tavolo ? ` • Tavolo: <strong>${r.tavolo}</strong>` : ""}
-                ${r.note ? `<br>Note: <strong>${r.note}</strong>` : ""}
-              </div>
-              <div class="order-foot">
-                <span class="order-time">Ricevuta alle: ${formatTime(r.timestamp)}</span>
-                <div class="btn-row">
-                  ${!isConfirmed
-                    ? `<button type="button" class="act-btn act-pay" onclick="confirmReservation('${r.id}')">Conferma Prenotazione</button>`
-                    : ""}
-                  <button type="button" class="act-btn act-del" onclick="deleteReservation('${r.id}')">Cancella</button>
-                </div>
-              </div>
-            </div>
-          `;
-        }).join("");
-      }
+      }).join("");
     }
+
+    function renderReservations() {
+      const wrap = document.getElementById("reservationsList");
+      if (!state.reservations.length) {
+        wrap.innerHTML = `<p style="color:var(--muto);font-size:13px;">Nessuna prenotazione ricevuta.</p>`;
+        return;
+      }
+
+      wrap.innerHTML = state.reservations.map(r => {
+        const statusText = r.stato === "rifiutata" ? "Rifiutata" : (r.confermata ? "Accettata" : "In attesa");
+        const pillClass = r.stato === "rifiutata" ? "pill-alert" : (r.confermata ? "pill-paid" : "pill-pending");
+        return `
+          <div class="entry-card">
+            <div class="entry-head">
+              <strong>${r.nome} — ${r.persone}</strong>
+              <span class="pill ${pillClass}">${statusText}</span>
+            </div>
+            <div style="font-size:13px;">
+              Data: <strong>${r.data}</strong> alle <strong>${r.ora}</strong> • Tel: <strong>${r.telefono}</strong>
+              ${r.note ? `<br>Note: ${r.note}` : ""}
+            </div>
+            <div class="act-row">
+              <button type="button" class="act-btn act-pay" onclick="confirmReservation('${r.id}')">Accetta</button>
+              <button type="button" class="act-btn act-del" onclick="rejectReservation('${r.id}')">Rifiuta</button>
+              <button type="button" class="act-btn act-undo" onclick="deleteReservation('${r.id}')">Elimina</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderAll() {
+      renderOrders();
+      renderRequests();
+      renderReservations();
+    }
+
+    window.toggleOrderPaid = function(id) {
+      const o = state.orders.find(x => x.id === id);
+      if (o) { o.paid = !o.paid; saveState(); }
+    };
+    window.deleteOrder = function(id) {
+      state.orders = state.orders.filter(x => x.id !== id);
+      saveState();
+    };
+    window.dismissAlert = function(id) {
+      state.alerts = state.alerts.filter(x => x.id !== id);
+      saveState();
+    };
+    window.dismissBill = function(id) {
+      state.billRequests = state.billRequests.filter(x => x.id !== id);
+      saveState();
+    };
+    window.confirmReservation = function(id) {
+      const r = state.reservations.find(x => x.id === id);
+      if (r) { r.confermata = true; r.stato = "accettata"; saveState(); }
+    };
+    window.rejectReservation = function(id) {
+      const r = state.reservations.find(x => x.id === id);
+      if (r) { r.confermata = false; r.stato = "rifiutata"; saveState(); }
+    };
+    window.deleteReservation = function(id) {
+      state.reservations = state.reservations.filter(x => x.id !== id);
+      saveState();
+    };
+
+    document.querySelectorAll(".tabs .tab-btn[data-tab]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const tab = btn.dataset.tab;
+        document.querySelectorAll(".tabs .tab-btn[data-tab]").forEach(b => b.classList.toggle("active", b === btn));
+        document.getElementById("panel-ordini").style.display = tab === "ordini" ? "block" : "none";
+        document.getElementById("panel-richieste").style.display = tab === "richieste" ? "block" : "none";
+        document.getElementById("panel-prenotazioni").style.display = tab === "prenotazioni" ? "block" : "none";
+      });
+    });
+
+    document.querySelectorAll(".tab-btn[data-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentFilter = btn.dataset.filter;
+        document.querySelectorAll(".tab-btn[data-filter]").forEach(b => b.classList.toggle("active", b === btn));
+        renderOrders();
+      });
+    });
+
+    document.getElementById("testBellBtn").addEventListener("click", playDinDinDin);
+
+    if (liveChannel) {
+      liveChannel.onmessage = (ev) => {
+        const data = ev.data;
+        if (!data || !data.tipo) return;
+        state = loadState();
+        if (data.tipo === "nuovo_ordine" && !state.orders.some(x => x.id === data.id)) {
+          state.orders.unshift({ ...data, status: "in_attesa", paid: false });
+        } else if (data.tipo === "richiesta_conto" && !state.billRequests.some(x => x.id === data.id)) {
+          state.billRequests.unshift(data);
+        } else if (data.tipo === "chiamata_cameriere" && !state.alerts.some(x => x.id === data.id)) {
+          state.alerts.unshift(data);
+        } else if (data.tipo === "prenotazione_tavolo" && !state.reservations.some(x => x.id === data.id)) {
+          state.reservations.push({ ...data, stato: "in_attesa", confermata: false });
+        }
+        saveState();
+        playDinDinDin();
+      };
+    }
+
+    window.addEventListener("storage", (e) => {
+      if (e.key === CUCINA_STATE_KEY) {
+        state = loadState();
+        renderAll();
+        playDinDinDin();
+      }
+    });
 
     renderAll();
-
-    if (SERVER_POLL_ENDPOINT) {
-      let lastSeenId = "";
-      setInterval(async () => {
-        try {
-          const res = await fetch(SERVER_POLL_ENDPOINT, { cache: "no-store" });
-          if (!res.ok) return;
-          const items = await res.json();
-          if (Array.isArray(items)) {
-            items.forEach(ev => {
-              const evKey = ev.id || `${ev.tipo}_${ev.numeroCronologico}_${ev.timestamp}`;
-              if (evKey && evKey !== lastSeenId && !state.orders.some(o => o.id === evKey)) {
-                ingestIncomingEvent({ ...ev, id: evKey });
-                lastSeenId = evKey;
-              }
-            });
-          }
-        } catch (_) {}
-      }, 3000);
-    }
   </script>
 </body>
 </html>
