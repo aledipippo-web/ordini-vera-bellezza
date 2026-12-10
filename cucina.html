@@ -45,7 +45,7 @@
     }
 
     .container {
-      max-width: 980px;
+      max-width: 1020px;
       margin: 0 auto;
       padding: 16px 14px 32px;
     }
@@ -58,6 +58,20 @@
       flex-wrap: wrap;
       color: var(--bianco);
       margin-bottom: 14px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      height: 44px;
+      width: auto;
+      display: block;
+      filter: brightness(0) invert(1);
+      opacity: 0.92;
     }
 
     .brand-block h1 {
@@ -195,6 +209,31 @@
       color: var(--blu-notte);
     }
 
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      border: 1.5px solid var(--bordo);
+      background: var(--ghiaccio);
+      color: var(--blu-notte);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--blu-notte);
+      color: var(--bianco);
+      border-color: var(--blu-notte);
+    }
+
     .sub-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -225,8 +264,13 @@
       background: var(--bianco);
       border: 1.5px solid var(--bordo);
       border-radius: 14px;
-      padding: 11px 12px;
+      padding: 12px;
       margin-bottom: 10px;
+    }
+
+    .order-card.unserved {
+      border-left: 5px solid #e08e00;
+      background: #fffdf7;
     }
 
     .order-card:last-child { margin-bottom: 0; }
@@ -266,10 +310,11 @@
     .pill-alert { background: #ffe3e3; color: var(--rosso); }
 
     .order-items {
-      font-size: 13px;
+      font-size: 13.5px;
       color: var(--testo);
       margin: 6px 0;
       line-height: 1.45;
+      font-weight: 600;
     }
 
     .order-meta {
@@ -331,12 +376,21 @@
 
   <div class="container">
     <header class="top-bar">
-      <div class="brand-block">
-        <span class="badge-cassa">Cucina & Cassa • La Vera Bellezza</span>
-        <h1>Pannello Gestione</h1>
+      <div class="brand-left">
+        <img
+          src="logo-vera-bellezza.jpg"
+          alt="La Vera Bellezza"
+          class="brand-logo"
+          onerror="this.style.display='none'"
+        />
+        <div class="brand-block">
+          <span class="badge-cassa">Cucina & Cassa • La Vera Bellezza</span>
+          <h1>Pannello Gestione</h1>
+        </div>
       </div>
       <div class="top-controls">
-        <button type="button" class="ctrl-btn giallo" id="testDriinBtn">🔔 Test "Driin"</button>
+        <button type="button" class="ctrl-btn giallo" id="newOrdersFocusBtn">📋 Da Servire (<span id="topUnservedCount">0</span>)</button>
+        <button type="button" class="ctrl-btn" id="testDriinBtn">🔔 Test "Driin"</button>
         <button type="button" class="ctrl-btn" id="demoDataBtn">+ Esempio Ordini</button>
         <button type="button" class="ctrl-btn rosso" id="resetAllBtn">Svuota Giornata</button>
       </div>
@@ -350,7 +404,7 @@
         <span class="tab-badge" id="badgeTavoli">0</span>
       </button>
       <button type="button" class="m-tab" data-view="v-asporto">
-        <span>Ordinazioni Asporto</span>
+        <span>Asporto & Domicilio</span>
         <span class="tab-badge" id="badgeAsporto">0</span>
       </button>
       <button type="button" class="m-tab" data-view="v-conti">
@@ -367,14 +421,19 @@
     <section class="view-panel active" id="v-tavoli">
       <div class="panel-card">
         <div class="panel-head">
-          <h2>Ordinazioni Tavolo (Ordine Cronologico)</h2>
-          <span class="order-time">Partono sempre "Da servire"</span>
+          <h2>Comande Tavoli (Ordine Cronologico)</h2>
+          <span class="order-time" id="tableUnservedSummary">0 ancora da servire</span>
+        </div>
+        <div class="filter-bar">
+          <button type="button" class="filter-btn active" data-filter="all" id="filterAllTables">Tutte</button>
+          <button type="button" class="filter-btn" data-filter="unserved" id="filterUnservedTables">Solo Da Servire</button>
+          <button type="button" class="filter-btn" data-filter="served" id="filterServedTables">Già Servite</button>
         </div>
         <div id="tableOrdersList"></div>
       </div>
     </section>
 
-    <!-- 2. ORDINAZIONI ASPORTO -->
+    <!-- 2. ORDINAZIONI ASPORTO & DOMICILIO -->
     <section class="view-panel" id="v-asporto">
       <div class="panel-card">
         <div class="panel-head">
@@ -390,7 +449,7 @@
       <div class="panel-card">
         <div class="panel-head">
           <h2>Conti da Pagare & Pagati</h2>
-          <span class="order-time">Totale automatico per tavolo</span>
+          <span class="order-time">Totale cumulativo per tavolo</span>
         </div>
 
         <div class="sub-grid">
@@ -426,8 +485,9 @@
 
   <script>
     const SERVER_POLL_ENDPOINT = "";
-    const STORAGE_KEY = "lvb_cucina_state_v3";
+    const STORAGE_KEY = "lvb_cucina_state_v4";
 
+    let tableFilter = "all";
     const state = loadState();
 
     function loadState() {
@@ -497,13 +557,44 @@
       window._lb = setTimeout(() => el.classList.remove("show"), 5000);
     }
 
+    function switchView(viewId) {
+      document.querySelectorAll(".m-tab").forEach(b => b.classList.toggle("active", b.dataset.view === viewId));
+      document.querySelectorAll(".view-panel").forEach(p => p.classList.toggle("active", p.id === viewId));
+    }
+
     document.querySelectorAll(".m-tab").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".m-tab").forEach(b => b.classList.remove("active"));
-        document.querySelectorAll(".view-panel").forEach(p => p.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById(btn.dataset.view).classList.add("active");
-      });
+      btn.addEventListener("click", () => switchView(btn.dataset.view));
+    });
+
+    document.getElementById("newOrdersFocusBtn").addEventListener("click", () => {
+      tableFilter = "unserved";
+      syncFilterButtons();
+      switchView("v-tavoli");
+      renderAll();
+    });
+
+    function syncFilterButtons() {
+      document.getElementById("filterAllTables").classList.toggle("active", tableFilter === "all");
+      document.getElementById("filterUnservedTables").classList.toggle("active", tableFilter === "unserved");
+      document.getElementById("filterServedTables").classList.toggle("active", tableFilter === "served");
+    }
+
+    document.getElementById("filterAllTables").addEventListener("click", () => {
+      tableFilter = "all";
+      syncFilterButtons();
+      renderAll();
+    });
+
+    document.getElementById("filterUnservedTables").addEventListener("click", () => {
+      tableFilter = "unserved";
+      syncFilterButtons();
+      renderAll();
+    });
+
+    document.getElementById("filterServedTables").addEventListener("click", () => {
+      tableFilter = "served";
+      syncFilterButtons();
+      renderAll();
     });
 
     function ingestIncomingEvent(data) {
@@ -511,7 +602,7 @@
       const id = `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
 
       if (data.tipo === "ordine_tavolo" || data.tipo === "ordine_asporto" || data.tipo === "ordine_domicilio") {
-        // Parte SEMPRE come "Da servire" (mai "Servito" in automatico)
+        // Parte SEMPRE come "Da servire" (servito: false), mai già servito
         state.orders.push({
           id,
           numeroCronologico: data.numeroCronologico || (state.orders.length + 1),
@@ -530,7 +621,7 @@
         });
         saveState();
         const label = data.tipo === "ordine_tavolo" ? data.tavolo : (data.tipo === "ordine_asporto" ? "Asporto" : "Domicilio");
-        showLiveBanner(`🔔 Driin! Nuovo Ordine #${data.numeroCronologico || ""} (${label})`);
+        showLiveBanner(`🔔 Driin! Nuova comanda #${data.numeroCronologico || ""} (${label}) — DA SERVIRE`);
       } else if (data.tipo === "richiesta_conto") {
         // Va ESCLUSIVAMENTE nei Conti da Pagare e NON viene aggiunto tra gli ordini normali
         const hasOpenTableOrders = data.tavolo && state.orders.some(o => o.tipo === "ordine_tavolo" && !o.pagato && o.tavolo === data.tavolo);
@@ -565,7 +656,7 @@
           timestamp: data.timestamp || new Date().toISOString()
         });
         saveState();
-        showLiveBanner(`🔔 Driin! Cameriere chiamato al ${data.tavolo}: ${data.motivo}`);
+        showLiveBanner(`🔔 Driin! Chiamata dal ${data.tavolo}: ${data.motivo}`);
       } else if (data.tipo === "prenotazione_tavolo") {
         state.reservations.push({
           id,
@@ -672,9 +763,9 @@
         numeroCronologico: base + 1,
         tavolo: "Tavolo 13",
         tempistica: "Tutto insieme",
-        note: "1° ordine",
-        piatti: [{ qty: 1, name: "Margherita", price: 5.0 }],
-        totale: 5.0,
+        note: "1° ordine del tavolo",
+        piatti: [{ qty: 1, name: "Margherita", price: 5.0 }, { qty: 1, name: "Acqua Naturale", price: 2.0 }],
+        totale: 7.0,
         timestamp: new Date().toISOString()
       });
       ingestIncomingEvent({
@@ -682,20 +773,29 @@
         numeroCronologico: base + 2,
         tavolo: "Tavolo 13",
         tempistica: "Appena pronta",
-        note: "2° ordine dopo un'ora",
+        note: "2° ordine aggiunto dopo",
         piatti: [{ qty: 1, name: "Diavola", price: 6.5 }],
         totale: 6.5,
         timestamp: new Date().toISOString()
       });
       ingestIncomingEvent({
+        tipo: "ordine_asporto",
+        numeroCronologico: base + 3,
+        tempistica: "Ritiro 21:00",
+        note: "Ben cotta",
+        piatti: [{ qty: 2, name: "Marinara", price: 4.5 }],
+        totale: 9.0,
+        timestamp: new Date().toISOString()
+      });
+      ingestIncomingEvent({
         tipo: "prenotazione_tavolo",
-        nome: "Mario Rossi",
+        nome: "Marco Esposito",
         data: "10/12/2026",
         ora: "20:30",
         persone: "4 persone",
-        telefono: "3331234567",
+        telefono: "3339876543",
         tipoEsperienza: "Tavolo in Pizzeria",
-        note: "Vicino finestra",
+        note: "Seggiolone bimbo",
         timestamp: new Date().toISOString()
       });
     });
@@ -726,7 +826,15 @@
       const tableOrders = sortedOrders.filter(o => o.tipo === "ordine_tavolo");
       const takeawayOrders = sortedOrders.filter(o => o.tipo === "ordine_asporto" || o.tipo === "ordine_domicilio");
 
-      // Conti Tavoli da Pagare (accorpa tutti gli ordini aperti dello stesso tavolo + eventuali richieste conto del tavolo)
+      const unservedTableCount = tableOrders.filter(o => !o.servito && !o.pagato).length;
+      const unservedTakeawayCount = takeawayOrders.filter(o => !o.servito && !o.pagato).length;
+      const totalUnserved = unservedTableCount + unservedTakeawayCount;
+
+      document.getElementById("topUnservedCount").textContent = totalUnserved;
+      document.getElementById("tableUnservedSummary").textContent =
+        `${unservedTableCount} ancora da servire su ${tableOrders.length} comande`;
+
+      // Conti Tavoli da Pagare (unificati per tavolo)
       const unpaidTableOrders = tableOrders.filter(o => !o.pagato);
       const unpaidTableBillReqs = state.billRequests.filter(b => !b.pagato && b.tipo === "tavolo");
       const tableGroupsMap = {};
@@ -734,12 +842,7 @@
       unpaidTableOrders.forEach(o => {
         const key = o.tavolo || "Tavolo non indicato";
         if (!tableGroupsMap[key]) {
-          tableGroupsMap[key] = {
-            tavolo: key,
-            orders: [],
-            totale: 0,
-            richiestoConto: false
-          };
+          tableGroupsMap[key] = { tavolo: key, orders: [], totale: 0, richiestoConto: false };
         }
         tableGroupsMap[key].orders.push(o);
         tableGroupsMap[key].totale += Number(o.totale || 0);
@@ -749,12 +852,7 @@
       unpaidTableBillReqs.forEach(b => {
         const key = b.tavolo || "Tavolo non indicato";
         if (!tableGroupsMap[key]) {
-          tableGroupsMap[key] = {
-            tavolo: key,
-            orders: [],
-            totale: 0,
-            richiestoConto: true
-          };
+          tableGroupsMap[key] = { tavolo: key, orders: [], totale: 0, richiestoConto: true };
         }
         tableGroupsMap[key].totale += Number(b.totale || 0);
         tableGroupsMap[key].richiestoConto = true;
@@ -762,11 +860,9 @@
 
       const tableBills = Object.values(tableGroupsMap);
 
-      // Conti Asporto / Domicilio da Pagare (ordini non pagati + richieste conto asporto)
       const unpaidTakeawayOrders = takeawayOrders.filter(o => !o.pagato);
       const unpaidTakeawayBillReqs = state.billRequests.filter(b => !b.pagato && b.tipo !== "tavolo");
 
-      // Conti Pagati
       const paidTableOrders = tableOrders.filter(o => o.pagato);
       const paidTableBillReqs = state.billRequests.filter(b => b.pagato && b.tipo === "tavolo");
       const paidTableGroupsMap = {};
@@ -798,19 +894,25 @@
       document.getElementById("badgePrenotati").textContent = state.reservations.length;
 
       // 1. Ordinazioni Tavolo
+      const filteredTableOrders = tableOrders.filter(o => {
+        if (tableFilter === "unserved") return !o.servito;
+        if (tableFilter === "served") return Boolean(o.servito);
+        return true;
+      });
+
       const tWrap = document.getElementById("tableOrdersList");
-      if (!tableOrders.length) {
-        tWrap.innerHTML = `<p class="empty-msg">Nessuna ordinazione al tavolo al momento.</p>`;
+      if (!filteredTableOrders.length) {
+        tWrap.innerHTML = `<p class="empty-msg">Nessuna comanda in questa vista.</p>`;
       } else {
-        tWrap.innerHTML = tableOrders.map(o => {
+        tWrap.innerHTML = filteredTableOrders.map(o => {
           const isServed = Boolean(o.servito);
           const statusLabel = o.pagato ? "Pagato" : (isServed ? "Servito" : "Da servire");
           const items = (o.piatti || []).map(p => `${p.qty}x ${p.name}`).join(" • ") || "—";
           return `
-            <div class="order-card">
+            <div class="order-card ${!isServed && !o.pagato ? "unserved" : ""}">
               <div class="order-top">
-                <span class="order-code">Ordine #${o.numeroCronologico} — ${o.tavolo}</span>
-                <span class="order-time">${formatTime(o.timestamp)}</span>
+                <span class="order-code">Comanda #${o.numeroCronologico} — ${o.tavolo}</span>
+                <span class="order-time">Ore ${formatTime(o.timestamp)}</span>
                 <span class="pill ${isServed || o.pagato ? "pill-paid" : "pill-pending"}">${statusLabel}</span>
               </div>
               <div class="order-items">${items}</div>
@@ -845,10 +947,10 @@
           const statusLabel = o.pagato ? "Pagato" : (isReady ? "Pronto" : "Da preparare");
           const items = (o.piatti || []).map(p => `${p.qty}x ${p.name}`).join(" • ") || "—";
           return `
-            <div class="order-card">
+            <div class="order-card ${!isReady && !o.pagato ? "unserved" : ""}">
               <div class="order-top">
-                <span class="order-code">Codice #${o.numeroCronologico} — ${isDel ? "Domicilio" : "Asporto"}</span>
-                <span class="order-time">${formatTime(o.timestamp)}</span>
+                <span class="order-code">Comanda #${o.numeroCronologico} — ${isDel ? "Domicilio" : "Asporto"}</span>
+                <span class="order-time">Ore ${formatTime(o.timestamp)}</span>
                 <span class="pill ${isReady || o.pagato ? "pill-paid" : "pill-pending"}">${statusLabel}</span>
               </div>
               <div class="order-items">${items}</div>
@@ -872,7 +974,7 @@
         }).join("");
       }
 
-      // 3A. Conti Tavoli da Pagare (unificati per tavolo)
+      // 3A. Conti Tavoli da Pagare
       const utWrap = document.getElementById("unpaidTableBillsList");
       if (!tableBills.length) {
         utWrap.innerHTML = `<p class="empty-msg">Nessun conto tavolo da pagare.</p>`;
@@ -884,7 +986,7 @@
           return `
             <div class="order-card">
               <div class="order-top">
-                <span class="order-code">${tb.tavolo}${codesTxt ? ` (${tb.orders.length === 1 ? "1 ordine" : tb.orders.length + " ordini"}: ${codesTxt})` : ""}</span>
+                <span class="order-code">${tb.tavolo}${codesTxt ? ` (${tb.orders.length === 1 ? "1 comanda" : tb.orders.length + " comande"}: ${codesTxt})` : ""}</span>
                 ${tb.richiestoConto ? `<span class="pill pill-alert">Richiesto Conto</span>` : `<span class="pill pill-pending">Aperto</span>`}
               </div>
               <div class="order-items">${itemsTxt}</div>
@@ -903,7 +1005,7 @@
         ...unpaidTakeawayOrders.map(o => `
           <div class="order-card">
             <div class="order-top">
-              <span class="order-code">Codice #${o.numeroCronologico}</span>
+              <span class="order-code">Comanda #${o.numeroCronologico}</span>
               <span class="pill pill-pending">${o.tipo === "ordine_domicilio" ? "Domicilio" : "Asporto"}</span>
             </div>
             <div class="order-items">${(o.piatti || []).map(p => `${p.qty}x ${p.name}`).join(", ") || "—"}</div>
@@ -956,7 +1058,7 @@
         ...paidTakeawayOrders.map(o => `
           <div class="order-card">
             <div class="order-top">
-              <span class="order-code">Codice #${o.numeroCronologico} — ${o.tipo === "ordine_domicilio" ? "Domicilio" : "Asporto"}</span>
+              <span class="order-code">Comanda #${o.numeroCronologico} — ${o.tipo === "ordine_domicilio" ? "Domicilio" : "Asporto"}</span>
               <span class="pill pill-paid">Pagato</span>
             </div>
             <div class="order-items">${(o.piatti || []).map(p => `${p.qty}x ${p.name}`).join(", ") || "—"}</div>
@@ -986,7 +1088,7 @@
         ? `<p class="empty-msg">Nessun conto pagato.</p>`
         : allPaidCards.join("");
 
-      // 4. Tavoli Prenotati (con conferma esplicita)
+      // 4. Tavoli Prenotati
       const rWrap = document.getElementById("reservationsList");
       if (!state.reservations.length) {
         rWrap.innerHTML = `<p class="empty-msg">Nessun tavolo prenotato al momento.</p>`;
