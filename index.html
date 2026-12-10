@@ -103,27 +103,6 @@
       opacity: 0.96;
     }
 
-    .top-nav {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-top: 14px;
-    }
-
-    .nav-pill {
-      display: inline-block;
-      padding: 9px 16px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.18);
-      color: var(--bianco);
-      font-size: 13px;
-      font-weight: 800;
-      text-decoration: none;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      cursor: pointer;
-    }
-
     .card {
       background: var(--bianco);
       border-radius: 22px;
@@ -597,9 +576,6 @@
       <span class="badge-citta">Caserta • La Vera Bellezza</span>
       <h1>Ordini e Prenotazioni</h1>
       <p class="subtitle">Asporto • Domicilio • Prenota un Tavolo (12:00–14:00 • 19:00–23:00)</p>
-      <div class="top-nav">
-        <a class="nav-pill" href="cucina.html">Gestione Locale</a>
-      </div>
     </header>
 
     <section class="card">
@@ -717,6 +693,12 @@
     ];
 
     const MENU_ASPORTO_DOMICILIO = [
+      {
+        category: "Pizza del Mese",
+        items: [
+          { name: "Pizza del Mese", desc: "fior di latte di Agerola, carciofi, 'nduja, speck e pecorino grattugiato", price: 9.00 }
+        ]
+      },
       {
         category: "Gli Sfizi",
         items: [
@@ -849,10 +831,8 @@
       }
       try {
         const raw = localStorage.getItem(CUCINA_STATE_KEY);
-        const state = raw ? JSON.parse(raw) : { orders: [], billRequests: [], alerts: [], reservations: [] };
+        const state = raw ? JSON.parse(raw) : { orders: [], reservations: [] };
         if (!Array.isArray(state.orders)) state.orders = [];
-        if (!Array.isArray(state.billRequests)) state.billRequests = [];
-        if (!Array.isArray(state.alerts)) state.alerts = [];
         if (!Array.isArray(state.reservations)) state.reservations = [];
 
         if (payload.tipo === "nuovo_ordine") {
