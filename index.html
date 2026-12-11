@@ -159,6 +159,49 @@
       border: 1.5px solid var(--bordo);
     }
 
+    .call-booking-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 14px;
+      border-radius: 13px;
+      background: var(--bianco);
+      border: 1.5px solid var(--bordo);
+      margin-bottom: 14px;
+    }
+
+    .call-booking-info {
+      font-size: 13px;
+      color: var(--testo);
+      line-height: 1.35;
+    }
+
+    .call-booking-number {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--blu-notte);
+      margin-top: 2px;
+    }
+
+    .btn-call {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      border: 2px solid var(--blu-notte);
+      background: var(--giallo);
+      color: var(--blu-notte);
+      border-radius: 999px;
+      padding: 9px 15px;
+      font-size: 13px;
+      font-weight: 900;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
     .two-col {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -511,16 +554,6 @@
       color: var(--blu-notte);
     }
 
-    .status-accepted {
-      background: var(--verde);
-      color: var(--bianco);
-    }
-
-    .status-rejected {
-      background: var(--rosso);
-      color: var(--bianco);
-    }
-
     .order-code-pill {
       display: inline-block;
       background: var(--blu-notte);
@@ -681,7 +714,7 @@
       </div>
 
       <div class="btn-row">
-        <button type="button" class="btn-primary" id="sendOrderBtn">Invia l'Ordine alla Pizzeria</button>
+        <button type="button" class="btn-primary" id="sendOrderBtn">Invia l'Ordine su WhatsApp</button>
       </div>
 
       <div class="feedback-msg" id="feedbackBox"></div>
@@ -700,6 +733,9 @@
 
   <script>
     const DELIVERY_FEE = 1.50;
+    const PIZZERIA_PHONE_DISPLAY = "338 974 3948";
+    const PIZZERIA_PHONE_TEL = "3389743948";
+    const WHATSAPP_NUMBER = "393389743948";
 
     const FASCE_ORARIE = [
       "12:00", "12:15", "12:30", "12:45",
@@ -709,10 +745,6 @@
       "21:00", "21:15", "21:30", "21:45",
       "22:00", "22:15", "22:30", "22:45", "23:00"
     ];
-
-    const CHANNEL_NAME = "lvb_caserta_channel";
-    const CUCINA_STATE_KEY = "lvb_cucina_state_v4";
-    const liveChannel = ("BroadcastChannel" in window) ? new BroadcastChannel(CHANNEL_NAME) : null;
 
     const ALLERGENI_LISTA = [
       "Glutine",
@@ -835,8 +867,6 @@
     let selectedBanknote = "Importo esatto";
     let selectedCategory = "Tutte";
     let cart = [];
-    let lastTrackedOrderId = null;
-    let lastTrackedBookingId = null;
 
     function formatEuro(val) {
       return `€ ${Number(val || 0).toFixed(2).replace(".", ",")}`;
@@ -868,121 +898,22 @@
       return `${prefix}-${num}`;
     }
 
-    function getCucinaState() {
-      try {
-        const raw = localStorage.getItem(CUCINA_STATE_KEY);
-        const parsed = raw ? JSON.parse(raw) : { orders: [], reservations: [] };
-        return {
-          orders: Array.isArray(parsed.orders) ? parsed.orders : [],
-          reservations: Array.isArray(parsed.reservations) ? parsed.reservations : []
-        };
-      } catch (_) {
-        return { orders: [], reservations: [] };
-      }
+    function openWhatsAppWithMessage(messageText) {
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(messageText)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
     }
 
-    function pushToCucina(payload) {
-      if (liveChannel) {
-        liveChannel.postMessage(payload);
-      }
-      try {
-        const state = getCucinaState();
-        if (payload.tipo === "nuovo_ordine") {
-          state.orders.unshift(payload);
-        } else if (payload.tipo === "nuova_prenotazione") {
-          state.reservations.unshift(payload);
-        }
-        localStorage.setItem(CUCINA_STATE_KEY, JSON.stringify(state));
-      } catch (_) {}
-    }
-
-    function renderOrderStatusBox(order) {
-      const box = document.getElementById("feedbackBox");
-      if (!box || !order) return;
-
-      const totalFormatted = formatEuro(order.total);
-      const replyHtml = order.kitchenMessage
-        ? `<div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,0.75);font-size:13.5px;"><strong>Messaggio dalla pizzeria:</strong> ${order.kitchenMessage}</div>`
-        : "";
-
-      if (order.status === "accettato" || order.status === "completato") {
-        box.style.background = "#e9f8ef";
-        box.style.borderColor = "#1b6e3b";
-        box.innerHTML = `
-          <span class="status-pill status-accepted">✓ Ordine Accettato dalla Pizzeria</span><br>
-          Codice Ordine: <span class="order-code-pill">${order.orderCode}</span> • Totale: <strong>${totalFormatted}</strong><br>
-          ${order.mode === "Domicilio" ? `Consegna prevista fascia <strong>${order.customer.orario}</strong> (${order.cashDetail}).` : `Ritiro in pizzeria fascia <strong>${order.customer.orario}</strong> (${order.cashDetail}).`}
-          ${replyHtml}
-        `;
-      } else if (order.status === "rifiutato") {
-        box.style.background = "#fdecec";
-        box.style.borderColor = "#b8292f";
-        box.innerHTML = `
-          <span class="status-pill status-rejected">✕ Ordine Non Accettato</span><br>
-          Codice Ordine: <span class="order-code-pill">${order.orderCode}</span><br>
-          La pizzeria non ha potuto accettare questo ordine al momento.
-          ${replyHtml}
-        `;
-      } else {
-        box.style.background = "#fff9db";
-        box.style.borderColor = "#00395c";
-        box.innerHTML = `
-          <span class="status-pill status-pending">⏳ In attesa che la pizzeria accetti l'ordine...</span><br>
-          Codice Ordine: <span class="order-code-pill">${order.orderCode}</span> • Totale: <strong>${totalFormatted}</strong> (${order.cashDetail})<br>
-          Non chiudere questa pagina: appena la cucina accetta o risponde, l'esito apparirà qui automaticamente.
-        `;
-      }
+    function showWaitingWhatsAppBox(boxId, code, summaryLine) {
+      const box = document.getElementById(boxId);
+      if (!box) return;
+      box.style.background = "#fff9db";
+      box.style.borderColor = "#00395c";
+      box.innerHTML = `
+        <span class="status-pill status-pending">⏳ Messaggio inviato su WhatsApp</span><br>
+        Codice: <span class="order-code-pill">${code}</span> • ${summaryLine}<br>
+        <strong>Nota:</strong> Abbiamo preparato e aperto il messaggio su WhatsApp verso la pizzeria: invialo su WhatsApp e <strong>attendi la conferma da parte della pizzeria</strong>.
+      `;
       box.classList.add("show");
-    }
-
-    function renderBookingStatusBox(booking) {
-      const box = document.getElementById("bookingFeedbackBox");
-      if (!box || !booking) return;
-
-      const replyHtml = booking.kitchenMessage
-        ? `<div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,0.75);font-size:13.5px;"><strong>Messaggio dalla pizzeria:</strong> ${booking.kitchenMessage}</div>`
-        : "";
-
-      if (booking.status === "accettata") {
-        box.style.background = "#e9f8ef";
-        box.style.borderColor = "#1b6e3b";
-        box.innerHTML = `
-          <span class="status-pill status-accepted">✓ Prenotazione Confermata dalla Pizzeria</span><br>
-          Codice: <span class="order-code-pill">${booking.bookingCode}</span> • Tavolo per <strong>${booking.persone} pers.</strong> il <strong>${booking.data}</strong> alle <strong>${booking.ora}</strong>.<br>
-          Ti aspettiamo da La Vera Bellezza!
-          ${replyHtml}
-        `;
-      } else if (booking.status === "rifiutata") {
-        box.style.background = "#fdecec";
-        box.style.borderColor = "#b8292f";
-        box.innerHTML = `
-          <span class="status-pill status-rejected">✕ Prenotazione Non Disponibile</span><br>
-          Codice: <span class="order-code-pill">${booking.bookingCode}</span><br>
-          La pizzeria non ha disponibilità per la fascia selezionata.
-          ${replyHtml}
-        `;
-      } else {
-        box.style.background = "#fff9db";
-        box.style.borderColor = "#00395c";
-        box.innerHTML = `
-          <span class="status-pill status-pending">⏳ In attesa di conferma dal locale...</span><br>
-          Codice: <span class="order-code-pill">${booking.bookingCode}</span> • Richiesta per <strong>${booking.nome}</strong> (${booking.persone} pers.) il <strong>${booking.data}</strong> alle <strong>${booking.ora}</strong>.<br>
-          Appena la pizzeria accetta la prenotazione, riceverai qui la conferma in tempo reale.
-        `;
-      }
-      box.classList.add("show");
-    }
-
-    function syncLiveStatuses() {
-      const state = getCucinaState();
-      if (lastTrackedOrderId) {
-        const foundOrder = state.orders.find(o => o.id === lastTrackedOrderId);
-        if (foundOrder) renderOrderStatusBox(foundOrder);
-      }
-      if (lastTrackedBookingId) {
-        const foundBooking = state.reservations.find(r => r.id === lastTrackedBookingId);
-        if (foundBooking) renderBookingStatusBox(foundBooking);
-      }
     }
 
     function showErrorFeedback(boxId, message) {
@@ -1101,6 +1032,13 @@
 
         const today = new Date().toISOString().split("T")[0];
         box.innerHTML = `
+          <div class="call-booking-box">
+            <div class="call-booking-info">
+              <div>Preferisci prenotare o chiedere info a voce?</div>
+              <div class="call-booking-number">Tel / WhatsApp: ${PIZZERIA_PHONE_DISPLAY}</div>
+            </div>
+            <a class="btn-call" href="tel:${PIZZERIA_PHONE_TEL}">📞 Chiama Ora</a>
+          </div>
           <div class="two-col">
             <div class="field">
               <label for="bookName">Nome e Cognome (obbligatorio)</label>
@@ -1134,13 +1072,12 @@
             </div>
           </div>
           <div class="btn-row">
-            <button type="button" class="btn-primary" id="sendBookingBtn">Invia Richiesta Prenotazione</button>
+            <button type="button" class="btn-primary" id="sendBookingBtn">Prenota su WhatsApp</button>
           </div>
           <div class="feedback-msg" id="bookingFeedbackBox"></div>
         `;
 
         document.getElementById("sendBookingBtn").addEventListener("click", handleBookingSubmit);
-        syncLiveStatuses();
         return;
       }
 
@@ -1219,26 +1156,23 @@
         return;
       }
 
-      const id = `res_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
       const bookingCode = generateCode("PRN");
-      const payload = {
-        id,
-        bookingCode,
-        tipo: "nuova_prenotazione",
-        nome,
-        telefono,
-        data,
-        ora,
-        persone,
-        note,
-        status: "in_attesa",
-        kitchenMessage: "",
-        timestamp: new Date().toISOString()
-      };
+      const msgLines = [
+        `*PRENOTAZIONE TAVOLO — LA VERA BELLEZZA (${bookingCode})*`,
+        `• *Nome e Cognome:* ${nome}`,
+        `• *Telefono:* ${telefono}`,
+        `• *Data:* ${data}`,
+        `• *Fascia Oraria:* ${ora}`,
+        `• *Persone:* ${persone}`
+      ];
+      if (note) msgLines.push(`• *Note:* ${note}`);
 
-      lastTrackedBookingId = id;
-      pushToCucina(payload);
-      renderBookingStatusBox(payload);
+      openWhatsAppWithMessage(msgLines.join("\n"));
+      showWaitingWhatsAppBox(
+        "bookingFeedbackBox",
+        bookingCode,
+        `Tavolo per <strong>${persone} pers.</strong> il <strong>${data}</strong> alle <strong>${ora}</strong>`
+      );
       document.getElementById("bookNotes").value = "";
     }
 
@@ -1382,7 +1316,6 @@
         }
         return {
           mode: "Asporto",
-          label: `Asporto — ${nome} (${telefono}) • Ritiro: ${orario}`,
           nome,
           telefono,
           orario
@@ -1403,7 +1336,6 @@
 
       return {
         mode: "Domicilio",
-        label: `Domicilio — ${nome} ${cognome} • ${via}, Scala: ${scala} • Tel: ${telefono} • Ora: ${orario}`,
         nome,
         cognome,
         via,
@@ -1428,7 +1360,6 @@
           renderCategoryBar();
           renderMenu();
           renderCart();
-          syncLiveStatuses();
         }
       });
     });
@@ -1453,68 +1384,54 @@
 
       const { subtotal, deliveryFee, total } = getCartTotals();
 
-      let paymentMethod = "POS o contanti al locale";
-      let cashDetail = "Pagamento al locale tramite POS o contanti";
+      let paymentLine = "• *Pagamento:* Al locale tramite POS o contanti";
+      let summaryLine = `Totale: <strong>${formatEuro(total)}</strong>`;
 
       if (info.mode === "Domicilio") {
-        paymentMethod = "Contanti";
         const cashCheck = getDomicilioCashSelection(total);
         if (!cashCheck.ok) {
           showErrorFeedback("feedbackBox", cashCheck.error);
           return;
         }
-        cashDetail = cashCheck.detail;
+        paymentLine = `• *Pagamento:* Contanti alla consegna — ${cashCheck.detail}`;
+        summaryLine = `Totale: <strong>${formatEuro(total)}</strong> (${cashCheck.detail})`;
       }
 
       const notes = document.getElementById("orderNotes").value.trim();
       const orderCode = generateCode("LVB");
-      const id = `ord_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
 
-      const itemsForCucina = cart.map(x => ({ ...x }));
-      if (deliveryFee > 0) {
-        itemsForCucina.push({
-          name: "Consegna a domicilio",
-          price: DELIVERY_FEE,
-          qty: 1
-        });
+      const msgLines = [
+        `*ORDINE ${info.mode.toUpperCase()} — LA VERA BELLEZZA (${orderCode})*`,
+        info.mode === "Asporto"
+          ? `• *Cliente:* ${info.nome}`
+          : `• *Cliente:* ${info.nome} ${info.cognome}`,
+        `• *Telefono:* ${info.telefono}`,
+        info.mode === "Asporto"
+          ? `• *Fascia Oraria Ritiro:* ${info.orario}`
+          : `• *Indirizzo:* ${info.via}, Scala: ${info.scala}`,
+        info.mode === "Domicilio" ? `• *Fascia Oraria Consegna:* ${info.orario}` : "",
+        "",
+        "*Prodotti:*",
+        ...cart.map(it => `- ${it.qty}x ${it.name} (${formatEuro(it.price * it.qty)})`),
+        ...(deliveryFee > 0 ? [`- 1x Consegna a domicilio (${formatEuro(deliveryFee)})`] : []),
+        "",
+        `• *Subtotale:* ${formatEuro(subtotal)}`,
+        ...(deliveryFee > 0 ? [`• *Consegna a domicilio:* ${formatEuro(deliveryFee)}`] : []),
+        `• *Totale:* *${formatEuro(total)}*`,
+        paymentLine
+      ].filter(Boolean);
+
+      if (notes) {
+        msgLines.push(`• *Note:* ${notes}`);
       }
 
-      const payload = {
-        id,
-        orderCode,
-        tipo: "nuovo_ordine",
-        mode: info.mode,
-        customerLabel: `[${orderCode}] ${info.label}`,
-        customer: info,
-        items: itemsForCucina,
-        subtotal,
-        deliveryFee,
-        total,
-        paymentMethod,
-        cashDetail,
-        notes: `[${cashDetail}]${notes ? " — " + notes : ""}`,
-        status: "in_attesa",
-        kitchenMessage: "",
-        paid: false,
-        timestamp: new Date().toISOString()
-      };
-
-      lastTrackedOrderId = id;
-      pushToCucina(payload);
+      openWhatsAppWithMessage(msgLines.join("\n"));
       cart = [];
       document.getElementById("customCashAmount").value = "";
       document.getElementById("orderNotes").value = "";
       renderCart();
-      renderOrderStatusBox(payload);
+      showWaitingWhatsAppBox("feedbackBox", orderCode, summaryLine);
     });
-
-    if (liveChannel) {
-      liveChannel.onmessage = () => syncLiveStatuses();
-    }
-    window.addEventListener("storage", (e) => {
-      if (e.key === CUCINA_STATE_KEY) syncLiveStatuses();
-    });
-    setInterval(syncLiveStatuses, 2000);
 
     renderContextFields();
     renderCategoryBar();
