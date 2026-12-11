@@ -207,57 +207,64 @@
       border-color: var(--azzurro);
     }
 
-    .pay-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+    .cash-box {
+      padding: 13px 14px;
+      border-radius: 14px;
+      background: #fff9db;
+      border: 2px solid var(--blu-notte);
+      color: var(--blu-notte);
       margin-top: 8px;
     }
 
+    .cash-box-title {
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .cash-box-sub {
+      font-size: 12.5px;
+      color: var(--testo);
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+
+    .banknote-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
     @media (max-width: 540px) {
-      .pay-grid {
-        grid-template-columns: 1fr;
+      .banknote-grid {
+        grid-template-columns: repeat(2, 1fr);
       }
     }
 
-    .pay-option {
+    .note-btn {
       border: 2px solid var(--bordo);
-      background: var(--ghiaccio);
+      background: var(--bianco);
       color: var(--blu-notte);
-      border-radius: 14px;
-      padding: 12px 14px;
+      border-radius: 11px;
+      padding: 9px 8px;
+      font-size: 13px;
+      font-weight: 900;
       cursor: pointer;
-      text-align: left;
+      text-align: center;
       transition: all 0.15s ease;
     }
 
-    .pay-option.active {
-      background: #fff9db;
+    .note-btn.active {
+      background: var(--blu-notte);
+      color: var(--giallo);
       border-color: var(--blu-notte);
     }
 
-    .pay-option-title {
-      font-size: 14px;
-      font-weight: 900;
-      color: var(--blu-notte);
-    }
-
-    .pay-option-sub {
-      font-size: 12px;
-      color: var(--muto);
-      margin-top: 3px;
-      line-height: 1.35;
-    }
-
-    .sumup-note {
-      margin-top: 10px;
-      padding: 11px 13px;
-      border-radius: 12px;
-      background: var(--ghiaccio);
-      border: 1.5px solid var(--bordo);
+    .change-preview {
+      margin-top: 9px;
       font-size: 13px;
-      color: var(--blu-notte);
-      line-height: 1.4;
+      font-weight: 800;
+      color: var(--blu-scuro);
     }
 
     .cat-bar {
@@ -455,39 +462,47 @@
       box-shadow: 0 8px 20px rgba(0, 57, 92, 0.25);
     }
 
-    .btn-sumup {
-      display: inline-block;
-      width: 100%;
-      text-align: center;
-      text-decoration: none;
-      border: 2px solid var(--blu-notte);
-      border-radius: 999px;
-      padding: 14px 18px;
-      background: var(--giallo);
-      color: var(--blu-notte);
-      font-size: 14px;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      margin-top: 10px;
-      cursor: pointer;
-    }
-
     .feedback-msg {
       display: none;
       margin-top: 14px;
-      padding: 14px 15px;
+      padding: 15px 16px;
       border-radius: 14px;
       background: #e9f8ef;
-      border: 1.5px solid var(--verde);
+      border: 2px solid var(--verde);
       color: var(--blu-notte);
       font-size: 14px;
       font-weight: 700;
-      line-height: 1.45;
+      line-height: 1.5;
     }
 
     .feedback-msg.show {
       display: block;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 6px;
+    }
+
+    .status-pending {
+      background: var(--giallo);
+      color: var(--blu-notte);
+    }
+
+    .status-accepted {
+      background: var(--verde);
+      color: var(--bianco);
+    }
+
+    .status-rejected {
+      background: var(--rosso);
+      color: var(--bianco);
     }
 
     .order-code-pill {
@@ -611,19 +626,26 @@
       </div>
 
       <div class="field" style="margin-top:14px;">
-        <label>Metodo di Pagamento</label>
-        <div class="pay-grid" id="paymentMethodGrid">
-          <button type="button" class="pay-option active" data-pay="SumUp">
-            <div class="pay-option-title">SumUp (Carta / Link online)</div>
-            <div class="pay-option-sub">Paga subito online tramite link SumUp dopo l'invio</div>
-          </button>
-          <button type="button" class="pay-option" data-pay="Contanti / POS alla consegna o al ritiro">
-            <div class="pay-option-title">Alla consegna / al ritiro</div>
-            <div class="pay-option-sub">Contanti o POS direttamente al ritiro o al rider</div>
-          </button>
-        </div>
-        <div class="sumup-note" id="sumupInfoNote">
-          Scegliendo <strong>SumUp</strong>, appena invii l'ordine ricevi il <strong>Codice Ordine</strong> e il pulsante diretto per completare il pagamento con carta. In cassa lo verifichiamo tramite nome e codice.
+        <label>Pagamento</label>
+        <div class="cash-box">
+          <div class="cash-box-title" id="cashModeTitle">Pagamento in Contanti al ritiro</div>
+          <div class="cash-box-sub" id="cashModeSub">
+            Il pagamento avviene esclusivamente in <strong>contanti</strong> al momento del ritiro in pizzeria.
+          </div>
+
+          <div id="domicilioCashWrap" class="hidden" style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--blu-notte);">
+            <label style="margin-bottom:4px;">Con quale banconota pagherai al rider? (per preparare il resto)</label>
+            <div class="banknote-grid" id="banknoteGrid">
+              <button type="button" class="note-btn active" data-note="Importo esatto">Importo esatto</button>
+              <button type="button" class="note-btn" data-note="10">Banconota € 10</button>
+              <button type="button" class="note-btn" data-note="20">Banconota € 20</button>
+              <button type="button" class="note-btn" data-note="50">Banconota € 50</button>
+              <button type="button" class="note-btn" data-note="100">Banconota € 100</button>
+            </div>
+            <div class="change-preview" id="changePreviewText">
+              Hai selezionato: <strong>Importo esatto</strong> (nessun resto necessario).
+            </div>
+          </div>
         </div>
       </div>
 
@@ -633,12 +655,12 @@
       </div>
 
       <div class="total-line">
-        <span>Totale</span>
+        <span>Totale in Contanti</span>
         <span id="cartTotal">€ 0,00</span>
       </div>
 
       <div class="btn-row">
-        <button type="button" class="btn-primary" id="sendOrderBtn">Invia l'Ordine</button>
+        <button type="button" class="btn-primary" id="sendOrderBtn">Invia l'Ordine alla Pizzeria</button>
       </div>
 
       <div class="feedback-msg" id="feedbackBox"></div>
@@ -656,8 +678,6 @@
   </div>
 
   <script>
-    // INSERISCI QUI IL LINK DI PAGAMENTO SUMUP DELLA PIZZERIA (es. "https://pay.sumup.com/b2c/...")
-    const SUMUP_LINK = "https://pay.sumup.com/";
     const DELIVERY_FEE = 1.50;
 
     const FASCE_ORARIE = [
@@ -791,15 +811,17 @@
     ];
 
     let currentMode = "Asporto";
-    let selectedPayment = "SumUp";
+    let selectedBanknote = "Importo esatto";
     let selectedCategory = "Tutte";
     let cart = [];
+    let lastTrackedOrderId = null;
+    let lastTrackedBookingId = null;
 
     function formatEuro(val) {
       return `€ ${Number(val || 0).toFixed(2).replace(".", ",")}`;
     }
 
-    function buildTimeOptions(placeholderText = "Seleziona orario (12–14 / 19–23)...") {
+    function buildTimeOptions(placeholderText = "Seleziona fascia oraria (12–14 / 19–23)...") {
       return `
         <option value="">${placeholderText}</option>
         <optgroup label="Pranzo (12:00 – 14:00)">
@@ -820,9 +842,22 @@
       return { subtotal, deliveryFee, total };
     }
 
-    function generateOrderCode() {
+    function generateCode(prefix) {
       const num = Math.floor(1000 + Math.random() * 9000);
-      return `LVB-${num}`;
+      return `${prefix}-${num}`;
+    }
+
+    function getCucinaState() {
+      try {
+        const raw = localStorage.getItem(CUCINA_STATE_KEY);
+        const parsed = raw ? JSON.parse(raw) : { orders: [], reservations: [] };
+        return {
+          orders: Array.isArray(parsed.orders) ? parsed.orders : [],
+          reservations: Array.isArray(parsed.reservations) ? parsed.reservations : []
+        };
+      } catch (_) {
+        return { orders: [], reservations: [] };
+      }
     }
 
     function pushToCucina(payload) {
@@ -830,17 +865,9 @@
         liveChannel.postMessage(payload);
       }
       try {
-        const raw = localStorage.getItem(CUCINA_STATE_KEY);
-        const state = raw ? JSON.parse(raw) : { orders: [], reservations: [] };
-        if (!Array.isArray(state.orders)) state.orders = [];
-        if (!Array.isArray(state.reservations)) state.reservations = [];
-
+        const state = getCucinaState();
         if (payload.tipo === "nuovo_ordine") {
-          state.orders.unshift({
-            ...payload,
-            status: "in_attesa",
-            paid: false
-          });
+          state.orders.unshift(payload);
         } else if (payload.tipo === "nuova_prenotazione") {
           state.reservations.unshift(payload);
         }
@@ -848,21 +875,143 @@
       } catch (_) {}
     }
 
-    function showFeedback(htmlContent, isError = false) {
+    function renderOrderStatusBox(order) {
       const box = document.getElementById("feedbackBox");
-      box.innerHTML = htmlContent;
-      box.style.background = isError ? "#fdecec" : "#e9f8ef";
-      box.style.borderColor = isError ? "#b8292f" : "#1b6e3b";
+      if (!box || !order) return;
+
+      const totalFormatted = formatEuro(order.total);
+      const replyHtml = order.kitchenMessage
+        ? `<div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,0.75);font-size:13.5px;"><strong>Messaggio dalla pizzeria:</strong> ${order.kitchenMessage}</div>`
+        : "";
+
+      if (order.status === "accettato" || order.status === "completato") {
+        box.style.background = "#e9f8ef";
+        box.style.borderColor = "#1b6e3b";
+        box.innerHTML = `
+          <span class="status-pill status-accepted">✓ Ordine Accettato dalla Pizzeria</span><br>
+          Codice Ordine: <span class="order-code-pill">${order.orderCode}</span> • Totale in contanti: <strong>${totalFormatted}</strong><br>
+          ${order.mode === "Domicilio" ? `Consegna prevista fascia <strong>${order.customer.orario}</strong> (${order.cashDetail}).` : `Ritiro in pizzeria fascia <strong>${order.customer.orario}</strong> (pagamento in contanti).`}
+          ${replyHtml}
+        `;
+      } else if (order.status === "rifiutato") {
+        box.style.background = "#fdecec";
+        box.style.borderColor = "#b8292f";
+        box.innerHTML = `
+          <span class="status-pill status-rejected">✕ Ordine Non Accettato</span><br>
+          Codice Ordine: <span class="order-code-pill">${order.orderCode}</span><br>
+          La pizzeria non ha potuto accettare questo ordine al momento.
+          ${replyHtml}
+        `;
+      } else {
+        box.style.background = "#fff9db";
+        box.style.borderColor = "#00395c";
+        box.innerHTML = `
+          <span class="status-pill status-pending">⏳ In attesa che la pizzeria accetti l'ordine...</span><br>
+          Codice Ordine: <span class="order-code-pill">${order.orderCode}</span> • Totale: <strong>${totalFormatted}</strong> (in contanti)<br>
+          Non chiudere questa pagina: appena la cucina accetta o risponde, l'esito apparirà qui automaticamente.
+        `;
+      }
       box.classList.add("show");
     }
 
-    function showBookingFeedback(htmlContent, isError = false) {
+    function renderBookingStatusBox(booking) {
       const box = document.getElementById("bookingFeedbackBox");
-      if (!box) return;
-      box.innerHTML = htmlContent;
-      box.style.background = isError ? "#fdecec" : "#e9f8ef";
-      box.style.borderColor = isError ? "#b8292f" : "#1b6e3b";
+      if (!box || !booking) return;
+
+      const replyHtml = booking.kitchenMessage
+        ? `<div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,0.75);font-size:13.5px;"><strong>Messaggio dalla pizzeria:</strong> ${booking.kitchenMessage}</div>`
+        : "";
+
+      if (booking.status === "accettata") {
+        box.style.background = "#e9f8ef";
+        box.style.borderColor = "#1b6e3b";
+        box.innerHTML = `
+          <span class="status-pill status-accepted">✓ Prenotazione Confermata dalla Pizzeria</span><br>
+          Codice: <span class="order-code-pill">${booking.bookingCode}</span> • Tavolo per <strong>${booking.persone} pers.</strong> il <strong>${booking.data}</strong> alle <strong>${booking.ora}</strong>.<br>
+          Ti aspettiamo da La Vera Bellezza!
+          ${replyHtml}
+        `;
+      } else if (booking.status === "rifiutata") {
+        box.style.background = "#fdecec";
+        box.style.borderColor = "#b8292f";
+        box.innerHTML = `
+          <span class="status-pill status-rejected">✕ Prenotazione Non Disponibile</span><br>
+          Codice: <span class="order-code-pill">${booking.bookingCode}</span><br>
+          La pizzeria non ha disponibilità per la fascia selezionata.
+          ${replyHtml}
+        `;
+      } else {
+        box.style.background = "#fff9db";
+        box.style.borderColor = "#00395c";
+        box.innerHTML = `
+          <span class="status-pill status-pending">⏳ In attesa di conferma dal locale...</span><br>
+          Codice: <span class="order-code-pill">${booking.bookingCode}</span> • Richiesta per <strong>${booking.nome}</strong> (${booking.persone} pers.) il <strong>${booking.data}</strong> alle <strong>${booking.ora}</strong>.<br>
+          Appena la pizzeria accetta la prenotazione, riceverai qui la conferma in tempo reale.
+        `;
+      }
       box.classList.add("show");
+    }
+
+    function syncLiveStatuses() {
+      const state = getCucinaState();
+      if (lastTrackedOrderId) {
+        const foundOrder = state.orders.find(o => o.id === lastTrackedOrderId);
+        if (foundOrder) renderOrderStatusBox(foundOrder);
+      }
+      if (lastTrackedBookingId) {
+        const foundBooking = state.reservations.find(r => r.id === lastTrackedBookingId);
+        if (foundBooking) renderBookingStatusBox(foundBooking);
+      }
+    }
+
+    function showErrorFeedback(boxId, message) {
+      const box = document.getElementById(boxId);
+      if (!box) return;
+      box.style.background = "#fdecec";
+      box.style.borderColor = "#b8292f";
+      box.innerHTML = message;
+      box.classList.add("show");
+    }
+
+    function updateCashSectionUI() {
+      const title = document.getElementById("cashModeTitle");
+      const sub = document.getElementById("cashModeSub");
+      const domWrap = document.getElementById("domicilioCashWrap");
+
+      if (currentMode === "Domicilio") {
+        title.textContent = "Pagamento in Contanti alla consegna";
+        sub.innerHTML = `L'unica modalità attiva è il pagamento in <strong>contanti</strong> al rider (consegna <strong>+ € 1,50</strong> inclusa).`;
+        domWrap.classList.remove("hidden");
+      } else {
+        title.textContent = "Pagamento in Contanti al ritiro";
+        sub.innerHTML = `L'unica modalità attiva è il pagamento in <strong>contanti</strong> al ritiro in pizzeria.`;
+        domWrap.classList.add("hidden");
+      }
+      updateBanknotePreview();
+    }
+
+    function updateBanknotePreview() {
+      const preview = document.getElementById("changePreviewText");
+      if (!preview) return;
+      const { total } = getCartTotals();
+
+      if (selectedBanknote === "Importo esatto") {
+        preview.innerHTML = `Hai selezionato: <strong>Importo esatto</strong> (nessun resto necessario).`;
+        return;
+      }
+
+      const noteVal = Number(selectedBanknote);
+      if (total <= 0) {
+        preview.innerHTML = `Pagherai con banconota da <strong>€ ${noteVal}</strong> (aggiungi i prodotti per calcolare il resto).`;
+        return;
+      }
+
+      if (noteVal < total) {
+        preview.innerHTML = `<span style="color:var(--rosso);">Attenzione: il totale (${formatEuro(total)}) supera la banconota da € ${noteVal}. Scegli un taglio più alto o Importo esatto.</span>`;
+      } else {
+        const resto = noteVal - total;
+        preview.innerHTML = `Pagherai con <strong>€ ${noteVal}</strong> → Resto che porterà il rider: <strong>${formatEuro(resto)}</strong>.`;
+      }
     }
 
     function renderContextFields() {
@@ -897,7 +1046,7 @@
               <input type="date" id="bookDate" value="${today}" min="${today}" />
             </div>
             <div class="field">
-              <label for="bookTime">Orario (12:00–14:00 / 19:00–23:00)</label>
+              <label for="bookTime">Fascia Oraria (12:00–14:00 / 19:00–23:00)</label>
               <select id="bookTime">
                 ${buildTimeOptions()}
               </select>
@@ -914,18 +1063,20 @@
             </div>
           </div>
           <div class="btn-row">
-            <button type="button" class="btn-primary" id="sendBookingBtn">Conferma Prenotazione Tavolo</button>
+            <button type="button" class="btn-primary" id="sendBookingBtn">Invia Richiesta Prenotazione</button>
           </div>
           <div class="feedback-msg" id="bookingFeedbackBox"></div>
         `;
 
         document.getElementById("sendBookingBtn").addEventListener("click", handleBookingSubmit);
+        syncLiveStatuses();
         return;
       }
 
       menuSection.classList.remove("hidden");
       cartSection.classList.remove("hidden");
       stickyBar.classList.remove("hidden");
+      updateCashSectionUI();
 
       if (currentMode === "Asporto") {
         box.innerHTML = `
@@ -940,7 +1091,7 @@
             </div>
           </div>
           <div class="field">
-            <label for="takeawayTime">Orario ritiro (12:00–14:00 / 19:00–23:00)</label>
+            <label for="takeawayTime">Fascia oraria ritiro (12:00–14:00 / 19:00–23:00)</label>
             <select id="takeawayTime">
               ${buildTimeOptions("Seleziona fascia oraria ritiro...")}
             </select>
@@ -974,7 +1125,7 @@
               <input type="tel" id="delTelefono" placeholder="Es. 333 1122334" />
             </div>
             <div class="field">
-              <label for="delTime">Orario consegna (12:00–14:00 / 19:00–23:00)</label>
+              <label for="delTime">Fascia oraria consegna (12:00–14:00 / 19:00–23:00)</label>
               <select id="delTime">
                 ${buildTimeOptions("Seleziona fascia oraria consegna...")}
               </select>
@@ -993,12 +1144,15 @@
       const note = (document.getElementById("bookNotes")?.value || "").trim();
 
       if (!nome || !telefono || !data || !ora || !persone) {
-        showBookingFeedback("Compila Nome e Cognome, Telefono, Data, Orario (12–14 / 19–23) e Numero Persone.", true);
+        showErrorFeedback("bookingFeedbackBox", "Compila Nome e Cognome, Telefono, Data, Fascia Oraria (12–14 / 19–23) e Numero Persone.");
         return;
       }
 
+      const id = `res_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+      const bookingCode = generateCode("PRN");
       const payload = {
-        id: `res_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        id,
+        bookingCode,
         tipo: "nuova_prenotazione",
         nome,
         telefono,
@@ -1006,14 +1160,14 @@
         ora,
         persone,
         note,
-        status: "confermata",
+        status: "in_attesa",
+        kitchenMessage: "",
         timestamp: new Date().toISOString()
       };
 
+      lastTrackedBookingId = id;
       pushToCucina(payload);
-      showBookingFeedback(
-        `Prenotazione registrata per <strong>${nome}</strong> (${persone} pers.) il <strong>${data}</strong> alle <strong>${ora}</strong>. Ti aspettiamo da La Vera Bellezza!`
-      );
+      renderBookingStatusBox(payload);
       document.getElementById("bookNotes").value = "";
     }
 
@@ -1140,6 +1294,10 @@
           ? "0 articoli nell'ordine"
           : `${itemCount} ${itemCount === 1 ? "articolo" : "articoli"} nell'ordine${currentMode === "Domicilio" ? " + consegna" : ""}`;
       document.getElementById("stickyOrderTotal").textContent = totalFormatted;
+
+      if (currentMode === "Domicilio") {
+        updateBanknotePreview();
+      }
     }
 
     function validateAndBuildCustomerInfo() {
@@ -1148,7 +1306,7 @@
         const telefono = (document.getElementById("takeawayPhone")?.value || "").trim();
         const orario = (document.getElementById("takeawayTime")?.value || "").trim();
         if (!nome || !telefono || !orario) {
-          showFeedback("Per l'asporto inserisci nome e cognome, telefono e fascia oraria (12–14 / 19–23).", true);
+          showErrorFeedback("feedbackBox", "Per l'asporto inserisci nome e cognome, telefono e fascia oraria (12–14 / 19–23).");
           return null;
         }
         return {
@@ -1168,7 +1326,7 @@
       const orario = (document.getElementById("delTime")?.value || "").trim();
 
       if (!nome || !cognome || !via || !scala || !telefono || !orario) {
-        showFeedback("Per il domicilio sono obbligatori Nome, Cognome, Via di casa, Scala, Telefono e Orario (12–14 / 19–23).", true);
+        showErrorFeedback("feedbackBox", "Per il domicilio sono obbligatori Nome, Cognome, Via di casa, Scala, Telefono e Fascia Oraria (12–14 / 19–23).");
         return null;
       }
 
@@ -1199,38 +1357,47 @@
           renderCategoryBar();
           renderMenu();
           renderCart();
+          syncLiveStatuses();
         }
       });
     });
 
-    document.querySelectorAll(".pay-option").forEach(btn => {
+    document.querySelectorAll(".note-btn").forEach(btn => {
       btn.addEventListener("click", () => {
-        selectedPayment = btn.dataset.pay;
-        document.querySelectorAll(".pay-option").forEach(b => b.classList.toggle("active", b === btn));
-        const infoNote = document.getElementById("sumupInfoNote");
-        if (selectedPayment === "SumUp") {
-          infoNote.innerHTML = `Scegliendo <strong>SumUp</strong>, appena invii l'ordine ricevi il <strong>Codice Ordine</strong> e il pulsante diretto per completare il pagamento con carta. In cassa lo verifichiamo tramite nome e codice.`;
-        } else {
-          infoNote.innerHTML = `Pagherai <strong>${document.getElementById("cartTotal").textContent}</strong> direttamente in <strong>contanti o POS</strong> al momento del ritiro o della consegna.`;
-        }
+        selectedBanknote = btn.dataset.note;
+        document.querySelectorAll(".note-btn").forEach(b => b.classList.toggle("active", b === btn));
+        updateBanknotePreview();
       });
     });
 
     document.getElementById("sendOrderBtn").addEventListener("click", () => {
       if (!cart.length) {
-        showFeedback("Aggiungi almeno un articolo all'ordine prima di inviare.", true);
+        showErrorFeedback("feedbackBox", "Aggiungi almeno un articolo all'ordine prima di inviare.");
         return;
       }
       const info = validateAndBuildCustomerInfo();
       if (!info) return;
 
-      const notes = document.getElementById("orderNotes").value.trim();
       const { subtotal, deliveryFee, total } = getCartTotals();
-      const totalFormatted = formatEuro(total);
-      const orderCode = generateOrderCode();
-      const paymentStatusLabel = selectedPayment === "SumUp"
-        ? "SumUp (Da verificare in cassa)"
-        : "Contanti / POS alla consegna o al ritiro";
+
+      let cashDetail = "Contanti al ritiro";
+      if (info.mode === "Domicilio") {
+        if (selectedBanknote === "Importo esatto") {
+          cashDetail = "Contanti alla consegna (Importo esatto — nessun resto)";
+        } else {
+          const noteVal = Number(selectedBanknote);
+          if (noteVal < total) {
+            showErrorFeedback("feedbackBox", `La banconota selezionata (€ ${noteVal}) è inferiore al totale (${formatEuro(total)}). Seleziona un taglio più grande o "Importo esatto".`);
+            return;
+          }
+          const resto = noteVal - total;
+          cashDetail = `Banconota da € ${noteVal} (Resto da portare: ${formatEuro(resto)})`;
+        }
+      }
+
+      const notes = document.getElementById("orderNotes").value.trim();
+      const orderCode = generateCode("LVB");
+      const id = `ord_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
 
       const itemsForCucina = cart.map(x => ({ ...x }));
       if (deliveryFee > 0) {
@@ -1242,7 +1409,7 @@
       }
 
       const payload = {
-        id: `ord_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        id,
         orderCode,
         tipo: "nuovo_ordine",
         mode: info.mode,
@@ -1251,36 +1418,31 @@
         items: itemsForCucina,
         subtotal,
         deliveryFee,
-        coversCost: 0,
         total,
-        paymentMethod: selectedPayment,
-        paymentStatusLabel,
-        notes: `[Pagamento: ${paymentStatusLabel}]${deliveryFee > 0 ? " [Consegna: +€ 1,50]" : ""}${notes ? " — " + notes : ""}`,
+        paymentMethod: "Contanti",
+        cashDetail,
+        notes: `[${cashDetail}]${notes ? " — " + notes : ""}`,
         status: "in_attesa",
+        kitchenMessage: "",
         paid: false,
         timestamp: new Date().toISOString()
       };
 
+      lastTrackedOrderId = id;
       pushToCucina(payload);
       cart = [];
       document.getElementById("orderNotes").value = "";
       renderCart();
-
-      if (selectedPayment === "SumUp") {
-        showFeedback(`
-          Ordine (<strong>${info.mode}</strong>) inviato al locale!<br>
-          Codice Ordine: <span class="order-code-pill">${orderCode}</span> • Totale da pagare: <strong>${totalFormatted}</strong>${deliveryFee > 0 ? " (consegna € 1,50 inclusa)" : ""}<br>
-          Tocca il pulsante qui sotto per pagare con carta su <strong>SumUp</strong> (indica il tuo nome o il codice <strong>${orderCode}</strong> nella causale/nota se richiesta):
-          <a class="btn-sumup" href="${SUMUP_LINK}" target="_blank" rel="noopener noreferrer">Paga ${totalFormatted} con SumUp</a>
-        `);
-      } else {
-        showFeedback(`
-          Ordine (<strong>${info.mode}</strong>) inviato al locale!<br>
-          Codice Ordine: <span class="order-code-pill">${orderCode}</span> • Totale: <strong>${totalFormatted}</strong>${deliveryFee > 0 ? " (consegna € 1,50 inclusa)" : ""}<br>
-          Metodo scelto: <strong>${selectedPayment}</strong>.
-        `);
-      }
+      renderOrderStatusBox(payload);
     });
+
+    if (liveChannel) {
+      liveChannel.onmessage = () => syncLiveStatuses();
+    }
+    window.addEventListener("storage", (e) => {
+      if (e.key === CUCINA_STATE_KEY) syncLiveStatuses();
+    });
+    setInterval(syncLiveStatuses, 2000);
 
     renderContextFields();
     renderCategoryBar();
