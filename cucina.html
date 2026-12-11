@@ -30,7 +30,7 @@
     }
 
     .container {
-      max-width: 980px;
+      max-width: 1020px;
       margin: 0 auto;
       padding: 20px 16px 50px;
     }
@@ -71,7 +71,7 @@
 
     .grid {
       display: grid;
-      grid-template-columns: 1.4fr 1fr;
+      grid-template-columns: 1.45fr 1fr;
       gap: 16px;
     }
 
@@ -125,8 +125,20 @@
 
     .badge-asporto { background: #d9f0ff; color: var(--blu-notte); }
     .badge-domicilio { background: var(--giallo); color: var(--blu-notte); }
-    .badge-unpaid { background: #fdecec; color: var(--rosso); border: 1px solid var(--rosso); }
-    .badge-paid { background: #e6f7ed; color: var(--verde); border: 1px solid var(--verde); }
+    .badge-pending { background: #fff3cd; color: #7a5200; border: 1px solid #e0a800; }
+    .badge-accepted { background: #e6f7ed; color: var(--verde); border: 1px solid var(--verde); }
+    .badge-rejected { background: #fdecec; color: var(--rosso); border: 1px solid var(--rosso); }
+
+    .cash-highlight {
+      margin: 7px 0;
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: #fff9db;
+      border: 1px solid #e6c200;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--blu-notte);
+    }
 
     .items-list {
       margin: 8px 0;
@@ -143,6 +155,17 @@
 
     .items-list div:last-child { border-bottom: none; }
 
+    .reply-input {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 1.5px solid var(--bordo);
+      background: var(--bianco);
+      font-size: 13px;
+      margin-top: 8px;
+      font-family: inherit;
+    }
+
     .actions-row {
       display: flex;
       gap: 8px;
@@ -153,15 +176,16 @@
     .btn-sm {
       border: none;
       border-radius: 999px;
-      padding: 8px 13px;
+      padding: 8px 14px;
       font-size: 12.5px;
       font-weight: 900;
       cursor: pointer;
     }
 
-    .btn-pay-toggle { background: var(--giallo); color: var(--blu-notte); }
-    .btn-done { background: var(--verde); color: var(--bianco); }
-    .btn-del { background: #f2d7d8; color: var(--rosso); }
+    .btn-accept { background: var(--verde); color: var(--bianco); }
+    .btn-reject { background: var(--rosso); color: var(--bianco); }
+    .btn-done { background: var(--blu-scuro); color: var(--bianco); }
+    .btn-del { background: #e2e8f0; color: var(--testo); }
   </style>
 </head>
 <body>
@@ -169,11 +193,11 @@
     <header class="header">
       <div>
         <h1>Gestione Locale — La Vera Bellezza</h1>
-        <div style="font-size:13px;opacity:0.9;">Asporto • Domicilio • Prenotazioni Tavolo • Verifica SumUp</div>
+        <div style="font-size:13px;opacity:0.9;">Accettazione Ordini (Asporto & Domicilio) e Prenotazioni Tavolo • Solo Contanti</div>
       </div>
       <div class="header-actions">
         <a class="btn-top" href="index.html">Apri Pagina Cliente</a>
-        <button type="button" class="btn-top" id="clearCompletedBtn">Pulisci Completati</button>
+        <button type="button" class="btn-top" id="clearCompletedBtn">Pulisci Completati / Rifiutati</button>
       </div>
     </header>
 
@@ -220,25 +244,30 @@
 
     function saveState(state) {
       localStorage.setItem(CUCINA_STATE_KEY, JSON.stringify(state));
+      if (liveChannel) {
+        liveChannel.postMessage({ tipo: "aggiornamento_stato" });
+      }
       renderAll();
     }
 
-    window.togglePaid = function(id) {
+    window.decideOrder = function(id, decision) {
       const state = loadState();
       const ord = state.orders.find(o => o.id === id);
-      if (ord) {
-        ord.paid = !ord.paid;
-        saveState(state);
-      }
+      if (!ord) return;
+      const msgInput = document.getElementById(`msg_ord_${id}`);
+      const customMsg = msgInput ? msgInput.value.trim() : "";
+      ord.status = decision; // "accettato" | "rifiutato"
+      if (customMsg) ord.kitchenMessage = customMsg;
+      saveState(state);
     };
 
-    window.toggleOrderStatus = function(id) {
+    window.markOrderCompleted = function(id) {
       const state = loadState();
       const ord = state.orders.find(o => o.id === id);
-      if (ord) {
-        ord.status = ord.status === "completato" ? "in_attesa" : "completato";
-        saveState(state);
-      }
+      if (!ord) return;
+      ord.status = "completato";
+      ord.paid = true;
+      saveState(state);
     };
 
     window.deleteOrder = function(id) {
@@ -247,11 +276,35 @@
       saveState(state);
     };
 
+    window.decideReservation = function(id, decision) {
+      const state = loadState();
+      const res = state.reservations.find(r => r.id === id);
+      if (!res) return;
+      const msgInput = document.getElementById(`msg_res_${id}`);
+      const customMsg = msgInput ? msgInput.value.trim() : "";
+      res.status = decision; // "accettata" | "rifiutata"
+      if (customMsg) res.kitchenMessage = customMsg;
+      saveState(state);
+    };
+
     window.deleteReservation = function(id) {
       const state = loadState();
       state.reservations = state.reservations.filter(r => r.id !== id);
       saveState(state);
     };
+
+    function getOrderBadge(status) {
+      if (status === "accettato") return `<span class="badge badge-accepted">✓ ACCETTATO</span>`;
+      if (status === "rifiutato") return `<span class="badge badge-rejected">✕ RIFIUTATO</span>`;
+      if (status === "completato") return `<span class="badge badge-accepted">✓ CONSEGNATO / RITIRATO</span>`;
+      return `<span class="badge badge-pending">⏳ DA ACCETTARE</span>`;
+    }
+
+    function getResBadge(status) {
+      if (status === "accettata") return `<span class="badge badge-accepted">✓ CONFERMATA</span>`;
+      if (status === "rifiutata") return `<span class="badge badge-rejected">✕ RIFIUTATA</span>`;
+      return `<span class="badge badge-pending">⏳ DA CONFERMARE</span>`;
+    }
 
     function renderAll() {
       const state = loadState();
@@ -263,18 +316,19 @@
         ordersWrap.innerHTML = `<p style="color:var(--muto);font-size:14px;">Nessun ordine asporto o domicilio al momento.</p>`;
       } else {
         ordersWrap.innerHTML = state.orders.map(o => `
-          <div class="order-box" style="opacity:${o.status === "completato" ? "0.65" : "1"};">
+          <div class="order-box" style="opacity:${(o.status === "completato" || o.status === "rifiutato") ? "0.72" : "1"};">
             <div class="order-top">
               <div>
                 <span class="badge ${o.mode === "Domicilio" ? "badge-domicilio" : "badge-asporto"}">${o.mode || "Asporto"}</span>
                 <strong style="margin-left:6px;color:var(--blu-notte);">${o.orderCode || ""}</strong>
               </div>
-              <span class="badge ${o.paid ? "badge-paid" : "badge-unpaid"}">
-                ${o.paid ? "PAGATO VERIFICATO" : (o.paymentMethod === "SumUp" ? "SUMUP DA VERIFICARE" : "DA INCASSARE")}
-              </span>
+              ${getOrderBadge(o.status)}
             </div>
             <div style="font-size:13.5px;font-weight:800;color:var(--blu-notte);margin-bottom:6px;">
               ${o.customerLabel || ""}
+            </div>
+            <div class="cash-highlight">
+              ${o.cashDetail || "Pagamento in contanti"} • Totale: ${formatEuro(o.total)}
             </div>
             <div class="items-list">
               ${(o.items || []).map(it => `
@@ -282,17 +336,12 @@
               `).join("")}
             </div>
             ${o.notes ? `<div style="font-size:12.5px;color:var(--muto);margin-top:6px;">${o.notes}</div>` : ""}
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-weight:900;font-size:15px;">
-              <span>Metodo: ${o.paymentMethod || "-"}</span>
-              <span>Totale: ${formatEuro(o.total)}</span>
-            </div>
+            ${o.kitchenMessage ? `<div style="font-size:12.5px;color:var(--blu-scuro);margin-top:5px;"><strong>Risposta inviata:</strong> ${o.kitchenMessage}</div>` : ""}
+            <input type="text" class="reply-input" id="msg_ord_${o.id}" placeholder="Messaggio opzionale al cliente (es. Pronto tra 20 min / Orario pieno)..." value="${(o.kitchenMessage || "").replace(/"/g, "&quot;")}" />
             <div class="actions-row">
-              <button type="button" class="btn-sm btn-pay-toggle" onclick="togglePaid('${o.id}')">
-                ${o.paid ? "Segna Non Pagato" : "Conferma Pagato"}
-              </button>
-              <button type="button" class="btn-sm btn-done" onclick="toggleOrderStatus('${o.id}')">
-                ${o.status === "completato" ? "Riapri Ordine" : "Segna Consegnato/Ritirato"}
-              </button>
+              <button type="button" class="btn-sm btn-accept" onclick="decideOrder('${o.id}', 'accettato')">✓ Accetta Ordine</button>
+              <button type="button" class="btn-sm btn-reject" onclick="decideOrder('${o.id}', 'rifiutato')">✕ Rifiuta</button>
+              ${o.status === "accettato" ? `<button type="button" class="btn-sm btn-done" onclick="markOrderCompleted('${o.id}')">Segna Consegnato/Ritirato</button>` : ""}
               <button type="button" class="btn-sm btn-del" onclick="deleteOrder('${o.id}')">Elimina</button>
             </div>
           </div>
@@ -304,18 +353,23 @@
         resWrap.innerHTML = `<p style="color:var(--muto);font-size:14px;">Nessuna prenotazione tavolo ricevuta.</p>`;
       } else {
         resWrap.innerHTML = state.reservations.map(r => `
-          <div class="order-box">
-            <div style="font-size:15px;font-weight:900;color:var(--blu-notte);">
-              ${r.nome} • ${r.persone} ${r.persone === 1 ? "persona" : "persone"}
+          <div class="order-box" style="opacity:${r.status === "rifiutata" ? "0.72" : "1"};">
+            <div class="order-top">
+              <strong style="color:var(--blu-notte);">${r.bookingCode || ""} • ${r.nome}</strong>
+              ${getResBadge(r.status)}
             </div>
-            <div style="font-size:13.5px;font-weight:800;color:var(--blu-scuro);margin-top:4px;">
-              Data: ${r.data} • Ora: ${r.ora}
+            <div style="font-size:13.5px;font-weight:800;color:var(--blu-scuro);margin-top:2px;">
+              ${r.persone} ${r.persone === 1 ? "persona" : "persone"} • Data: ${r.data} • Ora: ${r.ora}
             </div>
             <div style="font-size:13px;color:var(--testo);margin-top:3px;">
               Tel: <strong>${r.telefono}</strong>
             </div>
             ${r.note ? `<div style="font-size:12.5px;color:var(--muto);margin-top:4px;">Note: ${r.note}</div>` : ""}
+            ${r.kitchenMessage ? `<div style="font-size:12.5px;color:var(--blu-scuro);margin-top:5px;"><strong>Risposta inviata:</strong> ${r.kitchenMessage}</div>` : ""}
+            <input type="text" class="reply-input" id="msg_res_${r.id}" placeholder="Messaggio opzionale (es. Tavolo confermato / Posti esauriti alle 21)..." value="${(r.kitchenMessage || "").replace(/"/g, "&quot;")}" />
             <div class="actions-row">
+              <button type="button" class="btn-sm btn-accept" onclick="decideReservation('${r.id}', 'accettata')">✓ Accetta Prenotazione</button>
+              <button type="button" class="btn-sm btn-reject" onclick="decideReservation('${r.id}', 'rifiutata')">✕ Rifiuta</button>
               <button type="button" class="btn-sm btn-del" onclick="deleteReservation('${r.id}')">Rimuovi</button>
             </div>
           </div>
@@ -325,7 +379,8 @@
 
     document.getElementById("clearCompletedBtn").addEventListener("click", () => {
       const state = loadState();
-      state.orders = state.orders.filter(o => o.status !== "completato");
+      state.orders = state.orders.filter(o => o.status !== "completato" && o.status !== "rifiutato");
+      state.reservations = state.reservations.filter(r => r.status !== "rifiutata");
       saveState(state);
     });
 
